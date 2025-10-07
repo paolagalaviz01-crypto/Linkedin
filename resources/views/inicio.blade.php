@@ -1,16 +1,18 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LinkedIn</title>
-    <link rel="stylesheet" href="styles.css">
+
+    {{-- Enlazamos la hoja de estilos desde public/css/inicio.css --}}
+    <link rel="stylesheet" href="{{ asset('css/inicio.css') }}">
 </head>
 <body>
 
     <header class="linkedin-header">
         
+        {{-- Sección Izquierda: Logo + Barra de Búsqueda --}}
         <div class="header-left">
             <div class="linkedin-logo">Linkedin</div>
             <div class="search-bar">
@@ -19,6 +21,7 @@
             </div>
         </div>
 
+        {{-- Sección Central: Navegación Principal --}}
         <nav class="header-center">
             <div class="nav-item active">
                 <span class="nav-icon">🏠</span>
@@ -46,6 +49,7 @@
             </div>
         </nav>
 
+        {{-- Sección Derecha: Opciones de Negocios y Premium --}}
         <div class="header-right">
             <div class="nav-item vertical-separator">
                 <span class="nav-icon">🌐</span>
