@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AutentificacionControler;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\RegisterController;
 
 Route::get('/login', [AutentificacionControler::class, 'showLogin'])->name('login');
 Route::post('/login', [AutentificacionControler::class, 'login'])->name('login.post');
@@ -20,3 +21,6 @@ Route::get('/home', function () {
 Route::get('/', function () {
     return view('login');
 });
+
+Route::get('/register', [RegisterController::class, 'show']);
+Route::post('/register', [RegisterController::class, 'register']);
