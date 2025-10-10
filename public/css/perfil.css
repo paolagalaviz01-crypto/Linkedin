@@ -1,0 +1,165 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background-color: #f3f2ef;
+}
+
+/* HEADER */
+header {
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 40px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header .logo {
+  font-weight: bold;
+  color: white;
+  background: #0a66c2;
+  border-radius: 4px;
+  padding: 3px 7px;
+  font-size: 22px;
+}
+
+header input {
+  width: 300px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+}
+
+header nav a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #555;
+  font-size: 14px;
+}
+
+/* LAYOUT */
+main {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  padding: 20px 40px;
+}
+
+/* PROFILE SECTION */
+.profile {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.banner {
+  height: 120px;
+  background: linear-gradient(90deg, #b7cce8, #dfe8f5);
+}
+
+.profile-info {
+  display: flex;
+  padding: 20px;
+  position: relative;
+}
+
+.profile-pic {
+  width: 90px;
+  height: 90px;
+  background: #004182;
+  color: white;
+  font-size: 36px;
+  font-weight: bold;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20px;
+  margin-top: -50px;
+  border: 3px solid white;
+}
+
+.profile-text h2 {
+  font-size: 18px;
+}
+
+.profile-text p {
+  color: #555;
+  margin-top: 4px;
+}
+
+.profile-text .location a {
+  color: #0a66c2;
+  text-decoration: none;
+}
+
+.buttons {
+  margin-top: 10px;
+}
+
+button {
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+  margin-right: 8px;
+  cursor: pointer;
+}
+
+button.primary {
+  background: #0a66c2;
+  color: white;
+}
+
+button.secondary {
+  background: #e9f0f8;
+  color: #0a66c2;
+}
+
+/* RIGHT PANEL */
+.right .box {
+  background: #fff;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.right .box h4 {
+  margin-bottom: 6px;
+}
+
+.right .ad {
+  text-align: center;
+}
+
+.img-placeholder {
+  width: 100%;
+  height: 120px;
+  background: #e2e2e2;
+  border-radius: 8px;
+  margin-top: 8px;
+}
+
+/* DETAILS SECTION */
+.details {
+  grid-column: 1 / span 2;
+  margin-top: 10px;
+}
+
+.details .box {
+  background: #fff;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.details .box h4 {
+  margin-bottom: 6px;
+}
