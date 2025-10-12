@@ -19,7 +19,7 @@ Route::get('/home', function () {
 })->name('home');
 
 Route::get('/', function () {
-    return view('inicio');
+    return view('perfil');
 });
 
 Route::get('/register', [RegisterController::class, 'show']);
