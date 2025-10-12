@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Session;
 use App\Models\Usuario;
 
 class AutentificacionControler extends Controller
@@ -27,12 +28,11 @@ class AutentificacionControler extends Controller
             return back()->withErrors(['correo' => 'Credenciales incorrectas.']);
         }
 
-        // Guardar sesión manualmente
-        session(['usuario_id' => $usuario->id, 'es_admin' => $usuario->es_admin]);
-
-        // Crear token de sesión
+        // Guardar datos en sesión
         Session::put('usuario_id', $usuario->id);
         Session::put('es_admin', $usuario->es_admin);
+        Session::put('nombre', $usuario->nombre);
+
 
         // Redirigir según tipo
         if ($usuario->es_admin) {
