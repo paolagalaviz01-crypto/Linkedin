@@ -23,7 +23,7 @@ Route::get('/home', function () {
 })->middleware('auth.session')->name('home');
 
 Route::get('/', function () {
-    return view('login');
+    return view('perfil');
 });
 
 
