@@ -22,6 +22,10 @@ Route::get('/home', function () {
     return view('home');
 })->middleware('auth.session')->name('home');
 
+Route::get('/index', function () {
+    return view('pantallainicio');
+});
+
 Route::get('/', function () {
     return view('perfil');
 });
