@@ -6,42 +6,62 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
-use App\Models\Usuario;
+use App\Models\User; // 👈 Cambiado a User
 
 class AutentificacionControler extends Controller
 {
+    /**
+     * Muestra la vista de login.
+     */
     public function showLogin()
     {
         return view('login');
     }
 
+    /**
+     * Inicia sesión del usuario.
+     */
     public function login(Request $request)
     {
+        // Validación de campos
         $request->validate([
-            'correo' => 'required|email',
+            'email' => 'required|email',
             'password' => 'required'
         ]);
 
-        $usuario = Usuario::where('correo', $request->correo)->first();
+        // Buscar usuario por email
+        $usuario = User::where('email', $request->email)->first();
 
-        if (!$usuario || !Hash::check($request->password, $usuario->contraseña)) {
-            return back()->withErrors(['correo' => 'Credenciales incorrectas.']);
+        // Validar credenciales
+        if (!$usuario || !Hash::check($request->password, $usuario->password)) {
+            return back()->withErrors(['email' => 'Credenciales incorrectas.']);
+        }
+
+        // Verificar si el usuario está bloqueado
+        if ($usuario->status === 'blocked') {
+            return back()->withErrors(['email' => 'Tu cuenta está bloqueada. Contacta con soporte.']);
         }
 
         // Guardar datos en sesión
-        Session::put('usuario_id', $usuario->id);
-        Session::put('es_admin', $usuario->es_admin);
-        Session::put('nombre', $usuario->nombre);
+        Session::put('user_id', $usuario->id);
+        Session::put('role', $usuario->role);
+        Session::put('nombre', $usuario->name);
+        Session::put('status', $usuario->status);
 
-
-        // Redirigir según tipo
-        if ($usuario->es_admin) {
-            return redirect()->route('admin.dashboard');
+        // Redirigir según rol
+        switch ($usuario->role) {
+            case 'admin':
+                return redirect()->route('admin.dashboard');
+            case 'company':
+                return redirect()->route('company.dashboard');
+            default:
+                return redirect()->route('home');
         }
-
-        return redirect()->route('home');
     }
 
+    /**
+     * Cierra sesión del usuario.
+     */
     public function logout()
     {
         session()->flush();

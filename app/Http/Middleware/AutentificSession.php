@@ -9,10 +9,13 @@ use Illuminate\Support\Facades\Session;
 
 class AutentificSession
 {
-    public function handle(Request $request, Closure $next)
+    public function handle(Request $request, Closure $next): Response
     {
-        if (!Session::has('usuario_id')) {
-            return redirect('/login')->withErrors(['error' => 'Debes iniciar sesión.']);
+        // Verifica si hay un usuario autenticado en sesión
+        if (!Session::has('user_id')) { 
+            return redirect('/login')->withErrors([
+                'error' => 'Debes iniciar sesión para acceder a esta sección.'
+            ]);
         }
 
         return $next($request);
