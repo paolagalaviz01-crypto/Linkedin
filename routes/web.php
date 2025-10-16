@@ -9,6 +9,13 @@ Route::get('/login', [AutentificacionControler::class, 'showLogin'])->name('logi
 Route::post('/login', [AutentificacionControler::class, 'login'])->name('login.post');
 Route::get('/logout', [AutentificacionControler::class, 'logout'])->name('logout');
 
+use App\Http\Controllers\UsuarioController; // Asegúrate de crear este controlador
+//admin tabla
+Route::get('/', [UsuarioController::class, 'index']); 
+Route::get('/usuarios/crear', [UsuarioController::class, 'create']); 
+Route::get('/usuarios/editar/{id}', [UsuarioController::class, 'edit']); 
+Route::post('/usuarios/eliminar/{id}', [UsuarioController::class, 'destroy']); 
+
 
 // Vistas para redirigir según el tipo de usuario
 Route::get('/admin', function () {
@@ -27,9 +34,8 @@ Route::get('/index', function () {
 });
 
 Route::get('/', function () {
-    return view('pantallainicio');
+    return view('admin_usuarios'); 
 });
-
 
 Route::get('/register', [RegisterController::class, 'show']);
 Route::post('/register', [RegisterController::class, 'register']);
