@@ -4,589 +4,129 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LinkedIn - Iniciar sesión o registrarse</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, system-ui, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: white;
-            color: rgba(0, 0, 0, 0.9);
-        }
-
-        /* Navbar */
-        .navbar {
-            padding: 0 24px;
-            height: 54px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            max-width: 1128px;
-            margin: 0 auto;
-        }
-
-        .logo {
-            font-size: 32px;
-            color: #0a66c2;
-            font-weight: 700;
-            letter-spacing: -2px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 24px;
-            align-items: center;
-        }
-
-        .nav-link {
-            color: rgba(0, 0, 0, 0.6);
-            text-decoration: none;
-            font-size: 16px;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            transition: color 0.2s;
-        }
-
-        .nav-link:hover {
-            color: rgba(0, 0, 0, 0.9);
-        }
-
-        .nav-link i {
-            font-size: 14px;
-        }
-
-        .btn-join {
-            padding: 10px 24px;
-            border: none;
-            background: transparent;
-            color: rgba(0, 0, 0, 0.6);
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            border-radius: 24px;
-            transition: all 0.2s;
-        }
-
-        .btn-join:hover {
-            background: rgba(0, 0, 0, 0.08);
-            color: rgba(0, 0, 0, 0.9);
-        }
-
-        .btn-signin {
-            padding: 10px 24px;
-            border: 1px solid #0a66c2;
-            background: transparent;
-            color: #0a66c2;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            border-radius: 24px;
-            transition: all 0.2s;
-        }
-
-        .btn-signin:hover {
-            background: #e8f3fc;
-            border-width: 2px;
-        }
-
-        /* Hero Section */
-        .hero {
-            max-width: 1128px;
-            margin: 0 auto;
-            padding: 40px 24px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 48px;
-            align-items: center;
-        }
-
-        .hero-content h1 {
-            font-size: 56px;
-            color: #8f5849;
-            line-height: 1.2;
-            margin-bottom: 24px;
-            font-weight: 300;
-        }
-
-        .login-form {
-            background: white;
-            max-width: 400px;
-        }
-
-        .google-btn {
-            width: 100%;
-            padding: 12px 24px;
-            border: 1px solid rgba(0, 0, 0, 0.6);
-            background: white;
-            border-radius: 24px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin-bottom: 16px;
-            transition: all 0.2s;
-        }
-
-        .google-btn:hover {
-            background: rgba(0, 0, 0, 0.08);
-            border-color: rgba(0, 0, 0, 0.9);
-        }
-
-        .google-icon {
-            width: 20px;
-            height: 20px;
-        }
-
-        .microsoft-btn {
-            width: 100%;
-            padding: 12px 24px;
-            border: 1px solid rgba(0, 0, 0, 0.6);
-            background: white;
-            border-radius: 24px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin-bottom: 16px;
-            transition: all 0.2s;
-        }
-
-        .microsoft-btn:hover {
-            background: rgba(0, 0, 0, 0.08);
-            border-color: rgba(0, 0, 0, 0.9);
-        }
-
-        .divider {
-            display: flex;
-            align-items: center;
-            margin: 16px 0;
-            color: rgba(0, 0, 0, 0.6);
-            font-size: 14px;
-        }
-
-        .divider::before,
-        .divider::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: rgba(0, 0, 0, 0.15);
-        }
-
-        .divider::before {
-            margin-right: 16px;
-        }
-
-        .divider::after {
-            margin-left: 16px;
-        }
-
-        .form-group {
-            margin-bottom: 16px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 4px;
-            font-size: 14px;
-            color: rgba(0, 0, 0, 0.6);
-        }
-
-        .form-group input {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid rgba(0, 0, 0, 0.6);
-            border-radius: 4px;
-            font-size: 16px;
-            transition: border-color 0.2s;
-        }
-
-        .form-group input:focus {
-            outline: none;
-            border-color: #0a66c2;
-            border-width: 2px;
-        }
-
-        .forgot-password {
-            color: #0a66c2;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
-            display: block;
-            margin-bottom: 16px;
-        }
-
-        .forgot-password:hover {
-            text-decoration: underline;
-        }
-
-        .btn-submit {
-            width: 100%;
-            padding: 12px 24px;
-            border: none;
-            background: #0a66c2;
-            color: white;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            border-radius: 24px;
-            transition: background 0.2s;
-        }
-
-        .btn-submit:hover {
-            background: #004182;
-        }
-
-        .terms {
-            margin-top: 16px;
-            font-size: 12px;
-            color: rgba(0, 0, 0, 0.6);
-            text-align: center;
-            line-height: 1.5;
-        }
-
-        .terms a {
-            color: #0a66c2;
-            text-decoration: none;
-        }
-
-        .terms a:hover {
-            text-decoration: underline;
-        }
-
-        .signup-link {
-            margin-top: 24px;
-            text-align: center;
-            font-size: 16px;
-        }
-
-        .signup-link a {
-            color: #0a66c2;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .signup-link a:hover {
-            text-decoration: underline;
-        }
-
-        .hero-image {
-            width: 100%;
-            height: auto;
-            max-width: 700px;
-        }
-
-        .illustration {
-            width: 100%;
-            height: 560px;
-            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .illustration-person {
-            width: 200px;
-            height: 300px;
-            background: #2d5f5d;
-            border-radius: 20px 20px 0 0;
-            position: relative;
-            bottom: -100px;
-        }
-
-        .illustration-head {
-            width: 80px;
-            height: 80px;
-            background: #8b6f47;
-            border-radius: 50%;
-            position: absolute;
-            top: -40px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .illustration-laptop {
-            width: 120px;
-            height: 80px;
-            background: #1a1a1a;
-            border-radius: 4px;
-            position: absolute;
-            top: 80px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .illustration-chair {
-            width: 140px;
-            height: 100px;
-            background: #c8d5d0;
-            border-radius: 10px;
-            position: absolute;
-            bottom: 20px;
-        }
-
-        .decoration {
-            position: absolute;
-            background: #c8d5d0;
-            border-radius: 8px;
-        }
-
-        .decoration-1 {
-            width: 100px;
-            height: 100px;
-            top: 40px;
-            left: 40px;
-            background: linear-gradient(135deg, #7cb8a8 0%, #5a9b8b 100%);
-        }
-
-        .decoration-2 {
-            width: 80px;
-            height: 120px;
-            top: 60px;
-            right: 60px;
-            background: linear-gradient(135deg, #e8c4a8 0%, #d4a888 100%);
-        }
-
-        .decoration-3 {
-            width: 60px;
-            height: 60px;
-            bottom: 100px;
-            left: 80px;
-            background: linear-gradient(135deg, #d89b9b 0%, #c87b7b 100%);
-            border-radius: 50%;
-        }
-
-        .decoration-guitar {
-            width: 50px;
-            height: 120px;
-            bottom: 80px;
-            right: 40px;
-            background: #d4864f;
-            border-radius: 30px;
-        }
-
-        /* Articles Section */
-        .articles-section {
-            background: #f3f2ef;p
-            padding: 72px 24px;p
-        }p
-p
-        .articles-container {p
-            max-width: 1128px;p
-            margin: 0 auto;p
-        }
-
-        .articles-content {
-            margin-bottom: 32px;
-        }
-
-        .articles-content h2 {
-            font-size: 36px;
-            color: rgba(0, 0, 0, 0.9);
-            margin-bottom: 16px;
-            font-weight: 400;
-        }
-
-        .articles-content p {
-            font-size: 16px;
-            color: rgba(0, 0, 0, 0.6);
-            line-height: 1.5;
-            max-width: 600px;
-        }
-
-        .topics-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .topic-pill {
-            padding: 12px 24px;
-            background: white;
-            border: 1px solid rgba(0, 0, 0, 0.6);
-            border-radius: 24px;
-            font-size: 16px;
-            color: rgba(0, 0, 0, 0.9);
-            cursor: pointer;
-            transition: all 0.2s;
-            font-weight: 500;
-        }
-
-        .topic-pill:hover {
-            background: rgba(0, 0, 0, 0.08);
-            border-color: rgba(0, 0, 0, 0.9);
-        }
-
-        @media (max-width: 768px) {
-            .hero {
-                grid-template-columns: 1fr;
-                padding: 24px;
-            }
-
-            .hero-content h1 {
-                font-size: 36px;
-            }
-
-            .illustration {
-                height: 400px;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .articles-content h2 {
-                font-size: 28px;
-            }
-
-            .topic-pill {
-                font-size: 14px;
-                padding: 10px 20px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="{{ asset('css/pantallainicio.css') }}">
+    
+    
 </head>
 <body>
-    <!-- Navbar -->
     <nav class="navbar">
-        <div class="logo">Linked<span style="background: #0a66c2; color: white; padding: 0 4px; border-radius: 2px;">in</span></div>
+        <div class="logo">Linked<span>in</span></div>
+
         <div class="nav-links">
+            <!-- Iconos de navegación... (sin cambios) -->
             <a href="#" class="nav-link">
-                <i class="fas fa-align-justify"></i>
-                Artículos
+                <!-- Icono de Artículos destacados -->
+                <svg class="svg-icon" viewBox="0 0 384 512">
+                    <path d="M384 192C384 213.3 368.5 240 348.3 240H112C85.5 240 64 218.5 64 192V64C64 37.54 85.54 16 112 16H348.3C368.5 16 384 42.74 384 64V192zM112 400C112 426.5 85.5 448 58.75 448H16C-5.521 448-16 421.3-16 400V272C-16 250.7-5.521 224 16 224H240C266.5 224 288 245.5 288 272V448C288 474.5 266.5 496 240 496H58.75C38.54 496 16 469.3 16 448V272"/>
+                </svg>
+                Artículos destacados
             </a>
             <a href="#" class="nav-link">
-                <i class="fas fa-users"></i>
+                <!-- Icono de Personas -->
+                <svg class="svg-icon" viewBox="0 0 640 512">
+                    <path d="M144 144c-28.91 0-56.12 9.293-78.53 25.13l13.59 13.59C97.16 171.1 120.3 160 144 160c52.92 0 96 43.08 96 96s-43.08 96-96 96c-23.71 0-46.85-11.08-62.94-28.72l-13.59 13.59C87.88 362.7 115.1 372 144 372c70.69 0 128-57.31 128-128S214.7 144 144 144zM496 144c-28.91 0-56.12 9.293-78.53 25.13l13.59 13.59C449.16 171.1 472.3 160 496 160c52.92 0 96 43.08 96 96s-43.08 96-96 96c-23.71 0-46.85-11.08-62.94-28.72l-13.59 13.59C439.88 362.7 467.1 372 496 372c70.69 0 128-57.31 128-128S566.7 144 496 144zM320 256c0-17.67 14.33-32 32-32s32 14.33 32 32v64c0 17.67-14.33 32-32 32s-32-14.33-32-32V256z"/>
+                </svg>
                 Personas
             </a>
             <a href="#" class="nav-link">
-                <i class="fas fa-play-circle"></i>
+                <!-- Icono de Learning -->
+                <svg class="svg-icon" viewBox="0 0 640 512">
+                    <path d="M128 0C128 35.34 100.7 64 64 64H17.64C7.817 64 0 71.82 0 81.64v352.7c0 9.824 7.817 17.64 17.64 17.64H64c35.34 0 64 28.66 64 64V0zM176 176c-35.34 0-64 28.66-64 64v192c0 35.34 28.66 64 64 64H608C625.7 496 640 481.7 640 464V240C640 204.7 611.3 176 576 176H176zM464 288C481.7 288 496 302.3 496 320V416C496 433.7 481.7 448 464 448H352C334.3 448 320 433.7 320 416V320C320 302.3 334.3 288 352 288H464z"/>
+                </svg>
                 Learning
             </a>
             <a href="#" class="nav-link">
-                <i class="fas fa-briefcase"></i>
+                <!-- Icono de Empleos -->
+                <svg class="svg-icon" viewBox="0 0 512 512">
+                    <path d="M224 160c-26.51 0-48 21.49-48 48V256c0 26.51 21.49 48 48 48H288c26.51 0 48-21.49 48-48V208c0-26.51-21.49-48-48-48H224zM112 112v40c0 4.418 3.582 8 8 8h64c4.418 0 8-3.582 8-8v-40H112zM336 112v40c0 4.418 3.582 8 8 8h64c4.418 0 8-3.582 8-8v-40H336zM464 0H48C21.49 0 0 21.49 0 48v416c0 26.51 21.49 48 48 48h416c26.51 0 48-21.49 48-48V48C512 21.49 490.5 0 464 0zM400 32H112C78.78 32 64 60.12 64 77.02V96h384V77.02C448 60.12 433.2 32 400 32zM448 464H64V128h384V464z"/>
+                </svg>
                 Empleos
             </a>
             <a href="#" class="nav-link">
-                <i class="fas fa-th"></i>
+                <!-- Icono de Juegos -->
+                <svg class="svg-icon" viewBox="0 0 512 512">
+                    <path d="M0 96C0 78.33 14.33 64 32 64h128C173.7 64 192 78.33 192 96v128C192 233.7 173.7 256 160 256H32C14.33 256 0 241.7 0 224V96zM0 384C0 366.3 14.33 352 32 352h128C173.7 352 192 366.3 192 384v128C192 514.8 173.7 512 160 512H32C14.33 512 0 497.7 0 480V384zM320 64h160C497.7 64 512 78.33 512 96v128C512 233.7 497.7 256 480 256H320C302.3 256 288 241.7 288 224V96C288 78.33 302.3 64 320 64zM288 384C288 366.3 302.3 352 320 352h160C497.7 352 512 366.3 512 384v128C512 514.8 497.7 512 480 512H320C302.3 512 288 497.7 288 480V384z"/>
+                </svg>
                 Juegos
             </a>
-            <a href="#" class="nav-link">
-                <i class="fas fa-download"></i>
+            <a href="#" class="nav-link nav-link-app">
+                <!-- Icono de Descargar -->
+                <svg class="svg-icon" viewBox="0 0 512 512">
+                    <path d="M464 288H336v64h-64v-64H112c-8.836 0-16 7.164-16 16v96c0 8.836 7.164 16 16 16h256c8.836 0 16-7.164 16-16v-96c0-8.836-7.164-16-16-16zm-176-74.07v101.4c0 4.414 3.586 8 8 8h64c4.414 0 8-3.586 8-8v-101.4l51.52 51.52c3.125 3.125 8.188 3.125 11.31 0s3.125-8.188 0-11.31l-70.52-70.52c-4.688-4.688-12.29-4.688-16.97 0L171.1 266.2c-3.125 3.125-3.125 8.188 0 11.31s8.188 3.125 11.31 0L288 213.9zM48 48h416c26.51 0 48 21.49 48 48v160c0 26.51-21.49 48-48 48H48c-26.51 0-48-21.49-48-48V96C0 69.49 21.49 48 48 48z"/>
+                </svg>
                 Descargar la aplicación
             </a>
-            <button class="btn-join">Unirse ahora</button>
-            <button class="btn-signin">Iniciar sesión</button>
+
+            <div class="separator"></div>
+
+            <!-- Botones de acción -->
+            <a href="register" class="btn-join">Unirse ahora</a>
+            
+            <!-- ENLACE DE NAVEGACIÓN (Navbar) -->
+            <a href="login" class="btn-signin">Iniciar sesión</a>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1>¡Te damos la bienvenida a tu comunidad profesional!</h1>
-            
-            <div class="login-form">
-                <form action="{{ route('login') }}" method="POST">
-                    @csrf
-                    
-                    <button type="button" class="google-btn">
-                        <svg class="google-icon" viewBox="0 0 24 24">
-                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-                        </svg>
-                        Continuar con Google
-                    </button>
-
-                    <button type="button" class="microsoft-btn">
-                        <svg class="google-icon" viewBox="0 0 23 23">
-                            <path fill="#f25022" d="M0 0h10.931v10.931H0z"/>
-                            <path fill="#7fba00" d="M12.069 0H23v10.931H12.069z"/>
-                            <path fill="#00a4ef" d="M0 12.069h10.931V23H0z"/>
-                            <path fill="#ffb900" d="M12.069 12.069H23V23H12.069z"/>
-                        </svg>
-                        Continuar con Microsoft
-                    </button>
-
-                    <div class="divider">o</div>
-
-                    <div class="form-group">
-                        <label for="email">Correo electrónico o teléfono</label>
-                        <input type="email" id="email" name="email" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="password">Contraseña</label>
-                        <input type="password" id="password" name="password" required>
-                    </div>
-
-                    <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
-
-                    <button type="submit" class="btn-submit">Iniciar sesión</button>
-                </form>
-
-                <p class="terms">
-                    Al hacer clic en «Continuar» para unirte o iniciar sesión, aceptas las 
-                    <a href="#">Condiciones de uso</a>, la 
-                    <a href="#">Política de privacidad</a> y la 
-                    <a href="#">Política de cookies</a> de LinkedIn.
-                </p>
-
-                <p class="signup-link">
-                    ¿Estás empezando a usar LinkedIn? <a href="#">Únete ahora</a>
-                </p>
-            </div>
-        </div>
-
-        <div class="hero-image">
-            <div class="illustration">
-                <div class="decoration decoration-1"></div>
-                <div class="decoration decoration-2"></div>
-                <div class="decoration decoration-3"></div>
-                <div class="decoration decoration-guitar"></div>
+    <!-- --------------------------------------- -->
+    <!-- VISTA PRINCIPAL (HERO) -->
+    <!-- --------------------------------------- -->
+    <div id="hero-view">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>¡Te damos la bienvenida a tu comunidad profesional!</h1>
                 
-                <div class="illustration-person">
-                    <div class="illustration-head"></div>
-                    <div class="illustration-laptop"></div>
-                </div>
-                <div class="illustration-chair"></div>
-            </div>
-        </div>
-    </section>
+                <div class="login-form-home">
+                    <!--
+                        MODIFICACIÓN CLAVE: 
+                        Cambiamos <button> por <a> para usar la ruta de Laravel. 
+                        Usamos la clase 'email-btn-link' para mantener el mismo estilo de botón.
+                        Asumimos que la ruta de login es /login.
+                    -->
+                    <a href="/login" class="email-btn-link">
+                        Iniciar sesion con el email
+                    </a>
 
-    <!-- Articles Section -->
-    <section class="articles-section">
-        <div class="articles-container">
-            <div class="articles-content">
-                <h2>Echa un vistazo a los artículos colaborativos</h2>
-                <p>Queremos impulsar los conocimientos de la comunidad de una forma nueva. Los expertos añaden información directamente a cada artículo, que comenzó con la ayuda de IA.</p>
+                    <p class="terms">
+                        Al hacer clic en «Continuar» para unirte o iniciar sesión, aceptas las 
+                        <a href="#">Condiciones de uso</a>, la 
+                        <a href="#">Política de privacidad</a> y la 
+                        <a href="#">Política de cookies</a> de LinkedIn.
+                    </p>
+
+                    <p class="signup-link">
+                        ¿Estás empezando a usar LinkedIn? <a href="register">Únete ahora</a>
+                    </p>
+                </div>
             </div>
-            
-            <div class="topics-grid">
-                <button class="topic-pill">Marketing</button>
-                <button class="topic-pill">Administración pública</button>
-                <button class="topic-pill">Asistencia sanitaria</button>
-                <button class="topic-pill">Ingeniería</button>
-                <button class="topic-pill">Servicios de TI</button>
-                <button class="topic-pill">Sostenibilidad</button>
-                <button class="topic-pill">Administración de empresas</button>
-                <button class="topic-pill">Telecomunicaciones</button>
+
+            <div class="hero-image">
+                <div class="illustration">
+                    <!-- Decoraciones -->
+                    <div class="decoration decoration-1"></div>
+                    <div class="decoration decoration-2"></div>
+                    <div class="decoration decoration-3"></div>
+                    <div class="decoration decoration-guitar"></div>
+                    
+                    <!-- Personaje principal y silla -->
+                    <div class="illustration-person">
+                        <div class="illustration-head"></div>
+                        <div class="illustration-laptop"></div>
+                    </div>
+                    <div class="illustration-chair"></div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </div>
+
+    <!-- --------------------------------------- -->
+    <!-- VISTA DE LOGIN (ELIMINADA) -->
+    <!-- Hemos eliminado la vista #login-view, ya que ahora el botón debe redirigir a una ruta de Laravel. -->
+    <!-- --------------------------------------- -->
+
+
+    <!-- --------------------------------------- -->
+    <!-- SCRIPT DE MANEJO DE VISTAS (ELIMINADO) -->
+    <!-- La función showView() ha sido eliminada. -->
+    <!-- --------------------------------------- -->
 </body>
 </html>

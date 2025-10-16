@@ -7,9 +7,12 @@
     <link rel="stylesheet" href="{{ asset('css/login.css') }}">
 </head>
 <body>
-           <header class="header">
-                <img src="img/Linkedin-Logo.png" alt="Logo de LinkedIn" class="logoizq">
-             </header>
+
+    <header class="header">
+    <a href="/">
+        <img src="img/Linkedin-Logo.png" alt="Logo de LinkedIn" class="logoizq">
+    </a>
+</header>
     
   <div class="container">
 
@@ -22,7 +25,7 @@
              <p class="error">{{ $errors->first() }}</p>
          @endif
 
-            <input type="text" name="correo" placeholder="Email o teléfono" required>
+            <input type="text" name="email" placeholder="Email o teléfono" required>
             <div class="password-container">
             <div class="password-container">
                 <input type="password" id="password" name="password" placeholder="Contraseña" required>
@@ -42,7 +45,7 @@
     </form>
     </div>
 
-    <p class="signup-text">¿Estás empezando a usar LinkedIn? <a href="#">Unirse ahora</a></p>
+    <p class="signup-text">¿Estás empezando a usar LinkedIn? <a href="register">Unirse ahora</a></p>
 
     <footer>
       <p>LinkedIn © 2025 · <a href="#">Condiciones de uso</a> · <a href="#">Política de privacidad</a> · 
