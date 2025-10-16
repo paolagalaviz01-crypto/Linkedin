@@ -1,0 +1,106 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+    /* ... otras propiedades ... */
+    display: flex; /* Habilita Flexbox */
+    justify-content: center; /* Centra horizontalmente los elementos hijos */
+    align-items: center; /* Centra verticalmente los elementos hijos */
+    height: 100vh; /* Asegura que el body ocupe la altura completa de la ventana */
+    margin: 0;
+}
+
+        .container {
+            background-color: #fff;
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 360px;
+            text-align: center;
+        }
+
+        .container img.logo {
+            width: 34px;
+            margin-bottom: 20px;
+        }
+
+        .container h2 {
+            font-weight: 400;
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input[type="text"], 
+        input[type="email"], 
+        input[type="password"] {
+            padding: 12px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        label {
+            font-size: 13px;
+            text-align: left;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+        }
+
+        
+.logoizq {
+  height: 80px; /* Ajusta el tamaño del logo */
+  cursor: pointer; /* Para que parezca clickeable */
+}
+
+/* Logo arriba a la izquierda */
+.header {
+  position: absolute;
+  top: 20px;
+  left: 40px;
+}
+
+        .btn-submit {
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #0a66c2;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .bottom-text {
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        .bottom-text a {
+            color: #0a66c2;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .small-text {
+            font-size: 11px;
+            color: #666;
+            margin-top: 10px;
+        }
