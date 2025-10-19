@@ -1,0 +1,249 @@
+/* Variables de color basadas en las capturas de Kinsta/Google Admin */
+:root {
+    --primary-blue: #5e28a5; /* Azul oscuro/morado de Kinsta */
+    --secondary-blue: #8f54c9;
+    --dark-bg: #1e1e2d; /* Fondo oscuro de Kinsta sidebar */
+    --light-bg: #ffffff; /* Fondo del panel principal */
+    --body-bg: #f4f6f9; /* Fondo muy claro del cuerpo */
+    --text-dark: #333;
+    --text-light: #fff;
+    --border-light: #e0e0e0;
+    --pending-red: #d17c7c; /* Para invitación pendiente */
+}
+
+/* Estilos Globales y Layout */
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--body-bg);
+}
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* 1. Barra Lateral (Sidebar) */
+.sidebar {
+    width: 250px;
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    padding: 20px 0;
+    flex-shrink: 0;
+}
+
+.company-logo {
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 0 20px;
+}
+
+.main-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.main-nav li a {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.main-nav li a i {
+    margin-right: 10px;
+    width: 20px;
+}
+
+.main-nav li a:hover,
+.main-nav li.active a {
+    background-color: var(--secondary-blue);
+    color: var(--text-light);
+    border-left: 4px solid var(--primary-blue);
+    padding-left: 16px; /* Ajustar padding por el borde */
+}
+
+/* 2. Contenido Principal */
+.content {
+    flex-grow: 1;
+    padding: 30px;
+}
+
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.content-header h1 {
+    font-size: 28px;
+    color: var(--text-dark);
+    margin: 0;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+}
+
+.primary-btn {
+    background-color: var(--primary-blue);
+    color: var(--text-light);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.primary-btn:hover {
+    background-color: var(--secondary-blue);
+}
+
+.help-link {
+    color: var(--text-dark);
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+/* 3. Panel de Gestión de Usuarios */
+.user-management-panel {
+    background-color: var(--light-bg);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+}
+
+.top-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.filter-dropdown span {
+    border: 1px solid var(--border-light);
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: var(--body-bg);
+}
+
+.search-bar {
+    display: flex;
+    border: 1px solid var(--border-light);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.search-bar input {
+    border: none;
+    padding: 8px 10px;
+    outline: none;
+    flex-grow: 1;
+}
+
+.search-bar button {
+    background-color: var(--body-bg);
+    border: none;
+    padding: 8px 10px;
+    cursor: pointer;
+    color: var(--text-dark);
+}
+
+/* 4. Tabla */
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.user-table th, .user-table td {
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.user-table th {
+    color: #666;
+    font-weight: 600;
+    background-color: #f8f8f8;
+}
+
+.user-table tbody tr:hover {
+    background-color: #f7f7f7;
+}
+
+/* Estilos de elementos en la tabla */
+.user-icon {
+    margin-right: 5px;
+    color: var(--primary-blue);
+}
+
+.status-tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-left: 8px;
+    font-weight: 500;
+}
+
+.pending-tag {
+    background-color: #fef7ec;
+    color: #cc8400;
+}
+
+.invitation-row {
+    background-color: #fff9f6;
+}
+
+.action-btn {
+    background: none;
+    border: 1px solid var(--border-light);
+    color: var(--text-dark);
+    padding: 5px 10px;
+    margin-right: 5px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.resend-btn {
+    background-color: var(--primary-blue);
+    color: var(--text-light);
+    border-color: var(--primary-blue);
+}
+
+/* 5. Paginación */
+.pagination-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    color: #666;
+    font-size: 14px;
+}
+
+.page-controls {
+    display: flex;
+    align-items: center;
+}
+
+.page-btn {
+    background: none;
+    border: 1px solid var(--border-light);
+    padding: 5px 10px;
+    margin-left: 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    color: #666;
+}
