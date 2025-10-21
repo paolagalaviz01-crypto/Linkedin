@@ -5,43 +5,70 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use App\Models\Usuario;
+use Illuminate\Support\Facades\Session;
+use App\Models\User; // 👈 Cambiado a User
 
 class AutentificacionControler extends Controller
 {
+    /**
+     * Muestra la vista de login.
+     */
     public function showLogin()
     {
         return view('login');
     }
 
+    /**
+     * Inicia sesión del usuario.
+     */
     public function login(Request $request)
     {
+        // Validación de campos
         $request->validate([
-            'correo' => 'required|email',
+            'email' => 'required|email',
             'password' => 'required'
         ]);
 
-        $usuario = Usuario::where('correo', $request->correo)->first();
+        // Buscar usuario por email
+        $usuario = User::where('email', $request->email)->first();
 
-        if (!$usuario || !Hash::check($request->password, $usuario->contraseña)) {
-            return back()->withErrors(['correo' => 'Credenciales incorrectas.']);
+        // Validar credenciales
+        if (!$usuario || !Hash::check($request->password, $usuario->password)) {
+            return back()->withErrors(['email' => 'Credenciales incorrectas.']);
         }
 
-        // Guardar sesión manualmente
-        session(['usuario_id' => $usuario->id, 'es_admin' => $usuario->es_admin]);
-
-        // Crear token de sesión
-        Session::put('usuario_id', $usuario->id);
-        Session::put('es_admin', $usuario->es_admin);
-
-        // Redirigir según tipo
-        if ($usuario->es_admin) {
-            return redirect()->route('admin.dashboard');
+        // Verificar si el usuario está bloqueado
+        if ($usuario->status === 'blocked') {
+            return back()->withErrors(['email' => 'Tu cuenta está bloqueada. Contacta con soporte.']);
         }
 
-        return redirect()->route('home');
+         // Revisar status
+    if ($usuario->status === 'suspended') {
+        return back()->withErrors(['email' => 'Su cuenta ha sido suspendida']);
+                
+    }
+    
+
+        // Guardar datos en sesión
+        Session::put('user_id', $usuario->id);
+        Session::put('role', $usuario->role);
+        Session::put('nombre', $usuario->name);
+        Session::put('status', $usuario->status);
+
+        // Redirigir según rol
+        switch ($usuario->role) {
+            case 'admin':
+                return redirect()->route('admin.inicioadmin');
+            case 'company':
+                return redirect()->route('company.dashboard');
+            default:
+                return redirect()->route('home');
+        }
     }
 
+    /**
+     * Cierra sesión del usuario.
+     */
     public function logout()
     {
         session()->flush();

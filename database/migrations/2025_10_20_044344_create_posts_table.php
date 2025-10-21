@@ -11,13 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('usuarios', function (Blueprint $table) {
+        Schema::create('posts', function (Blueprint $table) {
             $table->id();
-            $table->string('nombre')->nullable();
-            $table->string('correo')->unique();
-            $table->string('telefono',15)->nullable();
-            $table->string('contraseña');
-            $table->boolean('es_admin')->default(false);
+            //Llave foranea a Users
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+    
+            $table->text('content');
+        $table->enum('type', ['Article', 'Job', 'Regular']); // Tipo de publicación
             $table->timestamps();
         });
     }
@@ -27,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('usuarios');
+        Schema::dropIfExists('posts');
     }
 };
