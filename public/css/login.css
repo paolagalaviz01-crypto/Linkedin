@@ -17,6 +17,11 @@ body {
   margin-top: 60px;
   text-align: center;
 }
+.error-message p {
+    color: red;
+    margin: 0;
+    font-size: 0.9rem;
+}
 
 .logo {
   width: 80px;

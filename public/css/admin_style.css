@@ -33,6 +33,28 @@ body {
     flex-shrink: 0;
 }
 
+.active-tag {
+    background-color: #28a745; /* Verde */
+    color: white;
+    padding: 5px 10px;
+    border-radius: 12px;
+}
+
+.pending-tag {
+    background-color: #ffc107; /* Amarillo */
+    color: black;
+    padding: 5px 10px;
+    border-radius: 12px;
+}
+
+.blocked-tag {
+    background-color: #dc3545; /* Rojo */
+    color: white;
+    padding: 5px 10px;
+    border-radius: 12px;
+}
+
+
 .company-logo {
     font-size: 18px;
     font-weight: 700;
@@ -246,4 +268,87 @@ body {
     border-radius: 4px;
     cursor: pointer;
     color: #666;
+}
+
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-toggle {
+    cursor: pointer;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    background-color: #fff;
+    min-width: 120px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    z-index: 1;
+}
+
+.dropdown-menu button {
+    display: block;
+    width: 100%;
+    padding: 5px 10px;
+    border: none;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+/* 🔻 Botón de Cerrar Sesión */
+.logout-form {
+    margin-top: 40px;
+    padding: 0 20px;
+}
+
+.logout-btn {
+    width: 100%;
+    background-color: transparent;
+    color: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Ícono */
+.logout-btn i {
+    margin-right: 8px;
+}
+
+/* Hover con destello rojo */
+.logout-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 0, 0, 0.4), transparent);
+    transition: all 0.6s ease;
+}
+
+.logout-btn:hover::after {
+    left: 100%;
+}
+
+.logout-btn:hover {
+    border-color: #ff4d4d;
+    color: #ff4d4d;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.4);
 }
