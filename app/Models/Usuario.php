@@ -2,32 +2,19 @@
 
 namespace App\Models;
 
-
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Database\Eloquent\Model;
 
-class Usuario extends Authenticatable
+class Usuario extends Model
 {
     use HasFactory;
 
-    protected $table = 'usuarios'; // nombre exacto de tu tabla
+    // Tell Laravel your table name
+    protected $table = 'usuarios';
 
-    protected $fillable = [
-        'nombre',
-        'correo',
-        'telefono',
-        'contraseña',
-        'es_admin',
-    ];
+    // Disable timestamps if your table doesn’t have created_at / updated_at
+    public $timestamps = false;
 
-    protected $hidden = [
-        'contraseña',
-    ];
-
-    // 🔑 Decirle a Laravel que "contraseña" es la clave usada para autenticación
-    public function getAuthPassword()
-    {
-        return $this->contraseña;
-    }
+    // Columns that can be mass-assigned
+    protected $fillable = ['name', 'email', 'password'];
 }
-

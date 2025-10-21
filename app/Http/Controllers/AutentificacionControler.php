@@ -42,6 +42,13 @@ class AutentificacionControler extends Controller
             return back()->withErrors(['email' => 'Tu cuenta está bloqueada. Contacta con soporte.']);
         }
 
+         // Revisar status
+    if ($usuario->status === 'suspended') {
+        return back()->withErrors(['email' => 'Su cuenta ha sido suspendida']);
+                
+    }
+    
+
         // Guardar datos en sesión
         Session::put('user_id', $usuario->id);
         Session::put('role', $usuario->role);
@@ -51,7 +58,7 @@ class AutentificacionControler extends Controller
         // Redirigir según rol
         switch ($usuario->role) {
             case 'admin':
-                return redirect()->route('admin.dashboard');
+                return redirect()->route('admin.inicioadmin');
             case 'company':
                 return redirect()->route('company.dashboard');
             default:

@@ -22,8 +22,12 @@
             <h2>Iniciar sesión</h2>
             <p class="small">Mantente al día con tus conexiones profesionales</p>
         @if ($errors->any())
-             <p class="error">{{ $errors->first() }}</p>
-         @endif
+        <div class="error-message">
+            @foreach ($errors->all() as $error)
+                <p>{{ $error }}</p>
+            @endforeach
+        </div>
+    @endif
 
             <input type="text" name="email" placeholder="Email o teléfono" required>
             <div class="password-container">
