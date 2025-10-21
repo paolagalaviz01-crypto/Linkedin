@@ -1,16 +1,21 @@
 <?php
 
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+//Importar modelos
+use App\Models\Profile;
+use App\Models\Experience;
+use App\Models\Post;
 
 class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
-    // 👇 Fuerza a usar la tabla correcta
+    //la tabla correcta
     protected $table = 'users';
 
     // Campos que se pueden asignar en masa
@@ -37,5 +42,24 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+//Relaciones de eloquent
+// Relación 1:1: Un usuario tiene UN perfil
+    public function profile()
+    {
+        return $this->hasOne(Profile::class);
+    }
+
+    // Relación 1:N: Un usuario tiene MUCHAS experiencias
+    public function experiences()
+    {
+        return $this->hasMany(Experience::class);
+    }
+
+    // Relación 1:N: Un usuario tiene MUCHOS posts
+    public function posts()
+    {
+        // Usamos 'latest()' para ordenar por fecha de creación descendente
+        return $this->hasMany(Post::class)->latest(); 
     }
 }
