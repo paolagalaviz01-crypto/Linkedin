@@ -10,17 +10,23 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-height: 100vh;
 }
 
+/* ---------------------- */
+/* LOGIN BOX */
+/* ---------------------- */
 .container {
   max-width: 360px;
-  margin-top: 60px;
+  margin-top: 80px;
   text-align: center;
+  flex-grow: 1;
 }
+
 .error-message p {
-    color: red;
-    margin: 0;
-    font-size: 0.9rem;
+  color: red;
+  margin: 0;
+  font-size: 0.9rem;
 }
 
 .logo {
@@ -83,19 +89,51 @@ input[type="password"] {
   border-radius: 6px;
 }
 
+/* ---------------------- */
+/* AJUSTES PARA INTEGRAR 'MOSTRAR' DENTRO DEL INPUT */
+/* ---------------------- */
+
 .password-container {
-  position: relative;
+    /* Ya no necesita ser flex. Solo necesita ser un punto de referencia para el botón. */
+    width: 100%;
+    position: relative;
+    /* Elimina el display: flex; que tenías */
+}
+
+/* El input debe ocupar todo el ancho, pero con padding extra a la derecha */
+.password-container input {
+    width: 100%;
+    /* Sobrescribe los estilos globales de input[type="password"] para asegurar el espacio. */
+    padding: 12px 15px; /* Padding vertical y a la izquierda */
+    
+    /* **CLAVE:** Aumenta el padding-right. El botón es ~45px de ancho + 12px right. 
+       Usamos 65px para ser seguros. */
+    padding-right: 65px; 
+    margin: 8px 0; /* Mantiene el margen del estilo global */
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box; 
+    font-size: 14px; /* O el tamaño que prefieras */
 }
 
 .show-password {
-  position: absolute;
-  top: 12px;
-  right: 10px;
-  color: #0073b1;
-  cursor: pointer;
-  font-size: 14px;
+    position: absolute; /* CLAVE: Flotar sobre el input */
+    right: 12px; /* Alineado con el padding derecho del input */
+    top: 50%; /* Centrado verticalmente */
+    transform: translateY(-50%);
+    
+    color: #0a66c2;
+    font-size: 14px;
+    cursor: pointer;
+    user-select: none;
+    line-height: 1.2;
+    
+    /* **CLAVE:** Ancho fijo para evitar que el input se mueva al cambiar entre 'Mostrar'/'Ocultar' */
+    width: 50px; /* Ancho suficiente para 'Ocultar' */
+    text-align: right;
+    font-weight: 600; /* LinkedIn usa un texto ligeramente más grueso */
+    z-index: 10;
 }
-
 .forgot-password {
   display: block;
   text-align: left;
@@ -139,47 +177,102 @@ input[type="password"] {
   font-weight: bold;
 }
 
-footer {
-  margin-top: 40px;
-  font-size: 12px;
-  color: #666;
-  text-align: center;
-  padding: 0 20px;
-}
-
-footer a {
-  color: #666;
-  text-decoration: none;
-}
-
-.logoizq {
-  height: 80px; /* Ajusta el tamaño del logo */
-  cursor: pointer; /* Para que parezca clickeable */
-}
-
-/* Logo arriba a la izquierda */
+/* ---------------------- */
+/* LOGO IZQUIERDO ARRIBA */
+/* ---------------------- */
 .header {
   position: absolute;
   top: 20px;
   left: 40px;
 }
 
-.password-container {
-  justify-content: space-between;
-    align-items: center;
-  border-radius: 5px;
-}
-
-.password-container input {
-  font-size: 14px;
-  flex: 1;
-}
-
-.show-password {
-  color: #0a66c2;
-  font-size: 14px;
+.logoizq {
+  height: 80px;
   cursor: pointer;
-  user-select: none;
-  margin-left: 8px;  
-   line-height: 1.2;  
+}
+
+/* RESPONSIVO PARA LOGO */
+@media (max-width: 768px) {
+  .header {
+    left: 20px;
+  }
+  .logoizq {
+    height: 65px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    left: 10px;
+    top: 10px;
+  }
+  .logoizq {
+    height: 55px;
+  }
+}
+
+/* ---------------------- */
+/* FOOTER ESTILO LINKEDIN */
+/* ---------------------- */
+.footer {
+  width: 100%;
+  background: #fff;
+  border-top: 1px solid #ddd;
+  padding: 20px 0;
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+  margin-top: auto;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  align-items: center;
+  padding: 0 10px;
+}
+
+.footer-logo {
+  height: 14px;
+  vertical-align: middle;
+  opacity: 0.7;
+}
+
+.footer-content a {
+  color: #666;
+  text-decoration: none;
+}
+
+.footer-content a:hover {
+  text-decoration: underline;
+}
+
+.footer-lang {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-lang select {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+
+/* ---------------------- */
+/* RESPONSIVIDAD FOOTER */
+/* ---------------------- */
+@media (max-width: 600px) {
+  .footer-content {
+    flex-direction: column;
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .footer-lang select {
+    font-size: 11px;
+  }
 }

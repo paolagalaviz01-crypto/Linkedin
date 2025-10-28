@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\UsuarioController; 
+use App\Http\Controllers\RegisterStepsController;
 
 
 Route::get('/login', [AutentificacionControler::class, 'showLogin'])->name('login');
@@ -49,3 +50,60 @@ Route::post('/register', [RegisterController::class, 'register']);
 Route::get('/usuarios/editar/{id}', [UsuarioController::class, 'edit'])->name('usuarios.edit');
 Route::post('/usuarios/actualizar-status/{id}', [UsuarioController::class, 'updateStatus'])->name('usuarios.updateStatus');
 Route::post('/usuarios/eliminar/{id}', [UsuarioController::class, 'destroy'])->name('usuarios.destroy');
+
+
+// Registro por pasos
+Route::get('/register', [RegisterStepsController::class, 'step1'])->name('register.step1');
+Route::post('/register', [RegisterStepsController::class, 'postStep1']);
+
+Route::get('/register/name', [RegisterStepsController::class, 'step2'])->name('register.step2');
+Route::post('/register/name', [RegisterStepsController::class, 'postStep2']);
+
+Route::get('/register/estudiante', [RegisterStepsController::class, 'step3'])->name('register.step3');
+Route::post('/register/estudiante', [RegisterStepsController::class, 'postStep3']);
+
+Route::get('/register/profesional', [RegisterStepsController::class, 'step4'])->name('register.step4');
+Route::post('/register/profesional', [RegisterStepsController::class, 'postStep4']);
+
+// Ruta para mostrar la confirmación por correo
+Route::get('/register/confirmacion', [RegisterStepsController::class, 'confirmacion'])->name('register.confirmacion');
+
+// Ruta para verificar el código enviado
+Route::post('/register/verificar-codigo', [RegisterStepsController::class, 'verificarCodigo'])
+    ->name('register.verificarCodigo');
+
+
+Route::post('/register/resend-code', [RegisterStepsController::class, 'resendCode'])->name('register.resendCode');
+Route::post('/register/skip-verification', [RegisterStepsController::class, 'skipVerification'])
+    ->name('register.skipVerification');
+
+// Mostrar formulario para ingresar número o verificar
+Route::get('/register/verificar-telefono', [RegisterStepsController::class, 'showVerificarTelefono'])
+    ->name('register.verificarTelefono');
+
+// Enviar código al número ingresado
+Route::post('/register/sendPhoneCode', [RegisterStepsController::class, 'sendPhoneCode'])
+    ->name('register.sendPhoneCode');
+
+// Verificar código ingresado
+Route::post('/register/verificar-telefono', [RegisterStepsController::class, 'verifyPhoneCode'])
+    ->name('register.verificarTelefono.post');
+
+// Reenviar código
+Route::post('/register/resendPhoneCode', [RegisterStepsController::class, 'resendPhoneCode'])
+    ->name('register.resendPhoneCode');
+
+// Resetear número (volver a ingresar número)
+Route::post('/register/resetPhoneNumber', [RegisterStepsController::class, 'resetPhoneNumber'])
+    ->name('register.phoneNumberReset');
+
+// Verificar más tarde
+Route::post('/register/verificar-telefono-luego', [RegisterStepsController::class, 'skipPhoneVerification'])
+    ->name('register.verificarTelefono.luego');
+
+ Route::post('/register/phone-number/reset', [RegisterStepsController::class, 'resetPhoneNumber'])
+    ->name('register.phoneNumberReset');
+
+// Mostrar formulario para ingresar número de teléfono
+Route::get('/register/phone-number', [RegisterStepsController::class, 'showPhoneNumberForm'])
+    ->name('register.phoneNumberForm');

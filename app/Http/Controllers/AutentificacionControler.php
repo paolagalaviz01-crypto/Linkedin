@@ -21,50 +21,74 @@ class AutentificacionControler extends Controller
     /**
      * Inicia sesión del usuario.
      */
-    public function login(Request $request)
-    {
-        // Validación de campos
-        $request->validate([
-            'email' => 'required|email',
-            'password' => 'required'
-        ]);
+  public function login(Request $request)
+{
+    // Validación de campos
+    $request->validate([
+        'email' => 'required', // puede ser email o teléfono
+        'password' => 'required'
+    ]);
 
-        // Buscar usuario por email
-        $usuario = User::where('email', $request->email)->first();
+    $loginInput = $request->email; // email o teléfono ingresado por el usuario
+    $usuario = null;
 
-        // Validar credenciales
-        if (!$usuario || !Hash::check($request->password, $usuario->password)) {
-            return back()->withErrors(['email' => 'Credenciales incorrectas.']);
+    // Primero intentar buscar por email
+    if (filter_var($loginInput, FILTER_VALIDATE_EMAIL)) {
+        $usuario = User::where('email', $loginInput)->first();
+    }
+
+    // Si no se encontró por email, buscar por teléfono
+    if (!$usuario) {
+        // Limpiar el input, dejando solo números
+        $telInput = preg_replace('/\D/', '', $loginInput);
+
+        $usuario = User::whereNotNull('phone_verified_at') // solo usuarios con teléfono verificado
+            ->get()
+            ->first(function ($user) use ($telInput) {
+                // Comparar los últimos 10 dígitos del número en BD
+                return substr(preg_replace('/\D/', '', $user->phone_number), -10) === $telInput;
+            });
+
+        // Si no se encontró ningún usuario
+        if (!$usuario) {
+            return back()->withErrors([
+                'email' => 'No hay registro del número ingresado o no está verificado. Pruebe con su correo.',
+            ])->withInput();
         }
+    }
 
-        // Verificar si el usuario está bloqueado
-        if ($usuario->status === 'blocked') {
-            return back()->withErrors(['email' => 'Tu cuenta está bloqueada. Contacta con soporte.']);
-        }
+    // Validar contraseña
+    if (!Hash::check($request->password, $usuario->password)) {
+        return back()->withErrors(['email' => 'Credenciales incorrectas.'])->withInput();
+    }
 
-         // Revisar status
+    // Verificar si el usuario está bloqueado
+    if ($usuario->status === 'blocked') {
+        return back()->withErrors(['email' => 'Tu cuenta está bloqueada. Contacta con soporte.']);
+    }
+
+    // Verificar si está suspendido
     if ($usuario->status === 'suspended') {
         return back()->withErrors(['email' => 'Su cuenta ha sido suspendida']);
-                
     }
-    
 
-        // Guardar datos en sesión
-        Session::put('user_id', $usuario->id);
-        Session::put('role', $usuario->role);
-        Session::put('nombre', $usuario->name);
-        Session::put('status', $usuario->status);
+    // Guardar datos en sesión
+    Session::put('user_id', $usuario->id);
+    Session::put('role', $usuario->role);
+    Session::put('nombre', $usuario->name);
+    Session::put('status', $usuario->status);
 
-        // Redirigir según rol
-        switch ($usuario->role) {
-            case 'admin':
-                return redirect()->route('admin.inicioadmin');
-            case 'company':
-                return redirect()->route('company.dashboard');
-            default:
-                return redirect()->route('home');
-        }
+    // Redirigir según rol
+    switch ($usuario->role) {
+        case 'admin':
+            return redirect()->route('admin.inicioadmin');
+        case 'company':
+            return redirect()->route('company.dashboard');
+        default:
+            return redirect()->route('home');
     }
+}
+
 
     /**
      * Cierra sesión del usuario.

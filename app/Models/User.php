@@ -20,14 +20,21 @@ class User extends Authenticatable
 
     // Campos que se pueden asignar en masa
     protected $fillable = [
-        'name',
-        'email',
-        'password',
-        'role',
-        'status',
-        'phone_number',
-        'email_verified_at',
-    ];
+    'name',
+    'lastname',
+    'email',
+    'password',
+    'role',
+    'status',
+    'phone_number',
+    'email_verified_at',
+    'institution',
+    'career',
+    'last_position',
+    'work_institution',
+    'phone_verified_at',
+];
+
 
     // Campos que se ocultan al serializar
     protected $hidden = [
