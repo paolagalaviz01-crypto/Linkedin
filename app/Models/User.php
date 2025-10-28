@@ -6,6 +6,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 //Importar modelos
 use App\Models\Profile;
 use App\Models\Experience;
@@ -43,6 +44,16 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+     //Accesor para obtener la inicial del nombre del usuario en mayúscula.  
+    protected function profileInitial(): Attribute
+    {
+        return Attribute::make(
+            // La función 'get' define la lógica de cálculo
+            get: fn () => strtoupper(substr($this->name, 0, 1)),
+        );
+    }
+
 //Relaciones de eloquent
 // Relación 1:1: Un usuario tiene UN perfil
     public function profile()
