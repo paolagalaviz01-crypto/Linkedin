@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Perfil - LinkedIn</title>
-    <link rel="stylesheet" href="css/perfil.css"> 
+    <link rel="stylesheet" href="{{ asset('css/perfil.css') }}">
 
     <style>
         /* MANTENIDOS: Estilos de cursor específicos que mejoran la UX */
@@ -196,16 +196,17 @@
 
     <main>
         <div class="main-content">
+
             
             <section class="profile">
                 <div class="banner">
                     <button class="edit-banner-btn" id="btnEditarBanner">Cambiar fondo</button>
                 </div>
                 <div class="profile-info">
-                    <div class="profile-pic">R</div>
+                    <div class="profile-pic">{{ $user->profile_initial ?? '' }}</div>
                     <div class="profile-text">
-                        <h2 id="nombre">RAUL FERNANDO CONTRERAS VILLAGOMEZ</h2>
-                        <p>Estudiante en facultad de informática culiacán</p>
+                        <h2 id="nombre">{{ $user->name }}</h2>
+                        <p>{{ $user->profile->headline }}</p>
                         <p class="location">Culiacán Rosales, Sinaloa, México • <a href="#" id="mostrarContacto">Información de contacto</a></p>
                         <div class="buttons">
                             <button class="primary">Tengo interés en...</button>
@@ -331,9 +332,9 @@
                 <p style="font-weight: 600; font-size: 14px; color: #0a66c2;">linkedin.com/in/raul-fernando-contreras-villagomez</p>
             </div>
 
-            <div style="margin-bottom: 10px;">
+             <div style="margin-bottom: 10px;">
                 <p style="font-size: 14px; color: #555; margin-bottom: 5px;">Enviar email</p>
-                <p style="font-weight: 600; font-size: 14px; color: #333;">r.contreras@info.uas.edu.mx</p>
+                <p style="font-weight: 600; font-size: 14px; color: #333;">{{ $user->email }}</p> 
             </div>
             
             <div id="cumpleanosDisplay" class="hidden-if-empty" style="margin-bottom: 10px;">
@@ -361,12 +362,12 @@
 
                     <div style="margin-bottom: 20px;">
                         <label for="email" style="display: block; font-size: 14px; color: #555; margin-bottom: 5px;">Email</label>
-                        <input type="email" id="email" value="r.contreras@info.uas.edu.mx" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px;" readonly>
+                        <input type="email" id="email" value="{{ $user->email }}" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px;" readonly>
                     </div>
 
                     <div style="margin-bottom: 20px;">
                         <label for="telefono" style="display: block; font-size: 14px; color: #555; margin-bottom: 5px;">Número de teléfono</label>
-                        <input type="text" id="telefono" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px;">
+                        <input type="text" id="telefono"value="{{ $user->phone_number ?? '' style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px;">
                     </div>
 
                     <div style="margin-bottom: 20px;">
