@@ -279,14 +279,26 @@ class RegisterStepsController extends Controller
 
     // Enviar código al teléfono
     public function sendPhoneCode(Request $request)
-    {
-        $request->validate([
-            'phone_number' => 'required|string|max:20',
+{
+    $request->validate([
+        'phone_number' => 'required|string|max:20',
+    ]);
+
+    $phone = $request->phone_number;
+    $code  = rand(100000, 999999);
+
+    try {
+        $sid   = env('TWILIO_SID');
+        $token = env('TWILIO_AUTH_TOKEN');
+        $from  = env('TWILIO_PHONE_NUMBER');
+
+        $client = new Client($sid, $token);
+        $client->messages->create($phone, [
+            'from' => $from,
+            'body' => "Tu código de verificación es: {$code}"
         ]);
 
-        $phone = $request->phone_number;
-        $code  = rand(100000, 999999);
-
+        // Si se envía correctamente:
         session([
             'phone_number' => $phone,
             'phone_verification_code' => $code,
@@ -296,20 +308,29 @@ class RegisterStepsController extends Controller
             'resend_time' => now()->addMinute(),
         ]);
 
-        // Enviar SMS vía Twilio
-        $sid   = env('TWILIO_SID');
-        $token = env('TWILIO_AUTH_TOKEN');
-        $from = env('TWILIO_PHONE_NUMBER');
-
-        $client = new Client($sid, $token);
-        $client->messages->create($phone, [
-            'from' => $from,
-            'body' => "Tu código de verificación es: {$code}"
-        ]);
-
         return redirect()->route('register.verificarTelefono')
                          ->with('success', 'Se ha enviado un código de verificación a tu teléfono.');
+
+    } catch (\Twilio\Exceptions\RestException $e) {
+        // Captura tanto "Invalid 'To'" como "unverified number"
+        $errorMessage = $e->getMessage();
+
+        if (str_contains($errorMessage, 'Invalid \'To\' Phone Number') ||
+            str_contains($errorMessage, 'unverified')) {
+
+            return back()->with([
+                'twilio_error' => 'No se pudo enviar el código. 
+                                   Verifica que tu número esté correcto o inténtalo más tarde.',
+            ])->withInput();
+        }
+
+        // Cualquier otro error inesperado
+        return back()->with([
+            'twilio_error' => 'Ocurrió un error al enviar el código. Intenta nuevamente.',
+        ])->withInput();
     }
+}
+
 
     // Mostrar formulario para verificar código (Paso 2)
     public function showVerificarTelefono()
