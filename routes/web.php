@@ -102,7 +102,7 @@ Route::post('/register/verificar-telefono-luego', [RegisterStepsController::clas
     ->name('register.verificarTelefono.luego');
 
  Route::post('/register/phone-number/reset', [RegisterStepsController::class, 'resetPhoneNumber'])
-    ->name('register.phoneNumberReset');
+    ->name('register.phoneNumberReset.alt');
 
 // Mostrar formulario para ingresar número de teléfono
 Route::get('/register/phone-number', [RegisterStepsController::class, 'showPhoneNumberForm'])
