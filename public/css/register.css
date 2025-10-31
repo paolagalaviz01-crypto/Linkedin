@@ -5,7 +5,7 @@
 
 body {
   background-color: #f3f2ef;
-  margin: 0;
+    margin: 0;
   padding: 0;
 }
 
@@ -50,14 +50,14 @@ body {
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  text-align: center;
-}
+            text-align: center;
+        }
 
 .title {
   font-size: 28px;
   font-weight: 400;
   color: #000;
-  margin-bottom: 20px;
+            margin-bottom: 20px;
   margin-top: -100px; /* súbelo un poco */
 }
 
@@ -79,7 +79,7 @@ body {
 /* Celulares verticales */
 @media (max-width: 480px) {
   .title {
-    font-size: 20px;
+            font-size: 20px;
   }
 }
 
@@ -103,16 +103,16 @@ label {
   font-size: 14px;
   color: #222;
   margin-bottom: 4px;
-}
+        }
 
-input[type="email"],
-input[type="password"] {
-  width: 100%;
+        input[type="email"], 
+        input[type="password"] {
+            width: 100%;
   padding: 10px 12px;
   border: 1px solid #ccc;
   border-radius: 4px;
   font-size: 14px;
-}
+        }
 
 .password-container {
   position: relative;
@@ -127,15 +127,15 @@ input[type="password"] {
   border: none;
   color: #0a66c2;
   cursor: pointer;
-  font-size: 13px;
+            font-size: 13px;
   font-weight: 600;
-}
+        }
 
-.checkbox-container {
-  display: flex;
-  align-items: center;
+        .checkbox-container {
+            display: flex;
+            align-items: center;
   gap: 8px;
-  font-size: 13px;
+            font-size: 13px;
   margin-bottom: 10px;
 }
 
@@ -151,32 +151,32 @@ input[type="password"] {
   text-decoration: none;
 }
 
-.btn-submit {
+        .btn-submit {
   width: 100%;
   padding: 14px;
-  background-color: #0a66c2;
-  color: #fff;
-  border: none;
+            background-color: #0a66c2;
+            color: #fff;
+            border: none;
   border-radius: 28px;
   font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
+            font-weight: bold;
+            cursor: pointer;
 }
 
 .btn-submit:hover {
   background-color: #004182;
-}
+        }
 
-.bottom-text {
-  margin-top: 20px;
+        .bottom-text {
+            margin-top: 20px;
   font-size: 14px;
-}
+        }
 
-.bottom-text a {
-  color: #0a66c2;
-  text-decoration: none;
-  font-weight: 500;
-}
+        .bottom-text a {
+            color: #0a66c2;
+            text-decoration: none;
+            font-weight: 500;
+        }
 
 .errors ul {
   color: red;
@@ -195,7 +195,7 @@ input[type="password"] {
   padding: 20px 0;
   text-align: center;
   font-size: 13px;
-  color: #666;
+            color: #666;
   position: relative;
   bottom: 0;
 }
