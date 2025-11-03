@@ -9,6 +9,7 @@ use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\RegisterStepsController;
 
 
+
 Route::get('/login', [AutentificacionControler::class, 'showLogin'])->name('login');
 Route::post('/login', [AutentificacionControler::class, 'login'])->name('login.post');
 Route::get('/logout', [AutentificacionControler::class, 'logout'])->name('logout');
@@ -50,6 +51,19 @@ Route::post('/register', [RegisterController::class, 'register']);
 Route::get('/usuarios/editar/{id}', [UsuarioController::class, 'edit'])->name('usuarios.edit');
 Route::post('/usuarios/actualizar-status/{id}', [UsuarioController::class, 'updateStatus'])->name('usuarios.updateStatus');
 Route::post('/usuarios/eliminar/{id}', [UsuarioController::class, 'destroy'])->name('usuarios.destroy');
+
+
+
+use App\Http\Controllers\ProfileController;
+
+// Ruta protegida por auth
+Route::middleware('auth')->group(function () {
+    Route::get('/perfil', [ProfileController::class, 'index'])->name('perfil');
+});
+
+
+
+
 
 
 // Registro por pasos
