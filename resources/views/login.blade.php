@@ -22,12 +22,8 @@
             <h2>Iniciar sesión</h2>
             <p class="small">Mantente al día con tus conexiones profesionales</p>
         @if ($errors->any())
-        <div class="error-message">
-            @foreach ($errors->all() as $error)
-                <p>{{ $error }}</p>
-            @endforeach
-        </div>
-    @endif
+             <p class="error">{{ $errors->first() }}</p>
+         @endif
 
             <input type="text" name="email" placeholder="Email o teléfono" required>
             <div class="password-container">
@@ -51,33 +47,14 @@
 
     <p class="signup-text">¿Estás empezando a usar LinkedIn? <a href="register">Unirse ahora</a></p>
 
-
-  </div>
-
-  <footer class="footer">
-        <div class="footer-content">
-            <img src="{{ asset('img/linkedin-small-icon.png') }}" alt="LinkedIn pequeño" class="footer-logo">
-            <span>© 2025</span>
-            <a href="#">Acerca de</a>
-            <a href="#">Accesibilidad</a>
-            <a href="#">Condiciones de uso</a>
-            <a href="#">Política de privacidad</a>
-            <a href="#">Política de cookies</a>
-            <a href="#">Política de copyright</a>
-            <a href="#">Política de marca</a>
-            <a href="#">Controles de invitados</a>
-            <a href="#">Pautas comunitarias</a>
-            <div class="footer-lang">
-                <label for="lang">Idioma</label>
-                <select id="lang">
-                    <option>Español (es)</option>
-                    <option>English (en)</option>
-                    <option>Português (pt)</option>
-                    <option>Français (fr)</option>
-                </select>
-            </div>
-        </div>
+    <footer>
+      <p>LinkedIn © 2025 · <a href="#">Condiciones de uso</a> · <a href="#">Política de privacidad</a> · 
+         <a href="#">Pautas comunitarias</a> · <a href="#">Política de cookies</a> · 
+         <a href="#">Política de copyright</a> · <a href="#">Enviar comentarios</a> · 
+         <a href="#">Idioma ▼</a>
+      </p>
     </footer>
+  </div>
 </body>
 
 

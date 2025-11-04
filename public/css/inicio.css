@@ -5,6 +5,7 @@ body {
     font-family: "Segoe UI", Arial, sans-serif;
     background-color: #f3f2ef;
     color: #333;
+    padding-top: 70px;
 }
 
 /* === ENCABEZADO === */
@@ -269,6 +270,128 @@ body {
 .vertical-separator:hover {
     color: #0a66c2;
 }
+
+
+        /* Navbar */
+        .navbar {
+            background: white;
+            padding: 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.08);
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1128px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            height: 52px;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo {
+            width: 34px;
+            height: 34px;
+            background: #0a66c2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            text-decoration: none;
+        }
+
+        .search-bar {
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 280px;
+            padding: 8px 12px 8px 36px;
+            border: none;
+            background: #eef3f8;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+        }
+
+        .nav-menu {
+            display: flex;
+            margin-left: auto;
+            gap: 4px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 4px 12px;
+            cursor: pointer;
+            color: #666;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-item:hover {
+            color: #000;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            margin-bottom: 2px;
+        }
+
+        .nav-item span {
+            font-size: 12px;
+        }
+
+        .nav-divider {
+            width: 1px;
+            height: 24px;
+            background: #e0e0e0;
+            margin: 0 4px;
+        }
+
+        .nav-premium {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            padding: 4px 12px;
+            cursor: pointer;
+            color: #915907;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-premium:hover {
+            color: #915907;
+        }
+
+        .nav-premium i {
+            font-size: 20px;
+            margin-bottom: 2px;
+        }
+
+        .nav-premium span {
+            font-size: 12px;
+        }
 
     
 

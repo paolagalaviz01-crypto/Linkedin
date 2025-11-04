@@ -73,6 +73,32 @@
         .back-btn:hover {
             color: #005582;
         }
+
+        .error-box {
+  background-color: #ffffffff;
+  color: #fd0116ff;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.error-box h2 {
+  margin-bottom: 10px;
+}
+
+.error-box p {
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+
+
+
+
+
+
+
     </style>
 </head>
 <body>
@@ -84,17 +110,39 @@
 
 <div class="container verification-container">
 
-    @if(!session('phone_verification_sent'))
-        {{-- Paso 1: Ingreso del número --}}
-        <h2>Ingresa tu número de teléfono</h2>
-        <p>Tu número será usado para verificar tu cuenta.</p>
+    @if (session('twilio_error'))
+    {{-- Error al enviar SMS --}}
+    <div class="error-box">
+        <h2>Hubo un problema</h2>
+        <p>{{ session('twilio_error') }}</p>
 
+        {{-- Reintentar ingreso del número --}}
         <form method="POST" action="{{ route('register.sendPhoneCode') }}">
             @csrf
             <input type="text" name="phone_number" placeholder="Ej. +521234567890" value="{{ old('phone_number') }}" required>
             <br><br>
-            <button type="submit" class="btn-submit">Continuar</button>
+            <button type="submit" class="btn-submit">Intentar de nuevo</button>
         </form>
+
+        {{-- Verificar más tarde --}}
+        <form method="POST" action="{{ route('register.verificarTelefono.luego') }}">
+            @csrf
+            <button type="submit" class="skip-btn">Verificar más tarde</button>
+        </form>
+    </div>
+
+@elseif(!session('phone_verification_sent'))
+    {{-- Paso 1: Ingreso del número --}}
+    <h2>Ingresa tu número de teléfono</h2>
+    <p>Tu número será usado para verificar tu cuenta.</p>
+
+    <form method="POST" action="{{ route('register.sendPhoneCode') }}">
+        @csrf
+        <input type="text" name="phone_number" placeholder="Ej. +521234567890" value="{{ old('phone_number') }}" required>
+        <br><br>
+        <button type="submit" class="btn-submit">Continuar</button>
+    </form>
+
     @else
         {{-- Paso 2: Verificación del código --}}
         <h2>Verifica tu número de teléfono</h2>
