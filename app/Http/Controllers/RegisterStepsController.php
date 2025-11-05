@@ -241,33 +241,49 @@ class RegisterStepsController extends Controller
 
     public function skipVerification(Request $request)
 {
-    // Crear usuario sin verificar el correo
-    $user = User::create([
-        'name' => session('name'),
-        'lastname' => session('lastname', null),
-        'email' => session('email'),
-        'password' => session('password'),
-        'institution' => session('institution', null),
-        'career' => session('career', null),
-        'last_position' => session('last_position', null),
-        'work_institution' => session('work_institution', null),
-        'role' => 'member',
-        'status' => 'active'
-    ]);
+    try {
+        // Verificar si el usuario ya existe
+        $existingUser = \App\Models\User::where('email', session('email'))->first();
 
-    session(['user_id' => $user->id]);
+        if ($existingUser) {
+            // Si el usuario ya existe, redirigir directamente a verificar teléfono
+            session(['user_id' => $existingUser->id]);
+            return redirect()->route('register.verificarTelefono');
+        }
 
-    // Limpiar sesión
-    session()->forget([
-        'name', 'lastname', 'email', 'password',
-        'institution', 'career', 'last_position', 'work_institution',
-        'verification_code', 'code_expires_at', 'resend_count', 'resend_time'
-    ]);
+        // Si no existe, crear nuevo usuario
+        $user = \App\Models\User::create([
+            'name' => session('name'),
+            'lastname' => session('lastname', null),
+            'email' => session('email'),
+            'password' => session('password'),
+            'institution' => session('institution', null),
+            'career' => session('career', null),
+            'last_position' => session('last_position', null),
+            'work_institution' => session('work_institution', null),
+            'role' => 'member',
+            'status' => 'active'
+        ]);
 
-    
+        // Guardar id del usuario en sesión
+        session(['user_id' => $user->id]);
 
-    return redirect()->route('register.verificarTelefono');
+        // Limpiar variables de sesión usadas
+        session()->forget([
+            'name', 'lastname', 'email', 'password',
+            'institution', 'career', 'last_position', 'work_institution',
+            'verification_code', 'code_expires_at', 'resend_count', 'resend_time'
+        ]);
+
+        // Redirigir a la verificación del teléfono
+        return redirect()->route('register.verificarTelefono');
+
+    } catch (\Exception $e) {
+        // En caso de error inesperado, también redirigir (opcional)
+        return redirect()->route('register.verificarTelefono');
+    }
 }
+
 
 /** ------------------------- TELEFONO ------------------------- */
 

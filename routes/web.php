@@ -121,3 +121,17 @@ Route::post('/register/verificar-telefono-luego', [RegisterStepsController::clas
 // Mostrar formulario para ingresar número de teléfono
 Route::get('/register/phone-number', [RegisterStepsController::class, 'showPhoneNumberForm'])
     ->name('register.phoneNumberForm');
+
+
+    Route::get('/mired', function () {
+    return view('mi red'); // el archivo sería resources/views/mired.blade.php
+})->name('mi red');
+
+
+Route::get('/inbox', function () {
+    return view('inbox'); 
+})->name('inbox');
+
+Route::get('/elementosguardados', function () {
+    return view('elementosguardados'); 
+})->name('elementosguardados');

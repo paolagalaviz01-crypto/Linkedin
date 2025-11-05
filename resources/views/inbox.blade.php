@@ -4,196 +4,97 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mensajes</title>
+
+     <link rel="stylesheet" href="{{ asset('css/font_awesome_6_0_0.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/inbox.css') }}">
     
-    <style>
-      
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f3f2ef; 
-            margin: 0;
-            padding: 0;
-            color: #333;
-        }
-        .inbox-container {
-            width: 900px; 
-            margin: 20px auto; 
-            display: flex;
-            flex-direction: column;
-            background-color: white;
-            border: 1px solid #ddd;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-        .inbox-header {
-            display: flex;
-            align-items: center;
-            padding: 15px 20px;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .inbox-header h2 {
-            font-size: 1.3rem;
-            margin: 0;
-            margin-right: 20px;
-        }
-     .search-box input {
-            padding: 8px 12px;
-            border: none;
-            background-color: #eef3f8; 
-            border-radius: 4px;
-            width: 220px;
-            outline: none;
-        }
-        .inbox-tabs { 
-            display: flex;
-            gap: 10px;
-            background-color: white;
-            padding: 10px 20px;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .tab-button {
-            background-color: transparent;
-            border: 1px solid #ccc; 
-            padding: 8px 15px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 14px;
-            color: #555;
-            transition: background-color 0.3s;
-            font-weight: 600;
-        }
-        .tab-button.active {
-            background-color: #058864; 
-            color: white;
-            border-color: #058864;
-        }
-        .content-split {
-            display: flex; 
-            min-height: 500px; 
-        }
-        .message-list-panel {
-            width: 35%; 
-            border-right: 1px solid #ddd;
-            overflow-y: auto;
-            background-color: white;
-        }
-        .message-detail-panel {
-            width: 65%; 
-            padding: 20px;
-            overflow-y: auto;
-            background-color: #fff;
-        }
-        .message-item {
-            display: flex;
-            align-items: flex-start;
-            padding: 12px 15px;
-            border-bottom: 1px solid #eee;
-            cursor: pointer;
-        }
-
-        .message-item.active-message {
-            background-color: #f7f7f7;
-            border-left: 3px solid #058864;
-            padding-left: 12px;
-        }
-
-        .profile-icon {
-            margin-right: 10px;
-            flex-shrink: 0;
-        }
-
-        .icon-cirle {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            object-fit: cover;
-        }
-
-        .message-info {
-            flex-grow: 1;
-            overflow: hidden;
-            line-height: 1.2;
-        }
-
-        .sender-name {
-            font-weight: bold;
-            margin: 0;
-            font-size: 14px;
-        }
-
-        .sponsored-tag {
-            color: #0073b1; 
-            font-size: 12px;
-            margin: 1px 0;
-        }
-
-        .message-preview {
-            color: #555;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            margin: 0;
-            font-size: 13px;
-        }
-
-        .message-date {
-            font-size: 11px;
-            color: #888;
-            margin-left: 10px;
-            flex-shrink: 0;
-        }
-        .detail-header {
-            border-bottom: 1px solid #eee;
-            padding-bottom: 15px;
-            margin-bottom: 15px;
-        }
-
-        .detail-sender {
-            font-size: 1.2rem;
-            font-weight: bold;
-            margin: 0;
-        }
-
-        .detail-sponsored {
-            color: #888;
-            font-size: 0.85rem;
-        }
-
-        .detail-content p {
-            font-size: 15px;
-            line-height: 1.4;
-        }
-
-        .join-button {
-            background-color: #0073b1; 
-            color: white;
-            border: none;
-            padding: 8px 20px;
-            border-radius: 20px;
-            cursor: pointer;
-            margin-top: 10px;
-            font-weight: bold;
-        }
-
-        .detail-footer {
-            border-top: 1px solid #eee;
-            padding-top: 15px;
-            margin-top: 20px;
-        }
-
-        .footer-text {
-            font-weight: bold;
-            margin: 5px 0;
-            font-size: 14px;
-        }
-
-        .footer-message {
-            font-size: 14px;
-            color: #333;
-        }
-
-    </style>
 </head>
+
+
+<header>
+<nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="{{ route('home') }}" class="logo">in</a>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Buscar">
+                </div>
+            </div>
+            <div class="nav-menu">
+                <a href="{{ route('home') }}" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Inicio</span>
+                </a>
+                <a href="{{ route('mi red') }}" class="nav-item">
+                    <i class="fas fa-user-friends"></i>
+                    <span>Mi red</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Empleos</span>
+                </a>
+                <a href="{{ route('inbox') }}" class="nav-item">
+                    <i class="fas fa-comment-dots"></i>
+                    <span>Mensajes</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-bell"></i>
+                    <span>Notificaciones</span>
+                </a>
+                <a href="#" class="nav-item" id="profile-btn">
+    <i class="fas fa-user-circle"></i>
+    <span>Yo</span>
+</a>
+                    <!-- Menú desplegable del perfil -->
+<div class="profile-menu" id="profile-menu">
+    <div class="profile-header">
+  <div class="avatar">
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Avatar">
+  </div>
+  <div class="profile-text">
+    <h4>Mario Meza Cuen</h4>
+    <p>--</p>
+
+    <!-- Contenedor de los botones -->
+    <div class="profile-buttons">
+      <a href="{{ route('perfil') }}" class="view-profile-btn">View profile</a>
+
+
+      <button class="verify-btn">Verify</button>
+    </div>
+  </div>
+</div>
+
+
+    <div class="menu-section">
+        <p class="menu-title">Cuenta</p>
+        <a href="#">Configuración y privacidad</a>
+        <a href="#">Ayuda</a>
+        <a href="#">Idioma</a>
+    </div>
+
+    <div class="menu-section">
+        <p class="menu-title">Gestionar</p>
+        <a href="#">Publicaciones y actividad</a>
+        <a href="#">Cuenta de empleo</a>
+    </div>
+
+    <a href="{{ route('logout') }}" class="signout-link">Cerrar sesión</a>
+</div>
+
+                <div class="nav-divider"></div>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-th"></i>
+                    <span>Para negocios</span>
+                </a>
+                
+            </div>
+        </div>
+    </nav>
+
+
+</header>
 <body>
 
 <div class="inbox-container">
@@ -250,5 +151,25 @@
     </div>
 </div>
 
+
+
+<script>
+    const profileBtn = document.getElementById('profile-btn');
+    const profileMenu = document.getElementById('profile-menu');
+
+    profileBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        profileMenu.classList.toggle('show');
+    });
+
+    // Cerrar el menú si haces clic fuera de él
+    document.addEventListener('click', (e) => {
+        if (!profileMenu.contains(e.target) && !profileBtn.contains(e.target)) {
+            profileMenu.classList.remove('show');
+        }
+    });
+</script>
 </body>
+
+
 </html>

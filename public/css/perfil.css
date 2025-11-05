@@ -1,14 +1,482 @@
+/* === VARIABLES DE COLOR === */
+:root {
+    --linkedin-blue: #0a66c2;
+    --background-gray: #f3f2ef;
+    --text-dark: #191919;
+    --text-muted: #666;
+    --border-light: #e0e0e0;
+}
+
+/* === RESETEO GLOBAL === */
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-  background-color: #f3f2ef;
-  padding-top: 70px;
+    background-color: var(--background-gray);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-dark);
+    padding-top: 70px;
 }
+
+/* === LAYOUT PRINCIPAL (3 COLUMNAS) === */
+.linkedin-container {
+    display: grid;
+    grid-template-columns: 225px 1fr 300px;
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* === TARJETAS (CARDS) === */
+.card {
+    background-color: white;
+    border-radius: 10px;
+    border: 1px solid var(--border-light);
+    margin-bottom: 8px;
+    overflow: hidden;
+    padding: 0;
+}
+
+h3, h4 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+p {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+a {
+    color: var(--linkedin-blue);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.action-btn {
+    background: none;
+    border: 1px solid var(--linkedin-blue);
+    color: var(--linkedin-blue);
+    padding: 5px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* === COLUMNA IZQUIERDA (Perfil / Navegación) === */
+.left-column {
+    position: sticky;
+    top: 15px;
+    align-self: start;
+}
+
+.profile-card {
+    text-align: center;
+    padding-bottom: 10px;
+}
+
+.profile-bg {
+    height: 56px;
+    background-color: #90b8b8;
+}
+
+.profile-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 2px solid white;
+    margin-top: -36px;
+    margin-bottom: 10px;
+    background-color: #ccc;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.profile-info {
+    padding: 0 10px;
+}
+
+.location {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.profile-links {
+    padding: 8px 10px 0;
+    border-top: 1px solid var(--border-light);
+    margin-top: 10px;
+}
+
+.link-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+    font-size: 12px;
+}
+
+/* === COLUMNA CENTRAL (Feed) === */
+.sort-by-bar {
+    text-align: right;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 5px 0 10px;
+}
+
+.create-post-card {
+    padding: 10px 15px;
+}
+
+.post-input-area {
+    display: flex;
+    align-items: center;
+    padding-bottom: 10px;
+}
+
+.post-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #ccc;
+}
+
+.post-input-area input {
+    flex-grow: 1;
+    border: 1px solid #ccc;
+    border-radius: 24px;
+    padding: 10px 15px;
+    margin-left: 10px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.post-actions {
+    display: flex;
+    justify-content: space-around;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-light);
+}
+
+.post-actions button {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 8px 10px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+}
+
+.post-actions button i {
+    margin-right: 5px;
+    font-size: 16px;
+}
+
+.post-actions button:hover {
+    background-color: #f0f0f0;
+}
+
+/* === COLUMNA DERECHA === */
+.right-column {
+    position: sticky;
+    top: 15px;
+    align-self: start;
+}
+
+/* === NAVBAR === */
+.navbar {
+    background: white;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.08);
+    z-index: 100;
+}
+
+.nav-container {
+    max-width: 1128px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    height: 52px;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo {
+    width: 34px;
+    height: 34px;
+    background: var(--linkedin-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+.search-bar {
+    position: relative;
+}
+
+.search-bar input {
+    width: 280px;
+    padding: 8px 12px 8px 36px;
+    border: none;
+    background: #eef3f8;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.search-bar i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+}
+
+.nav-menu {
+    display: flex;
+    margin-left: auto;
+    gap: 4px;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 12px;
+    cursor: pointer;
+    color: #666;
+    text-decoration: none;
+}
+
+.nav-item:hover {
+    color: #000;
+}
+
+.nav-item i {
+    font-size: 20px;
+    margin-bottom: 2px;
+}
+
+.nav-item span {
+    font-size: 12px;
+}
+
+.nav-divider {
+    width: 1px;
+    height: 24px;
+    background: #e0e0e0;
+    margin: 0 4px;
+}
+
+.nav-premium {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 4px 12px;
+    color: #915907;
+    cursor: pointer;
+}
+
+/* === MENÚ DE PERFIL (Desplegable) === */
+.profile-wrapper {
+    position: relative;
+}
+
+.profile-menu {
+  position: absolute;
+  top: 60px;
+  right: 320px;
+  width: 260px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  display: none;
+  flex-direction: column;
+  z-index: 200;
+  padding: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.profile-menu.show {
+  display: flex;
+}
+
+/* --- Encabezado del menú --- */
+.profile-top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.profile-top .avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  margin-right: 10px;
+  object-fit: cover;
+}
+
+.profile-info h4 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.profile-info p {
+  font-size: 13px;
+  color: #666;
+  margin: 0;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 10px;
+}
+
+.profile-header .avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: #e0e0e0;
+}
+
+.profile-header .avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- Botones debajo del perfil --- */
+.profile-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.view-profile-btn {
+  background: #fff;
+  border: 1px solid var(--linkedin-blue);
+  color: var(--linkedin-blue);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.verify-btn {
+  background-color: var(--linkedin-blue);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.view-profile-btn:hover {
+  background-color: #f3f2ef;
+}
+
+.verify-btn:hover {
+  background-color: #004182;
+}
+
+/* --- Secciones del menú --- */
+.menu-section {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+  border-top: 1px solid #e0e0e0;
+  padding-top: 8px;
+}
+
+.menu-section .menu-title {
+  font-weight: 600;
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 4px;
+}
+
+.menu-section a {
+  font-size: 13px;
+  color: #333;
+  text-decoration: none;
+  padding: 4px 0;
+}
+
+.menu-section a:hover {
+  color: var(--linkedin-blue);
+}
+
+.premium-icon {
+  margin-right: 4px;
+  font-size: 14px;
+}
+
+/* --- Sign Out --- */
+.signout-link {
+  border-top: 1px solid #e0e0e0;
+  padding-top: 8px;
+  font-weight: 600;
+  color: var(--linkedin-blue);
+  text-align: center;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.signout-link:hover {
+  background-color: #f3f2ef;
+  border-radius: 6px;
+}
+
+.profile-wrapper {
+  position: relative; /* 🔹 Importante: el menú se posiciona relativo a este contenedor */
+}
+
+
+.profile-menu.show {
+  display: flex;
+}
+
+.profile-info h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #000;
+}
+
+.profile-info p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #666;
+}
+
 
 /* HEADER */
 header {
@@ -519,29 +987,7 @@ button.secondary:hover {
             margin: 0 4px;
         }
 
-        .nav-premium {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            padding: 4px 12px;
-            cursor: pointer;
-            color: #915907;
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .nav-premium:hover {
-            color: #915907;
-        }
-
-        .nav-premium i {
-            font-size: 20px;
-            margin-bottom: 2px;
-        }
-
-        .nav-premium span {
-            font-size: 12px;
-        }
+       
 
 .profile-menu {
   position: absolute;

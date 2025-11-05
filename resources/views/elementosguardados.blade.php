@@ -4,439 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mis cosas | LinkedIn</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, system-ui, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background-color: #f3f2ef;
-            color: #000000e6;
-        }
-
-        /* Navbar */
-        .navbar {
-            background: white;
-            padding: 0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.08);
-            z-index: 100;
-        }
-
-        .nav-container {
-            max-width: 1128px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            padding: 0 24px;
-            height: 52px;
-        }
-
-        .nav-left {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .logo {
-            width: 34px;
-            height: 34px;
-            background: #0a66c2;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            font-size: 20px;
-            text-decoration: none;
-        }
-
-        .search-bar {
-            position: relative;
-        }
-
-        .search-bar input {
-            width: 280px;
-            padding: 8px 12px 8px 36px;
-            border: none;
-            background: #eef3f8;
-            border-radius: 4px;
-            font-size: 14px;
-        }
-
-        .search-bar i {
-            position: absolute;
-            left: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #666;
-        }
-
-        .nav-menu {
-            display: flex;
-            margin-left: auto;
-            gap: 4px;
-        }
-
-        .nav-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 4px 12px;
-            cursor: pointer;
-            color: #666;
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .nav-item:hover {
-            color: #000;
-        }
-
-        .nav-item i {
-            font-size: 20px;
-            margin-bottom: 2px;
-        }
-
-        .nav-item span {
-            font-size: 12px;
-        }
-
-        .nav-divider {
-            width: 1px;
-            height: 24px;
-            background: #e0e0e0;
-            margin: 0 4px;
-        }
-
-        .nav-premium {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            padding: 4px 12px;
-            cursor: pointer;
-            color: #915907;
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .nav-premium:hover {
-            color: #915907;
-        }
-
-        .nav-premium i {
-            font-size: 20px;
-            margin-bottom: 2px;
-        }
-
-        .nav-premium span {
-            font-size: 12px;
-        }
-
-        /* Main Content */
-        .main-container {
-            max-width: 1128px;
-            margin: 76px auto 0;
-            padding: 24px;
-        }
-
-        .content-card {
-            background: white;
-            border-radius: 8px;
-            border: 1px solid #e0e0e0;
-            overflow: hidden;
-        }
-
-        .card-header {
-            padding: 20px 24px;
-            border-bottom: 1px solid #e0e0e0;
-        }
-
-        .card-header h1 {
-            font-size: 20px;
-            font-weight: 600;
-            color: rgba(0, 0, 0, 0.9);
-        }
-
-        .empty-state {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 80px 40px;
-            text-align: center;
-        }
-
-        .empty-illustration {
-            width: 200px;
-            height: 160px;
-            margin-bottom: 24px;
-            position: relative;
-        }
-
-        .illustration-img {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .illustration-person {
-            width: 80px;
-            height: 120px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 50px 50px 0 0;
-            position: relative;
-        }
-
-        .illustration-head {
-            width: 40px;
-            height: 40px;
-            background: #f4c4a0;
-            border-radius: 50%;
-            position: absolute;
-            top: -20px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .illustration-hair {
-            width: 50px;
-            height: 30px;
-            background: #2d2d2d;
-            border-radius: 50% 50% 0 0;
-            position: absolute;
-            top: -25px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .illustration-laptop {
-            width: 70px;
-            height: 45px;
-            background: #d0d0d0;
-            position: absolute;
-            top: 50px;
-            left: 50%;
-            transform: translateX(-50%);
-            border-radius: 2px;
-        }
-
-        .illustration-chair {
-            width: 100px;
-            height: 80px;
-            background: #94b8d1;
-            border-radius: 10px 10px 50px 50px;
-            position: absolute;
-            bottom: -80px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .chair-seat {
-            width: 100px;
-            height: 10px;
-            background: #7a9eb5;
-            position: absolute;
-            top: 15px;
-        }
-
-        .chair-leg {
-            width: 6px;
-            height: 40px;
-            background: #7a9eb5;
-            position: absolute;
-            bottom: -40px;
-        }
-
-        .chair-leg-left {
-            left: 15px;
-        }
-
-        .chair-leg-right {
-            right: 15px;
-        }
-
-        .empty-state h2 {
-            font-size: 20px;
-            font-weight: 600;
-            color: rgba(0, 0, 0, 0.9);
-            margin-bottom: 8px;
-        }
-
-        .empty-state p {
-            font-size: 14px;
-            color: rgba(0, 0, 0, 0.6);
-            line-height: 1.5;
-            max-width: 480px;
-        }
-
-        .empty-state a {
-            color: #0a66c2;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .empty-state a:hover {
-            text-decoration: underline;
-        }
-
-        /* Footer */
-        .footer {
-            max-width: 1128px;
-            margin: 24px auto 0;
-            padding: 24px;
-        }
-
-        .footer-content {
-            background: white;
-            border-radius: 8px;
-            padding: 24px;
-            border: 1px solid #e0e0e0;
-        }
-
-        .footer-sections {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 32px;
-            margin-bottom: 24px;
-        }
-
-        .footer-section h3 {
-            font-size: 14px;
-            font-weight: 600;
-            color: rgba(0, 0, 0, 0.9);
-            margin-bottom: 12px;
-        }
-
-        .footer-section a {
-            display: block;
-            font-size: 14px;
-            color: rgba(0, 0, 0, 0.6);
-            text-decoration: none;
-            margin-bottom: 8px;
-        }
-
-        .footer-section a:hover {
-            color: #0a66c2;
-            text-decoration: underline;
-        }
-
-        .footer-actions {
-            display: flex;
-            gap: 24px;
-            padding-top: 16px;
-            border-top: 1px solid #e0e0e0;
-        }
-
-        .footer-action {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            cursor: pointer;
-        }
-
-        .action-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: rgba(0, 0, 0, 0.08);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-        }
-
-        .action-content h4 {
-            font-size: 14px;
-            font-weight: 600;
-            color: rgba(0, 0, 0, 0.9);
-            margin-bottom: 2px;
-        }
-
-        .action-content p {
-            font-size: 12px;
-            color: rgba(0, 0, 0, 0.6);
-        }
-
-        .footer-bottom {
-            margin-top: 24px;
-            padding-top: 16px;
-            border-top: 1px solid #e0e0e0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 12px;
-            color: rgba(0, 0, 0, 0.6);
-        }
-
-        .language-selector {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 4px 12px;
-            border: 1px solid rgba(0, 0, 0, 0.6);
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: 600;
-            color: rgba(0, 0, 0, 0.9);
-        }
-
-        .language-selector:hover {
-            background: rgba(0, 0, 0, 0.04);
-        }
-
-        @media (max-width: 1024px) {
-            .footer-sections {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .nav-menu {
-                gap: 0;
-            }
-
-            .nav-item span,
-            .nav-premium span {
-                display: none;
-            }
-
-            .footer-sections {
-                grid-template-columns: 1fr;
-            }
-
-            .footer-actions {
-                flex-direction: column;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="{{ asset('css/font_awesome_6_0_0.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/elementosguardados.css') }}">
 </head>
-<body>
-    <!-- Navbar -->
+
+<header>
+
     <nav class="navbar">
         <div class="nav-container">
             <div class="nav-left">
-                <a href="#" class="logo">in</a>
+                <a href="{{ route('home') }}" class="logo">in</a>
                 <div class="search-bar">
                     <i class="fas fa-search"></i>
                     <input type="text" placeholder="Buscar">
                 </div>
             </div>
             <div class="nav-menu">
-                <a href="#" class="nav-item">
+                <a href="{{ route('home') }}" class="nav-item">
                     <i class="fas fa-home"></i>
                     <span>Inicio</span>
                 </a>
-                <a href="#" class="nav-item">
+                <a href="{{ route('mi red') }}" class="nav-item">
                     <i class="fas fa-user-friends"></i>
                     <span>Mi red</span>
                 </a>
@@ -444,7 +32,7 @@
                     <i class="fas fa-briefcase"></i>
                     <span>Empleos</span>
                 </a>
-                <a href="#" class="nav-item">
+                <a href="{{ route('inbox') }}" class="nav-item">
                     <i class="fas fa-comment-dots"></i>
                     <span>Mensajes</span>
                 </a>
@@ -452,22 +40,61 @@
                     <i class="fas fa-bell"></i>
                     <span>Notificaciones</span>
                 </a>
-                <a href="#" class="nav-item">
-                    <i class="fas fa-user-circle"></i>
-                    <span>Yo</span>
-                </a>
+                <a href="#" class="nav-item" id="profile-btn">
+    <i class="fas fa-user-circle"></i>
+    <span>Yo</span>
+</a>
+                    <!-- Menú desplegable del perfil -->
+<div class="profile-menu" id="profile-menu">
+    <div class="profile-header">
+  <div class="avatar">
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Avatar">
+  </div>
+  <div class="profile-text">
+    <h4>Mario Meza Cuen</h4>
+    <p>--</p>
+
+    <!-- Contenedor de los botones -->
+    <div class="profile-buttons">
+      <a href="{{ route('perfil') }}" class="view-profile-btn">View profile</a>
+
+
+      <button class="verify-btn">Verify</button>
+    </div>
+  </div>
+</div>
+
+
+    <div class="menu-section">
+        <p class="menu-title">Cuenta</p>
+        <a href="#">Configuración y privacidad</a>
+        <a href="#">Ayuda</a>
+        <a href="#">Idioma</a>
+    </div>
+
+    <div class="menu-section">
+        <p class="menu-title">Gestionar</p>
+        <a href="#">Publicaciones y actividad</a>
+        <a href="#">Cuenta de empleo</a>
+    </div>
+
+    <a href="{{ route('logout') }}" class="signout-link">Cerrar sesión</a>
+</div>
+
                 <div class="nav-divider"></div>
                 <a href="#" class="nav-item">
                     <i class="fas fa-th"></i>
                     <span>Para negocios</span>
                 </a>
-                <a href="#" class="nav-premium">
-                    <i class="fas fa-crown"></i>
-                    <span>Probar Premium por 0 MXN</span>
-                </a>
+                
             </div>
         </div>
     </nav>
+
+
+</header>
+
+<body>
 
     <!-- Main Content -->
     <div class="main-container">
@@ -588,5 +215,22 @@
             </div>
         </div>
     </footer>
+
+    <script>
+                   const profileBtn = document.getElementById('profile-btn');
+    const profileMenu = document.getElementById('profile-menu');
+
+    profileBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        profileMenu.classList.toggle('show');
+    });
+
+    // Cerrar el menú si haces clic fuera de él
+    document.addEventListener('click', (e) => {
+        if (!profileMenu.contains(e.target) && !profileBtn.contains(e.target)) {
+            profileMenu.classList.remove('show');
+        }
+    });
+    </script>
 </body>
 </html>

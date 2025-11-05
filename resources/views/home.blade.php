@@ -11,18 +11,18 @@
     <nav class="navbar">
         <div class="nav-container">
             <div class="nav-left">
-                <a href="#" class="logo">in</a>
+                <a href="{{ route('home') }}" class="logo">in</a>
                 <div class="search-bar">
                     <i class="fas fa-search"></i>
                     <input type="text" placeholder="Buscar">
                 </div>
             </div>
             <div class="nav-menu">
-                <a href="#" class="nav-item">
+                <a href="{{ route('home') }}" class="nav-item">
                     <i class="fas fa-home"></i>
                     <span>Inicio</span>
                 </a>
-                <a href="#" class="nav-item">
+                <a href="{{ route('mi red') }}" class="nav-item">
                     <i class="fas fa-user-friends"></i>
                     <span>Mi red</span>
                 </a>
@@ -30,7 +30,7 @@
                     <i class="fas fa-briefcase"></i>
                     <span>Empleos</span>
                 </a>
-                <a href="#" class="nav-item">
+                <a href="{{ route('inbox') }}" class="nav-item">
                     <i class="fas fa-comment-dots"></i>
                     <span>Mensajes</span>
                 </a>
@@ -39,10 +39,18 @@
                     <span>Notificaciones</span>
                 </a>
                 <a href="#" class="nav-item" id="profile-btn">
-                    <i class="fas fa-user-circle"></i>
-                    <span>Yo</span>
-                </a>
-
+    <i class="fas fa-user-circle"></i>
+    <span>Yo</span>
+</a>
+                    <!-- Menú desplegable del perfil -->
+<div class="profile-menu" id="profile-menu">
+    <div class="profile-header">
+  <div class="avatar">
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Avatar">
+  </div>
+  <div class="profile-text">
+    <h4>Mario Meza Cuen</h4>
+    <p>--</p>
                 <!-- Menú desplegable del perfil -->
                 <div class="profile-menu" id="profile-menu">
                     <div class="profile-header">
@@ -102,16 +110,14 @@
                         <span>Connections</span>
                         <a href="#">Grow your network</a>
                     </div>
-                    <div class="link-item premium-promo">
-                        <span>Try for Premium</span>
-                        <p>Get for MX$0</p>
-                    </div>
                 </div>
             </div>
 
             <div class="card secondary-nav-card">
                 <ul>
-                    <li><i class="fa-solid fa-bookmark"></i> Saved items</li>
+                     <a href="{{ route('elementosguardados') }}" style="text-decoration: none; color: inherit;">
+                            <li><i class="fa-solid fa-bookmark"></i> Saved items</li>
+                    </a>
                     <li><i class="fa-solid fa-user-group"></i> Groups</li>
                     <li><i class="fa-solid fa-newspaper"></i> Newsletters</li>
                     <li><i class="fa-solid fa-calendar-day"></i> Events</li>

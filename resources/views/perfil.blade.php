@@ -4,29 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Perfil - LinkedIn</title>
-    <link rel="stylesheet" href="{{ asset('css/perfil.css') }}">
     <link rel="stylesheet" href="{{ asset('css/font_awesome_6_0_0.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/perfil.css') }}">
+    
 
    
 </head>
 
 <body>
     
-         <nav class="navbar">
+
+    <nav class="navbar">
         <div class="nav-container">
             <div class="nav-left">
-                <a href="#" class="logo">in</a>
+                <a href="{{ route('home') }}" class="logo">in</a>
                 <div class="search-bar">
                     <i class="fas fa-search"></i>
                     <input type="text" placeholder="Buscar">
                 </div>
             </div>
             <div class="nav-menu">
-                <a href="#" class="nav-item">
+                <a href="{{ route('home') }}" class="nav-item">
                     <i class="fas fa-home"></i>
                     <span>Inicio</span>
                 </a>
-                <a href="#" class="nav-item">
+                <a href="{{ route('mi red') }}" class="nav-item">
                     <i class="fas fa-user-friends"></i>
                     <span>Mi red</span>
                 </a>
@@ -34,7 +36,7 @@
                     <i class="fas fa-briefcase"></i>
                     <span>Empleos</span>
                 </a>
-                <a href="#" class="nav-item">
+                <a href="{{ route('inbox') }}" class="nav-item">
                     <i class="fas fa-comment-dots"></i>
                     <span>Mensajes</span>
                 </a>
@@ -52,7 +54,7 @@
   <div class="avatar">
     <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Avatar">
   </div>
-  <div class="profile-info">
+  <div class="profile-text">
     <h4>Mario Meza Cuen</h4>
     <p>--</p>
 
@@ -92,8 +94,6 @@
             </div>
         </div>
     </nav>
-   
-
     <main>
         <div class="main-content">
 
@@ -420,6 +420,21 @@
     </div>
 
     <script>
+
+        const profileBtn = document.getElementById('profile-btn');
+    const profileMenu = document.getElementById('profile-menu');
+
+    profileBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        profileMenu.classList.toggle('show');
+    });
+
+    // Cerrar el menú si haces clic fuera de él
+    document.addEventListener('click', (e) => {
+        if (!profileMenu.contains(e.target) && !profileBtn.contains(e.target)) {
+            profileMenu.classList.remove('show');
+        }
+    });
         // --- Referencias a los Modales principales ---
         const nombre = document.getElementById('nombre');
         const modalPerfil = document.getElementById('modalPerfil');
@@ -664,20 +679,7 @@
 
 
 
-        const profileBtn = document.getElementById('profile-btn');
-    const profileMenu = document.getElementById('profile-menu');
 
-    profileBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        profileMenu.classList.toggle('show');
-    });
-
-    // Cerrar el menú si haces clic fuera de él
-    document.addEventListener('click', (e) => {
-        if (!profileMenu.contains(e.target) && !profileBtn.contains(e.target)) {
-            profileMenu.classList.remove('show');
-        }
-    });
 
     </script>
 </body>
