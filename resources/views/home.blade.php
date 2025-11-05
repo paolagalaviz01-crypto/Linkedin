@@ -7,9 +7,6 @@
     <link rel="stylesheet" href="{{ asset('css/font_awesome_6_0_0.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/home.css') }}">
 
-    <style>
-        
-    </style>
 </head>
 <body>
 
@@ -54,7 +51,7 @@
   <div class="avatar">
     <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Avatar">
   </div>
-  <div class="profile-info">
+  <div class="profile-text">
     <h4>Mario Meza Cuen</h4>
     <p>--</p>
 
