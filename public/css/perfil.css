@@ -987,29 +987,7 @@ button.secondary:hover {
             margin: 0 4px;
         }
 
-        .nav-premium {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            padding: 4px 12px;
-            cursor: pointer;
-            color: #915907;
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .nav-premium:hover {
-            color: #915907;
-        }
-
-        .nav-premium i {
-            font-size: 20px;
-            margin-bottom: 2px;
-        }
-
-        .nav-premium span {
-            font-size: 12px;
-        }
+       
 
 .profile-menu {
   position: absolute;
