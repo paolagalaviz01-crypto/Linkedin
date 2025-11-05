@@ -131,3 +131,7 @@ Route::get('/register/phone-number', [RegisterStepsController::class, 'showPhone
 Route::get('/inbox', function () {
     return view('inbox'); 
 })->name('inbox');
+
+Route::get('/elementosguardados', function () {
+    return view('elementosguardados'); 
+})->name('elementosguardados');

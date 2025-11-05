@@ -111,16 +111,14 @@
                         <span>Connections</span>
                         <a href="#">Grow your network</a>
                     </div>
-                    <div class="link-item premium-promo">
-                        <span>Try for Premium</span>
-                        <p>Get for MX$0</p>
-                    </div>
                 </div>
             </div>
 
             <div class="card secondary-nav-card">
                 <ul>
-                    <li><i class="fa-solid fa-bookmark"></i> Saved items</li>
+                     <a href="{{ route('elementosguardados') }}" style="text-decoration: none; color: inherit;">
+                            <li><i class="fa-solid fa-bookmark"></i> Saved items</li>
+                    </a>
                     <li><i class="fa-solid fa-user-group"></i> Groups</li>
                     <li><i class="fa-solid fa-newspaper"></i> Newsletters</li>
                     <li><i class="fa-solid fa-calendar-day"></i> Events</li>
