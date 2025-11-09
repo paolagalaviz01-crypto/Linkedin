@@ -135,3 +135,7 @@ Route::get('/inbox', function () {
 Route::get('/elementosguardados', function () {
     return view('elementosguardados'); 
 })->name('elementosguardados');
+
+Route::get('/newsletters', function () {
+    return view('newsletters'); 
+})->name('newsletters');

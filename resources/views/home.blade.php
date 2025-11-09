@@ -119,8 +119,10 @@
                      <a href="{{ route('elementosguardados') }}" style="text-decoration: none; color: inherit;">
                             <li><i class="fa-solid fa-bookmark"></i> Saved items</li>
                     </a>
-                    <li><i class="fa-solid fa-user-group"></i> Groups</li>
-                    <li><i class="fa-solid fa-newspaper"></i> Newsletters</li>
+                            <li><i class="fa-solid fa-user-group"></i> Groups</li>
+                    <a href="{{ route('newsletters') }}" style="text-decoration: none; color: inherit;">
+                            <li><i class="fa-solid fa-newspaper"></i> Newsletters</li>
+                    </a>
                     <li><i class="fa-solid fa-calendar-day"></i> Events</li>
                 </ul>
             </div>
