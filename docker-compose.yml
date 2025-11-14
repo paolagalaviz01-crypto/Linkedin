@@ -39,6 +39,9 @@ services:
       - pgdata:/var/lib/postgresql/data
     networks:
       - laravel_net
+    ports:
+      - "5433:5432"
+
 
 networks:
   laravel_net:
