@@ -7,7 +7,8 @@
     <link rel="stylesheet" href="{{ asset('css/font_awesome_6_0_0.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/home.css') }}">
 </head>
-<body>
+<header>
+
     <nav class="navbar">
         <div class="nav-container">
             <div class="nav-left">
@@ -51,46 +52,48 @@
   <div class="profile-text">
     <h4>Mario Meza Cuen</h4>
     <p>--</p>
-                <!-- Menú desplegable del perfil -->
-                <div class="profile-menu" id="profile-menu">
-                    <div class="profile-header">
-                        <div class="avatar">
-                            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Avatar">
-                        </div>
-                        <div class="profile-info">
-                            <h4>Mario Meza Cuen</h4>
-                            <p>--</p>
-                            <div class="profile-buttons">
-                                <a href="{{ route('perfil') }}" class="view-profile-btn">View profile</a>
-                                <button class="verify-btn">Verify</button>
-                            </div>
-                        </div>
-                    </div>
 
-                    <div class="menu-section">
-                        <p class="menu-title">Cuenta</p>
-                        <a href="#">Configuración y privacidad</a>
-                        <a href="#">Ayuda</a>
-                        <a href="#">Idioma</a>
-                    </div>
+    <!-- Contenedor de los botones -->
+    <div class="profile-buttons">
+      <a href="{{ route('perfil') }}" class="view-profile-btn">View profile</a>
 
-                    <div class="menu-section">
-                        <p class="menu-title">Gestionar</p>
-                        <a href="#">Publicaciones y actividad</a>
-                        <a href="#">Cuenta de empleo</a>
-                    </div>
 
-                    <a href="{{ route('logout') }}" class="signout-link">Cerrar sesión</a>
-                </div>
+      <button class="verify-btn">Verify</button>
+    </div>
+  </div>
+</div>
+
+
+    <div class="menu-section">
+        <p class="menu-title">Cuenta</p>
+        <a href="#">Configuración y privacidad</a>
+        <a href="#">Ayuda</a>
+        <a href="#">Idioma</a>
+    </div>
+
+    <div class="menu-section">
+        <p class="menu-title">Gestionar</p>
+        <a href="#">Publicaciones y actividad</a>
+        <a href="#">Cuenta de empleo</a>
+    </div>
+
+    <a href="{{ route('logout') }}" class="signout-link">Cerrar sesión</a>
+</div>
 
                 <div class="nav-divider"></div>
                 <a href="#" class="nav-item">
                     <i class="fas fa-th"></i>
                     <span>Para negocios</span>
                 </a>
+                
             </div>
         </div>
     </nav>
+
+
+</header>
+<body>
+    
 
     <div class="linkedin-container">
         
@@ -119,7 +122,7 @@
                             <li><i class="fa-solid fa-bookmark"></i> Saved items</li>
                     </a>
                             <li><i class="fa-solid fa-user-group"></i> Groups</li>
-                    <a href="{{ route('newsletters') }}" style="text-decoration: none; color: inherit;">
+                    <a href="{{ route('newsletters.index') }}" style="text-decoration: none; color: inherit;">
                             <li><i class="fa-solid fa-newspaper"></i> Newsletters</li>
                     </a>
                     <li><i class="fa-solid fa-calendar-day"></i> Events</li>

@@ -102,22 +102,44 @@
     <main class="container">
         <section class="newsletters-section">
             <h2>Newsletters</h2>
-            <button class="create-button" id="open-modal-button">Crear newsletter +</button>
+            @php
+                $maxReached = $newsletters->count() >= 5;
+            @endphp
+            <button 
+                class="create-button {{ $maxReached ? 'disabled-btn' : '' }}" 
+                id="open-modal-button"
+                data-disabled="{{ $maxReached ? 'true' : 'false' }}"
+            >
+
+
+                Crear newsletter +
+            </button>
             
-            <!-- Contenedor para el estado vacío (AHORA CON ID) -->
-            <div class="empty-state" id="empty-state">
-                <div class="illustration-container">
-                    <img src="{{ asset('img/NewEmpty.png') }}" alt="Ilustración de newsletter">
-                </div>
-                <h3>No hay newsletters</h3>
-                <p>Parece que no te has suscrito a ninguna</p>
-                <p>newsletter.</p>
-            </div>
             
-            <!-- Contenedor para las newsletters publicadas (AÑADIDO) -->
             <div id="newsletter-list">
-                <!-- Las newsletters creadas se añadirán aquí -->
+                @if ($newsletters->isEmpty())
+                    <div class="empty-state">
+                        <div class="illustration-container">
+                            <img src="{{ asset('img/NewEmpty.png') }}" alt="Ilustración de newsletter">
+                        </div>
+                        <h3>No hay newsletters</h3>
+                        <p>Parece que no te has suscrito a ninguna newsletter.</p>
+                    </div>
+                @else
+                    @foreach ($newsletters as $newsletter)
+                        <div class="newsletter-post-item">
+                            <img src="{{ $newsletter->image_path ? asset('storage/' . $newsletter->image_path) : asset('img/default_newsletter.png') }}" alt="">
+                            <div class="newsletter-post-item-text">
+                                <h4>
+                                    <a href="{{ route('newsletters.show', $newsletter) }}">{{ $newsletter->title }}</a>
+                                </h4>
+                                <p>{{ $newsletter->description }}</p>
+                            </div>
+                        </div>
+                    @endforeach
+                @endif
             </div>
+
             
         </section>
         <aside class="sidebar-right">
@@ -140,6 +162,11 @@
         </aside>
 
 
+
+        <div id="limit-alert" class="limit-alert hidden">
+            Ya has superado el máximo de newsletters activas.
+        </div>
+
     </main>
     
     <!-- 4. HTML del Modal (MODIFICADO) -->
@@ -158,19 +185,18 @@
                 <h3>Detalles de la newsletter</h3>
                 
                 <!-- AÑADIDO: id al formulario para validación -->
-                <form id="newsletter-form">
-                    <input type="file" id="image-input" accept="image/png, image/jpeg" style="display: none;">
+                <form id="newsletter-form" action="{{ route('newsletters.store') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
 
                     <div class="form-grid">
                         <div class="form-group">
                             <label for="newsletter-title">Título de la newsletter*</label>
-                            <!-- AÑADIDO: 'required' para validación -->
-                            <input type="text" id="newsletter-title" placeholder="Añade un título a la newsletter" required>
+                            <input type="text" name="title" id="newsletter-title" placeholder="Añade un título a la newsletter" required maxlength="30">
                         </div>
-                        
+
                         <div class="form-group">
                             <label for="newsletter-frequency">¿Con qué frecuencia quieres publicar?*</label>
-                            <select id="newsletter-frequency" required>
+                            <select name="frequency" id="newsletter-frequency" required>
                                 <option value="" disabled selected>Selecciona una opción</option>
                                 <option value="diaria">Diaria</option>
                                 <option value="semanal">Semanal</option>
@@ -178,13 +204,12 @@
                                 <option value="mensual">Mensual</option>
                             </select>
                         </div>
-                        
+
                         <div class="form-group full-width">
                             <label for="newsletter-description">Descripción de la newsletter*</label>
-                            <!-- AÑADIDO: 'required' para validación -->
-                            <textarea id="newsletter-description" placeholder="Añade una descripción a tu newsletter" required></textarea>
+                            <textarea name="description" id="newsletter-description" placeholder="Añade una descripción a tu newsletter" required maxlength="118"></textarea>
                         </div>
-                        
+
                         <div class="image-upload">
                             <div class="image-preview-container">
                                 <i class="fas fa-image" id="image-icon-placeholder"></i>
@@ -194,34 +219,15 @@
                                 <p id="image-upload-text">Añade una imagen o logotipo a tu newsletter para aumentar la interacción.</p>
                                 <p class="size-info">El tamaño recomendado es 300 x 300 píxeles.</p>
                             </div>
+                            <input type="file" id="image-input" name="image" accept="image/png, image/jpeg" style="display: none;">
                             <button type="button" class="btn-upload" id="upload-button">Cargar imagen</button>
                         </div>
-                        
-                        <div class="info-section">
-                            <!-- ... (info-items sin cambios) ... -->
-                             <div class="info-item">
-                                <i class="info-icon fas fa-envelope"></i>
-                                <div class="info-text">
-                                    <h4>Se invitará a tus contactos y seguidores a suscribirse</h4>
-                                    <p>Avisaremos a tu red cuando publiques el primer número de tu newsletter e invitaremos a nuevos seguidores a suscribirse.</p>
-                                </div>
-                            </div>
-                            <div class="info-item">
-                                <i class="info-icon fas fa-check-circle"></i>
-                                <div class="info-text">
-                                    <h4>Te suscribiremos a tu newsletter</h4>
-                                    <p>Te enviaremos una copia de la notificación y el email que reciben tus suscriptores.</p>
-                                </div>
-                            </div>
-                            <div class="info-item">
-                                <i class="info-icon fas fa-award"></i>
-                                <div class="info-text">
-                                    <h4>La newsletter se incluirá en tu perfil.</h4>
-                                    <p>Añadiremos tu newsletter a la sección «Destacados» de tu perfil cuando publiques el primer artículo. Si lo prefieres, puedes quitarla en cualquier momento. <a href="#">Más información</a></p>
-                                </div>
-                            </div>
-                        </div>
                     </div>
+                    @if ($errors->has('limit'))
+                    <div class="alert alert-danger">
+                        {{ $errors->first('limit') }}
+                    </div>
+                    @endif
                 </form>
             </div>
             
@@ -249,7 +255,7 @@
             modalOverlay.classList.add('hidden');
         };
 
-        openModalButton.addEventListener('click', showModal);
+        
         closeModalButton.addEventListener('click', hideModal);
         cancelModalButton.addEventListener('click', hideModal);
         modalOverlay.addEventListener('click', (event) => {
@@ -282,24 +288,20 @@
                 reader.readAsDataURL(file);
             }
         });
-        
-        // --- NUEVO: Lógica de Publicación y Validación ---
-        
+
+        // --- Lógica de Validación y Envío del Formulario ---
         const newsletterForm = document.getElementById('newsletter-form');
         const submitNewsletterButton = document.getElementById('submit-newsletter-button');
-        const emptyState = document.getElementById('empty-state');
-        const newsletterList = document.getElementById('newsletter-list');
-        
         const newsletterTitleInput = document.getElementById('newsletter-title');
         const newsletterDescriptionInput = document.getElementById('newsletter-description');
         const newsletterFrequencyInput = document.getElementById('newsletter-frequency');
 
-        // Función para validar el formulario y activar/desactivar el botón "Hecho"
+        // Validación de los campos
         const validateForm = () => {
             const titleValid = newsletterTitleInput.value.trim() !== '';
             const descriptionValid = newsletterDescriptionInput.value.trim() !== '';
             const frequencyValid = newsletterFrequencyInput.value !== '';
-            
+
             if (titleValid && descriptionValid && frequencyValid) {
                 submitNewsletterButton.disabled = false;
             } else {
@@ -307,79 +309,89 @@
             }
         };
 
-        // Añadir listeners de validación a los campos
+        // Escuchar cambios para validar
         newsletterTitleInput.addEventListener('input', validateForm);
         newsletterDescriptionInput.addEventListener('input', validateForm);
         newsletterFrequencyInput.addEventListener('change', validateForm);
 
-        // Función para resetear el formulario del modal
+        // Resetear formulario al cerrar/cancelar
         const resetModalForm = () => {
             newsletterTitleInput.value = '';
             newsletterDescriptionInput.value = '';
-            newsletterFrequencyInput.selectedIndex = 0; // Resetea el <select>
-            
+            newsletterFrequencyInput.selectedIndex = 0;
+
             imagePreview.src = '';
             imagePreview.style.display = 'none';
             imageIconPlaceholder.style.display = 'block';
             imageUploadText.textContent = 'Añade una imagen o logotipo a tu newsletter para aumentar la interacción.';
-            imageInput.value = null; // Limpia el input de archivo
-            
+            imageInput.value = null;
+
             validateForm(); // Desactiva el botón "Hecho"
         };
 
-        // Función para "Publicar" la newsletter
-        const postNewsletter = () => {
-            // 1. Obtener valores
-            const title = newsletterTitleInput.value;
-            const description = newsletterDescriptionInput.value;
-            const imgSrc = (imagePreview.src && imagePreview.style.display === 'block') 
-                            ? imagePreview.src 
-                            : 'https://placehold.co/60x60/F3F2EF/888?text=NL'; // Placeholder si no hay imagen
-
-            // 2. Ocultar estado vacío y mostrar lista
-            emptyState.style.display = 'none';
-            newsletterList.style.display = 'block';
-            
-            // 3. Crear el nuevo elemento de la newsletter
-            const postItem = document.createElement('div');
-            postItem.className = 'newsletter-post-item';
-            
-            const postImage = document.createElement('img');
-            postImage.src = imgSrc;
-            postImage.alt = "Imagen de newsletter";
-            
-            const postText = document.createElement('div');
-            postText.className = 'newsletter-post-item-text';
-            
-            const postTitle = document.createElement('h4');
-            postTitle.textContent = title;
-            
-            const postDescription = document.createElement('p');
-            postDescription.textContent = description;
-            
-            postText.appendChild(postTitle);
-            postText.appendChild(postDescription);
-            
-            postItem.appendChild(postImage);
-            postItem.appendChild(postText);
-            
-            // 4. Añadir el nuevo post al INICIO de la lista
-            newsletterList.prepend(postItem);
-            
-            // 5. Ocultar el modal y resetear el formulario
-            hideModal();
-            resetModalForm();
-        };
-
-        // Asignar el evento al botón "Hecho"
-        submitNewsletterButton.addEventListener('click', postNewsletter);
-        
-        // También llama a resetModalForm cuando se cancela o cierra
         closeModalButton.addEventListener('click', resetModalForm);
         cancelModalButton.addEventListener('click', resetModalForm);
 
+        // Enviar el formulario real al servidor (Laravel)
+        submitNewsletterButton.addEventListener('click', () => {
+            if (!submitNewsletterButton.disabled) {
+                newsletterForm.submit();
+            }
+        });
+
+
+       document.addEventListener("DOMContentLoaded", () => {
+
+    const btn = document.getElementById("open-modal-button");
+    const toast = document.getElementById("linkedin-toast");
+    const modalOverlay = document.getElementById("modal-overlay");
+
+    btn.addEventListener("click", (e) => {
+
+        const limitReached = btn.dataset.disabled === "true";
+
+        if (limitReached) {
+            e.preventDefault();
+            e.stopPropagation(); // ← ESTE DETIENE EL OTRO EVENTO
+
+            // Mostrar aviso tipo LinkedIn
+            toast.classList.remove("hidden");
+            setTimeout(() => toast.classList.add("show"), 10);
+
+            setTimeout(() => {
+                toast.classList.remove("show");
+                setTimeout(() => toast.classList.add("hidden"), 250);
+            }, 3000);
+
+            return; // ← IMPORTANTÍSIMO
+        }
+
+        // Si NO hay límite → abrir modal
+        modalOverlay.classList.remove("hidden");
+
+    });
+    // Lógica para el menú desplegable del perfil
+            document.getElementById('profile-btn').addEventListener('click', function() {
+                document.getElementById('profile-menu').classList.toggle('show');
+            });
+            document.addEventListener('click', function(event) {
+                const profileBtn = document.getElementById('profile-btn');
+                const profileMenu = document.getElementById('profile-menu');
+                if (!profileBtn.contains(event.target) && !profileMenu.contains(event.target)) {
+                    profileMenu.classList.remove('show');
+                }
+            });
+
+
+});
+
     </script>
 
+        <div id="linkedin-toast" class="linkedin-toast hidden">
+            <div class="toast-icon">!</div>
+            <div class="toast-message">Ya has superado el máximo de newsletters activas.</div>
+        
+        </div>
 </body>
 </html>
 

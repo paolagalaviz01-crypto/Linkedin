@@ -558,18 +558,18 @@
         }
 
 .profile-menu {
-  position: absolute;
-  top: 60px;
-  right: 0;
-  width: 260px;
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  display: none;
-  flex-direction: column;
-  z-index: 200;
-  padding: 12px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    position: absolute;
+    top: 60px;
+    right: 320px;
+    width: 260px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: none;
+    flex-direction: column;
+    z-index: 200;
+    padding: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
 .profile-menu.show {
@@ -719,9 +719,7 @@
 }
 
 
-.profile-menu.show {
-  display: flex;
-}
+
 
 .profile-info h4 {
   margin: 0;

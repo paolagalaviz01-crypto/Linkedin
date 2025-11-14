@@ -7,6 +7,7 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\UsuarioController; 
 use App\Http\Controllers\RegisterStepsController;
+use App\Http\Controllers\NewsletterController;
 
 
 
@@ -136,6 +137,14 @@ Route::get('/elementosguardados', function () {
     return view('elementosguardados'); 
 })->name('elementosguardados');
 
-Route::get('/newsletters', function () {
-    return view('newsletters'); 
-})->name('newsletters');
+
+
+// Rutas para Newsletters
+Route::middleware(['auth'])->group(function () {
+    Route::get('/newsletters', [NewsletterController::class, 'index'])->name('newsletters.index');
+    Route::post('/newsletters', [NewsletterController::class, 'store'])->name('newsletters.store');
+    Route::get('/newsletters/{newsletter}', [NewsletterController::class, 'show'])->name('newsletters.show');
+    Route::put('/newsletters/{newsletter}', [NewsletterController::class, 'update'])->name('newsletters.update');
+    Route::delete('/newsletters/{newsletter}', [NewsletterController::class, 'destroy'])->name('newsletters.destroy');
+    Route::get('/newsletters/{newsletter}/more', [NewsletterController::class, 'more'])->name('newsletters.more');
+});

@@ -103,9 +103,9 @@
 
         /* --- INICIO: ESTILOS DE POST DE NEWSLETTER --- */
         #newsletter-list {
-            display: none; /* Oculto por defecto */
-            clear: both;
-            padding-top: 16px;
+            display: block !important;
+            visibility: visible !important;
+            overflow: visible !important;
         }
         
         .newsletter-post-item {
@@ -732,3 +732,137 @@
 }
 
 /* --- FIN: ESTILOS DE BARRA LATERAL DERECHA (FOOTER) --- */
+
+.disabled-btn {
+    background-color: #d1d1d1 !important;
+    color: #888 !important;
+    border-color: #ccc !important;
+    cursor: not-allowed !important;
+}
+
+.limit-alert {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #d11124;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    font-size: 14px;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+.limit-alert.show {
+    opacity: 1;
+}
+
+.hidden {
+    display: none;
+}
+/* === Toast estilo LinkedIn === */
+
+.linkedin-toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #cc1016;
+    color: white;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    z-index: 99999;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Icono estilo LinkedIn */
+.toast-icon {
+    background: white;
+    color: #cc1016;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* Mostrar animación */
+.linkedin-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* Ocultar */
+.hidden {
+    display: none;
+}
+
+/* === Toast estilo LinkedIn === */
+
+.linkedin-toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #cc1016;
+    color: white;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    z-index: 99999;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Icono estilo LinkedIn */
+.toast-icon {
+    background: white;
+    color: #cc1016;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* Mostrar animación */
+.linkedin-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* Ocultar */
+.hidden {
+    display: none;
+}
+
+/* Botón deshabilitado */
+.disabled-btn {
+    background-color: #d1d1d1 !important;
+    color: #888 !important;
+    border-color: #ccc !important;
+    cursor: not-allowed !important;
+}
+

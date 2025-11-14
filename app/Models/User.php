@@ -34,6 +34,11 @@ class User extends Authenticatable
     'last_position',
     'work_institution',
     'phone_verified_at',
+    'userid',
+    'title',
+    'frequency',
+    'description',
+    'image_path'
 ];
 
 
@@ -80,4 +85,9 @@ class User extends Authenticatable
         // Usamos 'latest()' para ordenar por fecha de creación descendente
         return $this->hasMany(Post::class)->latest(); 
     }
+
+    public function newsletters() {
+        return $this->hasMany(Newsletter::class);
+    }
+
 }

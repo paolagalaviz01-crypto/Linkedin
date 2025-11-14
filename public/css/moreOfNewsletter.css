@@ -1,0 +1,1031 @@
+:root {
+    --linkedin-blue: #0a66c2;
+    --linkedin-text-primary: #191919;
+    --linkedin-text-secondary: rgba(0, 0, 0, 0.6);
+    --linkedin-text-faded: rgba(0, 0, 0, 0.45);
+    --linkedin-bg-gray: #f3f2ef;
+    --linkedin-bg-white: #fff;
+    --linkedin-border-color: #e6e6e6;
+    --linkedin-green: #057642; /* Color de crecimiento/éxito */
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--linkedin-bg-gray);
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- Base de Layout y Contenedor Principal --- */
+
+.container {
+    max-width: 1128px;
+    display: flex;
+    justify-content: center;
+    margin: 24px auto;
+    gap: 24px;
+    padding: 0 12px;
+}
+
+/* Las secciones principal y derecha deben tener un margen superior para evitar la navbar fija */
+.main-content-newsletters, 
+.sidebar-right {
+    margin-top: 52px; /* Altura de la navbar */
+}
+
+/* --- Estilos de Tarjetas Reutilizables (Simulación de LinkedIn) --- */
+
+.card {
+    background-color: var(--linkedin-bg-white);
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 2px 3px rgba(0,0,0,.05);
+    margin-bottom: 8px;
+    padding: 12px 16px;
+}
+
+/* --- BARRA LATERAL IZQUIERDA (Recientes/Grupos/Eventos) --- */
+
+.sidebar-left {
+    width: 200px; /* Ancho estimado de sidebar izquierda en LinkedIn */
+    flex-shrink: 0;
+    padding-top: 52px; /* Espacio para la navbar */
+}
+
+.card-recentes h3,
+.card-grupos a:first-child {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--linkedin-text-primary);
+    margin: 0 0 8px 0;
+    display: block;
+}
+
+.card-recentes, .card-grupos {
+    padding: 12px 0 8px 0; /* Padding lateral solo dentro del listado, no la tarjeta completa */
+}
+
+.recentes-list, .grupos-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.recentes-list li, .grupos-list li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.recentes-list li a, .grupos-list li a {
+    font-size: 12px;
+    color: var(--linkedin-blue);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.icon-group, .icon-topic {
+    font-size: 14px;
+    color: var(--linkedin-text-secondary);
+    margin-right: 8px;
+    width: 14px; /* Para alinear el texto */
+    text-align: center;
+}
+
+.ver-todo-link {
+    display: block;
+    font-size: 12px;
+    color: var(--linkedin-text-secondary);
+    font-weight: 600;
+    padding-top: 8px;
+    text-decoration: none;
+    border-top: 1px solid var(--linkedin-border-color);
+}
+
+.card-eventos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+}
+
+.eventos-link, .ver-mas-link {
+    font-size: 14px;
+    color: var(--linkedin-text-secondary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.icon-plus {
+    font-size: 16px;
+    color: var(--linkedin-text-secondary);
+}
+
+
+/* --- CONTENIDO PRINCIPAL (Noticias) --- */
+
+.main-content-newsletters {
+    flex-grow: 1;
+    max-width: 600px; /* Ancho típico de contenido central */
+}
+
+/* --- TARJETA SUPERIOR DE ANÁLISIS --- */
+.card-analytics {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    padding: 12px 16px;
+}
+
+.subscriber-count, .percent-change {
+    font-weight: 600;
+    color: var(--linkedin-text-primary);
+    margin-right: 8px;
+}
+
+.percent-change {
+    color: var(--linkedin-green); /* Verde para el 0% de subida */
+}
+.percent-change i {
+    font-size: 10px;
+    margin-right: 2px;
+}
+
+.time-frame {
+    color: var(--linkedin-text-secondary);
+    margin-right: auto; /* Empuja el enlace a la derecha */
+}
+
+.view-analytics-link {
+    color: var(--linkedin-blue);
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.view-analytics-link i {
+    margin-left: 4px;
+    font-size: 12px;
+}
+
+/* --- TARJETA DE LA NEWSLETTER PRINCIPAL --- */
+
+.card-newsletter-main {
+    padding: 16px;
+}
+
+.newsletter-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-bottom: 16px;
+    font-size: 12px;
+    color: var(--linkedin-text-secondary);
+    font-weight: 600;
+}
+
+.newsletter-header .icon-newspaper {
+    font-size: 16px;
+    margin-right: 4px;
+}
+
+.newsletter-header span {
+    margin-right: auto; /* NEWSLETTER a la izquierda */
+}
+
+.newsletter-header .icon-options {
+    font-size: 16px;
+    cursor: pointer;
+    color: var(--linkedin-text-secondary);
+}
+
+.newsletter-body {
+    display: flex;
+    gap: 16px;
+}
+
+.newsletter-image {
+    width: 144px;
+    height: 144px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.newsletter-info h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 4px 0;
+    color: var(--linkedin-text-primary);
+}
+
+.newsletter-description {
+    font-size: 14px;
+    color: var(--linkedin-text-secondary);
+    margin: 0 0 16px 0;
+}
+
+.author-info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.avatar-sm {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--linkedin-text-secondary);
+    color: var(--linkedin-bg-white);
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 8px;
+}
+
+.author-name {
+    font-size: 14px;
+    color: var(--linkedin-text-secondary);
+}
+
+.publication-info {
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+    margin-bottom: 16px;
+}
+
+.publication-freq {
+    color: var(--linkedin-text-secondary);
+}
+
+.subscriber-count-detail {
+    color: var(--linkedin-blue);
+}
+
+.newsletter-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Botones genéricos de la tarjeta */
+.btn {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary {
+    background-color: var(--linkedin-blue);
+    color: var(--linkedin-bg-white);
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #004182;
+}
+
+.btn-primary i {
+    margin-right: 4px;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--linkedin-text-secondary);
+    border: 1px solid var(--linkedin-text-secondary);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(0,0,0,0.05);
+}
+
+/* --- TARJETA DE EDICIONES --- */
+
+.card-editions {
+    padding: 16px;
+}
+
+.edition-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.edition-count {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--linkedin-text-primary);
+}
+
+.btn-create-edition {
+    /* Estilo del botón: similar a .create-button en la referencia, pero pequeño */
+    background-color: transparent;
+    color: var(--linkedin-blue);
+    border: 1px solid var(--linkedin-blue);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.card-editions hr {
+    border: 0;
+    height: 1px;
+    background-color: var(--linkedin-border-color);
+    margin: 0 0 16px 0;
+}
+
+.edition-item {
+    padding: 0;
+    position: relative;
+}
+
+.edition-published-date {
+    display: block;
+    font-size: 12px;
+    color: var(--linkedin-text-secondary);
+    margin-bottom: 8px;
+}
+
+.edition-item .icon-options {
+    position: absolute;
+    top: 0;
+    right: 0;
+    cursor: pointer;
+    font-size: 16px;
+    color: var(--linkedin-text-secondary);
+    padding: 4px;
+}
+
+.edition-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--linkedin-text-primary);
+    margin: 0 0 4px 0;
+}
+
+.edition-author {
+    display: block;
+    font-size: 12px;
+    color: var(--linkedin-text-secondary);
+}
+
+/* --- BARRA LATERAL DERECHA (Legal/Footer) --- */
+
+.sidebar-right {
+    width: 280px;
+    flex-shrink: 0;
+}
+
+.linkedin-legal-links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.linkedin-legal-links li {
+    display: inline-block;
+    margin-right: 12px;
+    position: relative;
+    color: var(--linkedin-text-secondary);
+}
+
+.linkedin-legal-links li a {
+    color: var(--linkedin-text-secondary);
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.15s;
+}
+
+.linkedin-legal-links li a:hover {
+    color: var(--linkedin-blue);
+    text-decoration: underline;
+}
+
+.linkedin-legal-links li span.dropdown-icon {
+    font-size: 8px;
+    margin-left: 2px;
+    display: inline-block;
+}
+
+.linkedin-copyright {
+    display: flex;
+    align-items: center;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--linkedin-text-secondary);
+}
+
+.linkedin-copyright strong {
+    color: var(--linkedin-blue);
+}
+
+.linkedin-copyright .linkedin-logo-icon {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-supported-dps="24x24" fill="%230A66C2"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zm-1.5-9a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm11 9h-3v-4.5c0-1.1-.9-2-2-2-.3 0-.6.1-.8.3A2.8 2.8 0 0012 12c-1.1 0-2 .9-2 2v5h-3v-9h3v1.3c.5-.7 1.3-1.3 2.5-1.3 1.9 0 3.5 1.6 3.5 3.5V19h3z" /></svg>');
+    background-repeat: no-repeat;
+    background-size: contain;
+    margin-right: 4px;
+}
+
+/* --- ESTILOS DE NAVBAR (Mantenidos de la referencia) --- */
+/* ... (Los estilos de .navbar, .nav-container, .nav-left, .logo, .search-bar, 
+.nav-menu, .nav-item, .nav-divider, y el menú .profile-menu se mantienen igual) ... */
+.navbar {
+    background: white;
+    padding: 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.08);
+    z-index: 100;
+}
+
+.nav-container {
+    max-width: 1128px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    height: 52px;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo {
+    width: 34px;
+    height: 34px;
+    background: #0a66c2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+.search-bar {
+    position: relative;
+}
+
+.search-bar input {
+    width: 230px;
+    padding: 8px 12px 8px 36px;
+    border: none;
+    background: #eef3f8;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.search-bar i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+}
+
+.nav-menu {
+    display: flex;
+    margin-left: auto;
+    gap: 4px;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 12px;
+    cursor: pointer;
+    color: #666;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.nav-item:hover {
+    color: #000;
+}
+
+.nav-item i {
+    font-size: 20px;
+    margin-bottom: 2px;
+}
+
+.nav-item span {
+    font-size: 12px;
+}
+
+.nav-divider {
+    width: 1px;
+    height: 24px;
+    background: #e0e0e0;
+    margin: 0 4px;
+}
+
+.profile-menu {
+    position: absolute;
+    top: 60px;
+    right: 320px;
+    width: 260px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: none;
+    flex-direction: column;
+    z-index: 200;
+    padding: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.profile-menu.show {
+    display: flex;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 10px;
+}
+
+.profile-header .avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    background-color: #e0e0e0;
+}
+
+.profile-header .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-text h4 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #000;
+}
+
+.profile-text p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: #666;
+}
+
+.profile-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.view-profile-btn {
+    background: #fff;
+    border: 1px solid var(--linkedin-blue);
+    color: var(--linkedin-blue);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.verify-btn {
+    background-color: var(--linkedin-blue);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.view-profile-btn:hover {
+    background-color: #f3f2ef;
+}
+
+.verify-btn:hover {
+    background-color: #004182;
+}
+
+.menu-section {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 8px;
+}
+
+.menu-section .menu-title {
+    font-weight: 600;
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 4px;
+}
+
+.menu-section a {
+    font-size: 13px;
+    color: #333;
+    text-decoration: none;
+    padding: 4px 0;
+}
+
+.menu-section a:hover {
+    color: var(--linkedin-blue);
+}
+
+.signout-link {
+    border-top: 1px solid #e0e0e0;
+    padding-top: 8px;
+    font-weight: 600;
+    color: var(--linkedin-blue);
+    text-align: center;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.signout-link:hover {
+    background-color: #f3f2ef;
+    border-radius: 6px;
+}
+
+.author-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.author-link:hover .author-name {
+    text-decoration: underline;
+}
+
+
+/* 2. CSS AÑADIDO/MODIFICADO */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.modal-overlay.hidden {
+    display: none;
+}
+
+.modal-content {
+            background: var(--linkedin-bg-white);
+            border-radius: 8px;
+            width: 100%;
+            max-width: 744px;
+            max-height: 90vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid #ddd;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 400; /* Menos pesado que el valor por defecto */
+    color: #000;
+}
+
+.close-button {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+    padding: 0;
+}
+
+.modal-body {
+    padding: 24px;
+    overflow-y: auto; /* Scroll para el contenido del cuerpo si es necesario */
+}
+
+.intro-text {
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.modal-body h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #000;
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+/* Diseño de cuadrícula para el formulario */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dos columnas para título y frecuencia */
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1; /* Ocupa el ancho completo */
+}
+
+.form-group label {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 4px;
+}
+
+.form-group input[type="text"],
+.form-group select,
+.form-group textarea {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Estilo para el campo de frecuencia */
+.form-group.form-frequency {
+    align-self: start; /* Alineación para que no se estire */
+}
+
+/* Mensaje de advertencia (Estilo de la imagen) */
+.warning-message {
+    color: #b87c00; /* Naranja/Ámbar de advertencia */
+    background-color: transparent;
+    padding: 6px 0;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    margin-top: 4px;
+}
+
+.warning-message i {
+    margin-right: 6px;
+}
+
+/* Texto de ayuda para la descripción */
+.help-text {
+    font-size: 12px;
+    color: #666;
+    margin-top: 4px;
+    margin-bottom: 0;
+}
+
+/* Contenedor de carga de imagen */
+
+
+.image-preview-area {
+    width: 60px; /* Ancho de la imagen del coche en la imagen */
+    height: 60px;
+    flex-shrink: 0; /* Evita que se encoja */
+}
+
+/* La imagen real debe tener el src/path correcto */
+#image-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Para que la imagen del coche se vea bien */
+    border-radius: 4px;
+    display: block;
+}
+
+.image-upload {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            background: var(--linkedin-bg-gray);
+            padding: 16px;
+            border-radius: 8px;
+        }
+
+.image-upload-info {
+            flex-grow: 1;
+            overflow: hidden;
+        }
+
+        .image-upload-info p {
+            font-size: 14px;
+            margin: 0;
+            color: var(--linkedin-text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .image-upload-info .size-info {
+            font-size: 12px;
+            color: var(--linkedin-text-secondary);
+        }
+
+        .image-preview-container {
+            width: 60px;
+            height: 60px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: #888;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+        
+        .image-preview-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+
+.size-info {
+    font-size: 12px;
+    color: #666;
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.btn-upload {
+    background: none;
+    color: #0073b1; /* Azul de LinkedIn */
+    border: 1px solid #0073b1;
+    padding: 6px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+/* Footer MODIFICADO para el modo edición */
+.modal-footer.footer-edit {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-top: 1px solid #ddd;
+    background-color: #f9fafb; /* Fondo ligeramente diferente para el footer */
+}
+
+.action-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-secondary {
+    background: none;
+    color: #0073b1;
+    border: 1px solid #0073b1;
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.btn-primary {
+    background-color: #0073b1;
+    color: #fff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.btn-primary:disabled {
+    background-color: #c7d2d7;
+    cursor: not-allowed;
+}
+
+.btn-delete {
+    background: none;
+    color: #000;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 0;
+    font-weight: 600;
+}
+
+
+/* —— Modal pequeño de confirmación —— */
+.confirmation-box {
+    background: #fff;
+    width: 420px;
+    padding: 25px;
+    border-radius: 8px;
+    margin: auto;
+    position: relative;
+    animation: fadeIn 0.2s ease-in-out;
+}
+
+.confirm-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.confirm-header h2 {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.confirm-text {
+    color: #444;
+    font-size: 14px;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn-delete-confirm {
+    background-color: #0a66c2;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-cancel-confirm {
+    background-color: #e5e5e5;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.hidden {
+    display: none !important;
+}
