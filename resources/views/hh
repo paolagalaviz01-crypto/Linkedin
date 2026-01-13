@@ -5,7 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LinkedIn Mi Red</title>
     <link rel="stylesheet" href="{{ asset('css/font_awesome_6_0_0.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/mired.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/mired.css') }}?v={{ time() }}">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <script>
+        // Cache busting version
+        const APP_VERSION = '{{ time() }}';
+        console.log('App version:', APP_VERSION);
+    </script>
+
 
     
 </head>
@@ -26,7 +33,7 @@
                     <i class="fas fa-home"></i>
                     <span>Inicio</span>
                 </a>
-                <a href="{{ route('mi red') }}" class="nav-item">
+                <a href="{{ route('mired') }}" class="nav-item">
                     <i class="fas fa-user-friends"></i>
                     <span>Mi red</span>
                 </a>
@@ -106,13 +113,14 @@
                 <h3>Resumen de la red</h3>
                 <div class="network-stats">
                     <div class="stat-item">
-                        <span class="count">0</span>
+                        <span class="count">{{ isset($enviadas) ? $enviadas->count() : 0 }}</span>
+
                         <span class="label">Invitaciones enviadas</span>
                     </div>
-                    <div class="stat-item">
-                        <span class="count">0</span>
-                        <span class="label">Contactos</span>
-                    </div>
+                    <a href="{{ route('connections') }}" class="connections-link">
+                        <strong>{{ $connectionsCount }}</strong> contactos
+                    </a>
+
                     <div class="stat-item">
                         <span class="count">0</span>
                         <span class="label">Siguiendo</span>
@@ -141,12 +149,38 @@
             <section class="connect-invitation card">
                 <h2>Invita a cinco compañeros a conectar hoy mismo</h2>
                 <p>Más contactos es sinónimo de más oportunidades. Empieza por amigos, compañeros de equipo y gerentes.</p>
-                <button class="blue-button"><i class="fas fa-search"></i> Buscar a personas que conoces</button>
+                <button class="blue-button" onclick="openSearch()">
+                    <i class="fas fa-search"></i> Buscar a personas que conoces
+                </button>
+
             </section>
 
+            @php
+                $recibidas = $recibidas ?? collect();
+                $enviadas  = $enviadas  ?? collect();
+            @endphp
+
+
+            @php
+                $hayPendientes = $recibidas->isNotEmpty() || $enviadas->isNotEmpty();
+            @endphp
+
             <section class="pending-invitations card">
-                <p>No hay invitaciones pendientes</p>
-                <button class="ghost-button" onclick="document.getElementById('invitationsModal').style.display='flex';">Gestionar</button>
+                @if($hayPendientes)
+                    <p>Invitaciones recibidas</p>
+                @else
+                    <p>No hay invitaciones pendientes</p>
+                @endif
+
+                @php
+                    $hayPendientes = $recibidas->isNotEmpty() || $enviadas->isNotEmpty();
+                @endphp
+
+                <a href="{{ route('gestionarInvitaciones') }}" class="ghost-button">
+                    {{ $hayPendientes ? 'Mostrar todo' : 'Gestionar' }}
+                </a>
+
+
             </section>
 
             <section class="popular-linkedin card">
@@ -193,19 +227,90 @@
                 </div>
             </section>
 
-            <section class="recent-activity card">
+            <section class="popular-linkedin card">
                 <header class="section-header">
-                    <h2>Actividad reciente</h2>
-                    <i class="fas fa-ellipsis-h ellipsis-button" title="Configuración de Actividad"></i>
+                    <h2>Popular en LinkedIn</h2>
+                    <a href="#" class="ghost-button" onclick="document.getElementById('popularModal').style.display='flex'; return false;">Mostrar todo</a>
                 </header>
                 
-                <div class="activity-list">
-                    <div class="activity-item">
-                        <div class="activity-icon"><i class="fas fa-user-plus"></i></div>
-                        <div class="activity-details">
-                            <p>Has seguido a la **Empresa de prueba**.</p>
-                            <p class="timestamp">Hace 2 días</p>
+                <div class="people-list">
+                    <div class="person-card">
+                        <div class="background-img" style="background-color: #D62137;"></div>
+                        <span class="close-icon">&times;</span>
+                        <div class="profile-info">
+                            <img src="placeholder-profile1.png" alt="Mayela Moreno" class="profile-pic">
+                            <p class="name">Mayela Moreno</p>
+                            <p class="title">BMW Recruiter | Talent Acquisition | HR Specialist</p>
+                            <p class="followers">101.631 seguidores</p>
                         </div>
+                        <button class="ghost-button follow-button"><i class="fas fa-plus"></i> Seguir</button>
+                    </div>
+
+                    <div class="person-card">
+                        <div class="background-img" style="background-color: #6a1b9a;"></div>
+                        <span class="close-icon">&times;</span>
+                        <div class="profile-info">
+                            <img src="placeholder-profile2.png" alt="NADIA ALEJANDRA" class="profile-pic">
+                            <p class="name">NADIA ALEJANDRA SANCHEZ GUERRERO</p>
+                            <p class="title">Gerente de Reclutamiento y Selección</p>
+                            <p class="followers">33.329 seguidores</p>
+                        </div>
+                        <button class="ghost-button follow-button"><i class="fas fa-plus"></i> Seguir</button>
+                    </div>
+
+                    <div class="job-card">
+                        <div class="background-img" style="background-color: #5d3d8e;"></div>
+                        <span class="close-icon">&times;</span>
+                        <div class="profile-info"> <img src="placeholder-job-logo.png" alt="Logo" class="profile-pic">
+                            <p class="name">Vacantes NoEstásSoloMx</p>
+                            <p class="job-description">Compartimos vacantes de empleo del sector público y social...</p>
+                            <p class="followers">53.556 seguidores</p>
+                        </div>
+                        <button class="ghost-button follow-button"><i class="fas fa-plus"></i> Seguir</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="popular-linkedin card">
+                <header class="section-header">
+                    <h2>Popular en LinkedIn</h2>
+                    <a href="#" class="ghost-button" onclick="document.getElementById('popularModal').style.display='flex'; return false;">Mostrar todo</a>
+                </header>
+                
+                <div class="people-list">
+                    <div class="person-card">
+                        <div class="background-img" style="background-color: #D62137;"></div>
+                        <span class="close-icon">&times;</span>
+                        <div class="profile-info">
+                            <img src="placeholder-profile1.png" alt="Mayela Moreno" class="profile-pic">
+                            <p class="name">Mayela Moreno</p>
+                            <p class="title">BMW Recruiter | Talent Acquisition | HR Specialist</p>
+                            <p class="followers">101.631 seguidores</p>
+                        </div>
+                        <button class="ghost-button follow-button"><i class="fas fa-plus"></i> Seguir</button>
+                    </div>
+
+                    <div class="person-card">
+                        <div class="background-img" style="background-color: #6a1b9a;"></div>
+                        <span class="close-icon">&times;</span>
+                        <div class="profile-info">
+                            <img src="placeholder-profile2.png" alt="NADIA ALEJANDRA" class="profile-pic">
+                            <p class="name">NADIA ALEJANDRA SANCHEZ GUERRERO</p>
+                            <p class="title">Gerente de Reclutamiento y Selección</p>
+                            <p class="followers">33.329 seguidores</p>
+                        </div>
+                        <button class="ghost-button follow-button"><i class="fas fa-plus"></i> Seguir</button>
+                    </div>
+
+                    <div class="job-card">
+                        <div class="background-img" style="background-color: #5d3d8e;"></div>
+                        <span class="close-icon">&times;</span>
+                        <div class="profile-info"> <img src="placeholder-job-logo.png" alt="Logo" class="profile-pic">
+                            <p class="name">Vacantes NoEstásSoloMx</p>
+                            <p class="job-description">Compartimos vacantes de empleo del sector público y social...</p>
+                            <p class="followers">53.556 seguidores</p>
+                        </div>
+                        <button class="ghost-button follow-button"><i class="fas fa-plus"></i> Seguir</button>
                     </div>
                 </div>
             </section>
@@ -436,22 +541,51 @@
         </div>
     </div>
 
-    <script>
 
-         const profileBtn = document.getElementById('profile-btn');
-    const profileMenu = document.getElementById('profile-menu');
+    <div id="searchModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Buscar personas</h2>
+                <button class="modal-close" onclick="closeSearch();">&times;</button>
+            </div>
 
-    profileBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        profileMenu.classList.toggle('show');
-    });
+            <div class="search-box">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+                    <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+                    <line x1="20" y1="20" x2="16.5" y2="16.5" stroke="currentColor" stroke-width="2"/>
+                </svg>
 
-    // Cerrar el menú si haces clic fuera de él
-    document.addEventListener('click', (e) => {
-        if (!profileMenu.contains(e.target) && !profileBtn.contains(e.target)) {
-            profileMenu.classList.remove('show');
-        }
-    });
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Escribe un nombre"
+                    onkeyup="buscarUsuarios();"
+                >
+            </div>
+
+
+            <div id="searchResults" class="modal-body-list"></div>
+        </div>
+    </div>
+
+<script>
+        // Get CSRF token from meta tag
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+        const profileBtn = document.getElementById('profile-btn');
+        const profileMenu = document.getElementById('profile-menu');
+
+        profileBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            profileMenu.classList.toggle('show');
+        });
+
+        // Cerrar el menú si haces clic fuera de él
+        document.addEventListener('click', (e) => {
+            if (!profileMenu.contains(e.target) && !profileBtn.contains(e.target)) {
+                profileMenu.classList.remove('show');
+            }
+        });
 
         // Función de JavaScript para manejar el cambio de pestañas en el modal de invitaciones
         function showTab(tabId) {
@@ -468,6 +602,92 @@
 
             // Activa la pestaña de navegación seleccionada
             document.getElementById('tab-' + tabId).classList.add('active');
+        }
+
+        function openSearch() {
+            document.getElementById('searchModal').style.display = 'flex';
+        }
+
+        function closeSearch() {
+            document.getElementById('searchModal').style.display = 'none';
+        }
+
+        function buscarUsuarios() {
+            let q = document.getElementById('searchInput').value;
+
+            fetch("/buscar-usuarios?q=" + encodeURIComponent(q))
+                .then(response => {
+                    console.log('Response status:', response.status);
+                    console.log('Response URL:', response.url);
+                    
+                    if (!response.ok) {
+                        // Try to get error message from response
+                        return response.text().then(text => {
+                            console.log('Response text:', text.substring(0, 200));
+                            throw new Error('Network response was not ok: ' + response.status);
+                        });
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    let html = "";
+                    if (data.length === 0) {
+                        html = "<p style='padding:1rem;'>No se encontraron usuarios. Intenta con otro nombre o revisa tus sugerencias.</p>";
+                    } else {
+                        data.forEach(u => {
+                            html += `
+                            <div class="search-person">
+                                <img class="avatar"
+                                    src="${u.avatar ?? 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png'}">
+
+                                <div class="person-info">
+                                    <div class="person-name">${u.name} ${u.lastname}</div>
+                                    <div class="person-meta">
+                                        ${u.position ? u.position : ''}
+                                        ${u.company ? ' · ' + u.company : ''}
+                                    </div>
+                                    <div class="person-meta">
+                                        ${u.school ? u.school : ''}
+                                    </div>
+                                </div>
+
+                                <button class="connect-btn" onclick="invitar(${u.id})">
+                                    <i class="fas fa-user-plus"></i> Conectar
+                                </button>
+                            </div>
+                            `;
+
+                        });
+                    }
+                    document.getElementById('searchResults').innerHTML = html;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('searchResults').innerHTML = '<p style="padding:1rem; color:red;">Error al buscar usuarios. Por favor, inicia sesión nuevamente.</p>';
+                });
+        }
+
+        function invitar(id) {
+            fetch(`/invitar/${id}`, {
+                method: "POST",
+                headers: {
+                    'X-CSRF-TOKEN': csrfToken,
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(() => {
+                alert("Solicitud enviada");
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert("Error al enviar la solicitud. Por favor, inicia sesión nuevamente.");
+            });
         }
     </script>
 </body>

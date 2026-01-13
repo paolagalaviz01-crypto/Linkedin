@@ -1,146 +1,117 @@
 <?php
 
-use App\Http\Controllers\AutentificacionControler;
-use App\Http\Controllers\Api\AuntentificController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\RegisterController;
-use App\Http\Controllers\AdminUserController;
-use App\Http\Controllers\UsuarioController; 
+
+use App\Http\Controllers\AutentificacionControler;
 use App\Http\Controllers\RegisterStepsController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\MiRedController;
+use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\NewsletterController;
+use App\Http\Controllers\UsuarioController;
+use App\Http\Controllers\AdminUserController;
 
+/*
+|--------------------------------------------------------------------------
+| Rutas públicas
+|--------------------------------------------------------------------------
+*/
 
+Route::get('/', fn() => view('pantallainicio'));
+Route::get('/index', fn() => view('pantallainicio'));
+
+/*
+|--------------------------------------------------------------------------
+| Autenticación
+|--------------------------------------------------------------------------
+*/
 
 Route::get('/login', [AutentificacionControler::class, 'showLogin'])->name('login');
 Route::post('/login', [AutentificacionControler::class, 'login'])->name('login.post');
 Route::get('/logout', [AutentificacionControler::class, 'logout'])->name('logout');
 
+/*
+|--------------------------------------------------------------------------
+| Registro por pasos
+|--------------------------------------------------------------------------
+*/
 
-//admin tabla
-Route::get('/', [UsuarioController::class, 'index']); 
-Route::get('/usuarios/crear', [UsuarioController::class, 'create']); 
-Route::get('/usuarios/editar/{id}', [UsuarioController::class, 'edit']); 
-Route::post('/usuarios/eliminar/{id}', [UsuarioController::class, 'destroy']); 
-
-
-
-Route::get('/admin', [AdminUserController::class, 'index'])->name('admin.inicioadmin');
-
-
-
-
-
-Route::post('/api/logout', [AuntentificController::class, 'logout'])
-    ->middleware('auth.session'); // Protege que solo usuarios logueados puedan usarlo
-
-Route::get('/home', function () {
-    return view('home');
-})->middleware('auth.session')->name('home');
-
-Route::get('/index', function () {
-    return view('pantallainicio');
-});
-
-Route::get('/', function () {
-    return view('pantallainicio'); 
-});
-
-Route::get('/register', [RegisterController::class, 'show']);
-Route::post('/register', [RegisterController::class, 'register']);
-
-
-Route::get('/usuarios/editar/{id}', [UsuarioController::class, 'edit'])->name('usuarios.edit');
-Route::post('/usuarios/actualizar-status/{id}', [UsuarioController::class, 'updateStatus'])->name('usuarios.updateStatus');
-Route::post('/usuarios/eliminar/{id}', [UsuarioController::class, 'destroy'])->name('usuarios.destroy');
-
-
-
-use App\Http\Controllers\ProfileController;
-
-// Ruta protegida por auth
-Route::middleware('auth')->group(function () {
-    Route::get('/perfil', [ProfileController::class, 'index'])->name('perfil');
-});
-
-
-
-
-
-
-// Registro por pasos
 Route::get('/register', [RegisterStepsController::class, 'step1'])->name('register.step1');
 Route::post('/register', [RegisterStepsController::class, 'postStep1']);
-
 Route::get('/register/name', [RegisterStepsController::class, 'step2'])->name('register.step2');
 Route::post('/register/name', [RegisterStepsController::class, 'postStep2']);
-
 Route::get('/register/estudiante', [RegisterStepsController::class, 'step3'])->name('register.step3');
 Route::post('/register/estudiante', [RegisterStepsController::class, 'postStep3']);
-
 Route::get('/register/profesional', [RegisterStepsController::class, 'step4'])->name('register.step4');
 Route::post('/register/profesional', [RegisterStepsController::class, 'postStep4']);
-
-// Ruta para mostrar la confirmación por correo
 Route::get('/register/confirmacion', [RegisterStepsController::class, 'confirmacion'])->name('register.confirmacion');
-
-// Ruta para verificar el código enviado
-Route::post('/register/verificar-codigo', [RegisterStepsController::class, 'verificarCodigo'])
-    ->name('register.verificarCodigo');
-
-
+Route::post('/register/verificar-codigo', [RegisterStepsController::class, 'verificarCodigo'])->name('register.verificarCodigo');
 Route::post('/register/resend-code', [RegisterStepsController::class, 'resendCode'])->name('register.resendCode');
-Route::post('/register/skip-verification', [RegisterStepsController::class, 'skipVerification'])
-    ->name('register.skipVerification');
+Route::post('/register/skip-verification', [RegisterStepsController::class, 'skipVerification'])->name('register.skipVerification');
 
-// Mostrar formulario para ingresar número o verificar
-Route::get('/register/verificar-telefono', [RegisterStepsController::class, 'showVerificarTelefono'])
-    ->name('register.verificarTelefono');
+Route::get('/register/verificar-telefono', [RegisterStepsController::class, 'showVerificarTelefono'])->name('register.verificarTelefono');
+Route::post('/register/verificar-telefono', [RegisterStepsController::class, 'verifyPhoneCode'])->name('register.verificarTelefono.post');
+Route::post('/register/sendPhoneCode', [RegisterStepsController::class, 'sendPhoneCode'])->name('register.sendPhoneCode');
+Route::post('/register/resendPhoneCode', [RegisterStepsController::class, 'resendPhoneCode'])->name('register.resendPhoneCode');
+Route::post('/register/resetPhoneNumber', [RegisterStepsController::class, 'resetPhoneNumber'])->name('register.phoneNumberReset');
+Route::post('/register/verificar-telefono-luego', [RegisterStepsController::class, 'skipPhoneVerification'])->name('register.verificarTelefono.luego');
+Route::get('/register/phone-number', [RegisterStepsController::class, 'showPhoneNumberForm'])->name('register.phoneNumberForm');
 
-// Enviar código al número ingresado
-Route::post('/register/sendPhoneCode', [RegisterStepsController::class, 'sendPhoneCode'])
-    ->name('register.sendPhoneCode');
+/*
+|--------------------------------------------------------------------------
+| Vistas simples
+|--------------------------------------------------------------------------
+*/
 
-// Verificar código ingresado
-Route::post('/register/verificar-telefono', [RegisterStepsController::class, 'verifyPhoneCode'])
-    ->name('register.verificarTelefono.post');
+Route::get('/inbox', fn () => view('inbox'))->name('inbox');
+Route::get('/elementosguardados', fn () => view('elementosguardados'))->name('elementosguardados');
+Route::get('/home', fn () => view('home'))->name('home');
 
-// Reenviar código
-Route::post('/register/resendPhoneCode', [RegisterStepsController::class, 'resendPhoneCode'])
-    ->name('register.resendPhoneCode');
+/*
+|--------------------------------------------------------------------------
+| Rutas protegidas (auth)
+|--------------------------------------------------------------------------
+*/
 
-// Resetear número (volver a ingresar número)
-Route::post('/register/resetPhoneNumber', [RegisterStepsController::class, 'resetPhoneNumber'])
-    ->name('register.phoneNumberReset');
+Route::middleware('auth')->group(function () {
 
-// Verificar más tarde
-Route::post('/register/verificar-telefono-luego', [RegisterStepsController::class, 'skipPhoneVerification'])
-    ->name('register.verificarTelefono.luego');
+    // Perfil
+    Route::get('/perfil', [ProfileController::class, 'index'])->name('perfil');
 
- Route::post('/register/phone-number/reset', [RegisterStepsController::class, 'resetPhoneNumber'])
-    ->name('register.phoneNumberReset.alt');
+    // Usuarios (admin / gestión)
+    Route::get('/usuarios/editar/{id}', [UsuarioController::class, 'edit'])->name('usuarios.edit');
+    Route::post('/usuarios/actualizar-status/{id}', [UsuarioController::class, 'updateStatus'])->name('usuarios.updateStatus');
+    Route::post('/usuarios/eliminar/{id}', [UsuarioController::class, 'destroy'])->name('usuarios.destroy');
 
-// Mostrar formulario para ingresar número de teléfono
-Route::get('/register/phone-number', [RegisterStepsController::class, 'showPhoneNumberForm'])
-    ->name('register.phoneNumberForm');
+    // Admin
+    Route::get('/admin', [AdminUserController::class, 'index'])->name('admin.inicioadmin');
 
+    /*
+    |--------------------------------------------------------------------------
+    | Mi Red
+    |--------------------------------------------------------------------------
+    */
 
-    Route::get('/mired', function () {
-    return view('mi red'); // el archivo sería resources/views/mired.blade.php
-})->name('mi red');
+    Route::get('/mired', [MiRedController::class, 'index'])->name('mired');
+    Route::get('/buscar-usuarios', [MiRedController::class, 'buscar'])->name('buscar.usuarios');
+    Route::get('/connections', [MiRedController::class, 'connections'])->name('connections');
 
+    Route::post('/invitar/{id}', [InvitationController::class, 'enviar'])->name('invitar.usuario');
+    Route::post('/aceptar/{id}', [InvitationController::class, 'aceptar'])->name('invitar.aceptar');
+    Route::post('/ignorar/{id}', [InvitationController::class, 'ignorar'])->name('invitar.ignorar');
+    Route::post('/retirar/{id}', [InvitationController::class, 'retirar'])->name('invitar.retirar');
 
-Route::get('/inbox', function () {
-    return view('inbox'); 
-})->name('inbox');
+    Route::get('/gestionar-invitaciones', [MiRedController::class, 'gestionarInvitaciones'])->name('gestionarInvitaciones');
+    Route::get('/invitaciones/recibidas', [MiRedController::class, 'recibidas'])->name('invitaciones.recibidas');
+    Route::get('/invitaciones/enviadas', [MiRedController::class, 'enviadas'])->name('invitaciones.enviadas');
+    Route::delete('/invitaciones/{id}/retirar', [MiRedController::class, 'retirar'])->name('invitaciones.retirar');
 
-Route::get('/elementosguardados', function () {
-    return view('elementosguardados'); 
-})->name('elementosguardados');
+    /*
+    |--------------------------------------------------------------------------
+    | Newsletters
+    |--------------------------------------------------------------------------
+    */
 
-
-
-// Rutas para Newsletters
-Route::middleware(['auth'])->group(function () {
     Route::get('/newsletters', [NewsletterController::class, 'index'])->name('newsletters.index');
     Route::post('/newsletters', [NewsletterController::class, 'store'])->name('newsletters.store');
     Route::get('/newsletters/{newsletter}', [NewsletterController::class, 'show'])->name('newsletters.show');

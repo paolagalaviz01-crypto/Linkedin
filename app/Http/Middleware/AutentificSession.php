@@ -20,9 +20,27 @@ class AutentificSession
              return $next($request);
 }
 
-
-        // ✅ Si no hay usuario autenticado, redirige al login
+        // ✅ Si no hay usuario autenticado
         if (!Auth::check()) {
+            $url = $request->url();
+            $path = $request->path();
+            
+            // Si es una solicitud API o AJAX, devolver JSON con error 401
+            if ($request->expectsJson() || 
+                $request->is('api/*') || 
+                $path === 'buscar-usuarios' || 
+                str_contains($url, 'buscar-usuarios') ||
+                str_contains($url, '/invitar/') ||
+                str_contains($url, '/aceptar/') ||
+                str_contains($url, '/retirar/')
+            ) {
+                return response()->json([
+                    'error' => 'No autenticado',
+                    'message' => 'Debes iniciar sesión para acceder a esta sección.'
+                ], 401);
+            }
+            
+            // Para solicitudes web, redirigir al login
             return redirect()->route('login')->withErrors([
                 'error' => 'Debes iniciar sesión para acceder a esta sección.'
             ]);

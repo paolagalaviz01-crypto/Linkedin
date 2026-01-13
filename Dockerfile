@@ -4,9 +4,12 @@ FROM php:8.2.12-fpm
 # Instalar dependencias del sistema y extensiones necesarias
 RUN apt-get update && apt-get install -y \
     git curl libpq-dev zip unzip libpng-dev libonig-dev libxml2-dev \
+    libssl-dev pkg-config \
+    && pecl install mongodb \
+    && docker-php-ext-enable mongodb \
     && docker-php-ext-install pdo pdo_pgsql mbstring exif pcntl bcmath gd
 
-# Instalar Composer globalmente (copiado desde la imagen oficial)
+# Instalar Composer globalmente
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 # Crear el directorio de trabajo

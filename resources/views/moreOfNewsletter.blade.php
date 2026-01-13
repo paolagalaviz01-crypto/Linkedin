@@ -24,7 +24,7 @@
                         <i class="fas fa-home"></i>
                         <span>Inicio</span>
                     </a>
-                    <a href="{{ route('mi red') }}" class="nav-item">
+                    <a href="{{ route('mired') }}" class="nav-item">
                         <i class="fas fa-user-friends"></i>
                         <span>Mi red</span>
                     </a>

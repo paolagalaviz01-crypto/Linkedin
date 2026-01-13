@@ -34,11 +34,7 @@ class User extends Authenticatable
     'last_position',
     'work_institution',
     'phone_verified_at',
-    'userid',
-    'title',
-    'frequency',
-    'description',
-    'image_path'
+    
 ];
 
 
