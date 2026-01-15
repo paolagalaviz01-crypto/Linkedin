@@ -136,12 +136,20 @@
             <div class="card create-post-card">
                 <div class="post-input-area">
                     <div class="post-avatar"></div>
-                    <button id="open-post-modal" class="start-post-btn">Start a post</button>
+                    <button id="open-post-modal" class="start-post-btn">Crear Publicacion</button>
                 </div>
                 <div class="post-actions">
-                    <button><i class="fa-solid fa-video" style="color: #6495ED;"></i> Video</button>
-                    <button><i class="fa-solid fa-image" style="color: #90EE90;"></i> Photo</button>
-                    <button><i class="fa-solid fa-pen-to-square" style="color: #EE82EE;"></i> Write article</button>
+                    <button class="btn-video">
+                        <i class="fa-solid fa-video" style="color: #6495ED;"></i> Video
+                    </button>
+
+                    <button class="btn-photo">
+                        <i class="fa-solid fa-image" style="color: #90EE90;"></i> Foto
+                    </button>
+
+                    <button class="btn-article">
+                        <i class="fa-solid fa-pen-to-square" style="color: #EE82EE;"></i> Escribir artículo
+                    </button>
                 </div>
 
                 <!-- Modal (post window) -->
@@ -170,7 +178,9 @@
                             placeholder="¿Sobre qué quieres hablar?"
                         ></textarea>
 
-
+                        <div id="media-type-label" class="media-type-label" style="display:none;">
+                            🎥 Video seleccionado
+                        </div>
 
                         <!-- MEDIA PREVIEW -->
                         <div id="mediaPreview" class="media-preview"></div>
@@ -241,25 +251,6 @@
                 </blockquote>
             </div>
 
-            <!-- Existing right column content -->
-            <div class="card puzzle-card">
-                <h3>Today's puzzle games</h3>
-                <div class="puzzle-item">
-                    <div>
-                        <h5>Mini Sudoku</h5>
-                        <p>The classic game, made mini</p>
-                    </div>
-                    <span>></span>
-                </div>
-                <div class="puzzle-item">
-                    <div>
-                        <h5>Zip</h5>
-                        <p>Complete the path</p>
-                    </div>
-                    <span>></span>
-                </div>
-                <a href="#" class="show-more-link">Show more</a>
-            </div>
 
             <div class="card add-to-feed-card">
                 <div class="feed-header">
@@ -283,6 +274,35 @@
                     <button class="follow-btn">+ Follow</button>
                 </div>
             </div>
+
+            <aside class="sidebar-right">
+                <ul class="linkedin-legal-links">
+                    <li><a href="#">Acerca de</a></li>
+                    <li><a href="#">Accesibilidad</a></li>
+                    <li><a href="#">Centro de ayuda</a></li>
+                    <li>
+                        <a href="#">
+                            Privacidad y condiciones
+                            <span class="dropdown-icon">▼</span>
+                        </a>
+                    </li>
+                    <li><a href="#">Opciones de publicidad</a></li>
+                    <li><a href="#">Publicidad</a></li>
+                    <li>
+                        <a href="#">
+                            Servicios empresariales
+                            <span class="dropdown-icon">▼</span>
+                        </a>
+                    </li>
+                    <li><a href="#">Descargar la aplicación de LinkedIn</a></li>
+                    <li><a href="#">Más</a></li>
+                </ul>
+
+                <div class="linkedin-copyright">
+                    <strong>LinkedIn</strong> Corporation © 2025
+                </div>
+            </aside>
+
         </aside>
     </div>
 
@@ -302,6 +322,8 @@ const closePostModalBtn = document.getElementById('close-post-modal');
 const submitPostBtn = document.getElementById('submit-post');
 const postText = document.getElementById('post-text');
 const feedContainer = document.getElementById('feed-container');
+const mediaTypeLabel = document.getElementById('media-type-label');
+
 
 
 let editingPostId = null;
@@ -353,17 +375,59 @@ openPostModalBtn.addEventListener('click', () => {
 
 closePostModalBtn.addEventListener('click', () => {
     postModal.style.display = 'none';
+
+    mediaInput.value = '';
+    mediaInput.accept = 'image/*,video/*';
+
+    mediaPreview.innerHTML = '';
+    mediaTypeLabel.style.display = 'none';
 });
 
 window.addEventListener('click', (e) => {
     if (e.target === postModal) postModal.style.display = 'none';
 });
 
+const videoBtn = document.querySelector('.btn-video');
+const photoBtn = document.querySelector('.btn-photo');
+const articleBtn = document.querySelector('.btn-article');
+
 /* =======================
-   PHOTO BUTTON
+   VIDEO
 ======================= */
-const photoBtn = document.querySelector('.post-actions button:nth-child(2)');
-photoBtn.addEventListener('click', () => mediaInput.click());
+videoBtn.addEventListener('click', () => {
+    postModal.style.display = 'flex';
+
+    mediaInput.accept = 'video/*';
+
+    mediaTypeLabel.style.display = 'none';
+    mediaTypeLabel.innerText = '🎥 Video seleccionado';
+
+    setTimeout(() => mediaInput.click(), 200);
+});
+
+/* =======================
+   FOTO
+======================= */
+photoBtn.addEventListener('click', () => {
+    postModal.style.display = 'flex';
+
+    mediaInput.accept = 'image/*';
+
+    mediaTypeLabel.style.display = 'none';
+
+    setTimeout(() => mediaInput.click(), 200);
+});
+
+/* =======================
+   ESCRIBIR ARTÍCULO
+======================= */
+articleBtn.addEventListener('click', () => {
+    postModal.style.display = 'flex';
+
+    // enfocar textarea
+    setTimeout(() => postText.focus(), 200);
+});
+
 
 /* =======================
    CREATE POST
@@ -422,6 +486,8 @@ submitPostBtn.addEventListener('click', async () => {
 ======================= */
 mediaInput.addEventListener('change', () => {
     mediaPreview.innerHTML = '';
+    mediaTypeLabel.style.display = 'none';
+
     const file = mediaInput.files[0];
     if (!file) return;
 
@@ -429,21 +495,28 @@ mediaInput.addEventListener('change', () => {
     wrapper.style.position = 'relative';
 
     let mediaEl;
+
     if (file.type.startsWith('image')) {
         mediaEl = document.createElement('img');
         mediaEl.src = URL.createObjectURL(file);
-    } else {
+    } else if (file.type.startsWith('video')) {
         mediaEl = document.createElement('video');
         mediaEl.src = URL.createObjectURL(file);
         mediaEl.controls = true;
+
+        // 🔥 MOSTRAR LABEL VIDEO
+        mediaTypeLabel.innerText = '🎥 Video seleccionado';
+        mediaTypeLabel.style.display = 'block';
     }
 
     const removeBtn = document.createElement('button');
     removeBtn.className = 'remove-media-btn';
     removeBtn.innerHTML = '✕';
+
     removeBtn.onclick = () => {
         mediaPreview.innerHTML = '';
         mediaInput.value = '';
+        mediaTypeLabel.style.display = 'none';
     };
 
     wrapper.appendChild(mediaEl);
@@ -562,7 +635,7 @@ function renderPost(post, prepend = false) {
                 </div>
             </div>
 
-            <button>💬 Comentar</button>
+            <button class="comment-btn">💬 Comentar</button>
             <button>🔁 Compartir</button>
             <button>✉️ Enviar</button>
         </div>
@@ -794,15 +867,45 @@ document.addEventListener('keypress', async (e) => {
 
     const comment = await res.json();
 
-    const list = e.target.closest('.comments').querySelector('.comments-list');
-    list.insertAdjacentHTML('afterbegin', `
-        <div class="comment">
-            <strong>${comment.user}</strong>
-            <span>${comment.content}</span>
-        </div>
-    `);
+    const commentsBox = e.target.closest('.comments');
+    const list = commentsBox.querySelector('.comments-list');
+
+    list.insertAdjacentHTML('afterbegin', renderComment({
+        id: comment.id,
+        user: comment.user,
+        content: comment.content,
+        created_at: 'ahora',
+        is_owner: true
+    }));
+
+    const counter = e.target
+        .closest('.user-post')
+        .querySelector('.comment-count');
+
+    const total = parseInt(counter.innerText.match(/\d+/)) || 0;
+    counter.innerText = (total + 1) + ' comentarios';
 
     e.target.value = '';
+
+});
+
+document.addEventListener('click', async (e) => {
+    if (!e.target.classList.contains('delete-comment')) return;
+
+    const commentEl = e.target.closest('.comment');
+    const id = commentEl.dataset.id;
+
+    const ok = confirm('¿Estás seguro de eliminar este comentario?');
+    if (!ok) return;
+
+    await fetch(`/comments/${id}`, {
+        method: 'DELETE',
+        headers: {
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+        }
+    });
+
+    commentEl.remove();
 });
 
 /* =======================
@@ -851,7 +954,7 @@ document.addEventListener('click', async (e) => {
 
     commentsBox.style.display = 'block';
 
-    if (commentsBox.dataset.loaded === 'true') return;
+    if (commentsBox.dataset.loaded === 'opened') return;
 
     loadComments(postId, commentsBox);
 });
@@ -867,6 +970,9 @@ async function loadComments(postId, container) {
             .insertAdjacentHTML('beforeend', renderComment(comment));
     });
 
+    // 🔥 eliminar botón anterior si existe
+    container.querySelector('.load-more-comments')?.remove();
+
     if (data.next_page_url) {
         container.dataset.page = parseInt(page) + 1;
 
@@ -876,18 +982,36 @@ async function loadComments(postId, container) {
         );
     }
 
-    container.dataset.loaded = 'true';
+    container.dataset.loaded = 'opened';
 }
+
 
 function renderComment(comment) {
     return `
         <div class="comment" data-id="${comment.id}">
-            <strong>${comment.user}</strong>
-            <span>${escapeHtml(comment.content)}</span>
+            <div class="comment-avatar"></div>
 
-            <div class="comment-meta">
-                ${comment.created_at}
-                ${comment.is_owner ? '<button class="delete-comment">Eliminar</button>' : ''}
+            <div class="comment-body">
+                <div class="comment-header">
+                    <strong class="comment-user">${comment.user}</strong>
+
+                    ${comment.is_owner ? `
+                        <div class="comment-menu-wrapper">
+                            <button class="comment-menu-btn">⋯</button>
+                            <div class="comment-menu">
+                                <button class="delete-comment">Eliminar</button>
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+
+                <div class="comment-content">
+                    ${escapeHtml(comment.content)}
+                </div>
+
+                <div class="comment-meta">
+                    ${comment.created_at}
+                </div>
             </div>
         </div>
     `;
@@ -903,6 +1027,42 @@ document.addEventListener('click', (e) => {
     e.target.remove();
     loadComments(postId, container);
 });
+
+document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.comment-btn');
+    if (!btn) return;
+
+    const postCard = btn.closest('.user-post');
+    const counter = postCard.querySelector('.comment-count');
+
+    counter.click();
+
+    setTimeout(() => {
+        const input = postCard.querySelector('.comment-input');
+        input?.focus();
+    }, 200);
+});
+
+document.addEventListener('click', (e) => {
+
+    // Abrir menú ⋯
+    if (e.target.classList.contains('comment-menu-btn')) {
+        const menu = e.target.nextElementSibling;
+
+        document.querySelectorAll('.comment-menu').forEach(m => {
+            if (m !== menu) m.style.display = 'none';
+        });
+
+        menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+        return;
+    }
+
+    // Cerrar si haces click fuera
+    document.querySelectorAll('.comment-menu').forEach(menu => {
+        if (!menu.contains(e.target)) menu.style.display = 'none';
+    });
+});
+
 
 
 

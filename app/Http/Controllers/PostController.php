@@ -302,5 +302,15 @@ public function comments(Request $request, $id)
         ]);
 }
 
+public function destroyComment($id)
+{
+    $comment = Comment::where('id', $id)
+        ->where('user_id', auth()->id())
+        ->firstOrFail();
+
+    $comment->delete();
+
+    return response()->json(['success' => true]);
+}
 
 }

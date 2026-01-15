@@ -139,7 +139,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/posts/{id}/comments', [PostController::class, 'comments']);
 
-
+    Route::delete('/comments/{id}', [PostController::class, 'destroyComment']);
 
 
 
