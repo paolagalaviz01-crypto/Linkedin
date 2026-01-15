@@ -75,6 +75,15 @@ class PostController extends Controller
         DB::rollBack();
         return response()->json(['error' => $e->getMessage()], 500);
     }
+
+
+
+    logger([
+    'auth_check' => auth()->check(),
+    'auth_id' => auth()->id(),
+    'session' => session()->all(),
+]);
+
 }
 
 
@@ -97,9 +106,13 @@ public function index(Request $request)
             ->groupBy('reaction')
             ->pluck('total', 'reaction');
 
-        $userReaction = PostReaction::where('post_id', $post->id)
-            ->where('user_id', auth()->id())
-            ->value('reaction');
+        $userId = auth()->id();
+
+        $userReaction = $userId
+            ? PostReaction::where('post_id', $post->id)
+                ->where('user_id', $userId)
+                ->value('reaction')
+            : null;
 
 
 
@@ -312,5 +325,8 @@ public function destroyComment($id)
 
     return response()->json(['success' => true]);
 }
+
+
+
 
 }

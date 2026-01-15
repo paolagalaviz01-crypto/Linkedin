@@ -279,72 +279,181 @@
     </div>
 
 <script>
-    const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-    const profileBtn = document.getElementById('profile-btn');
-    const profileMenu = document.getElementById('profile-menu');
+/* =========================
+   GLOBALS
+========================= */
+const csrfToken = document
+    .querySelector('meta[name="csrf-token"]')
+    .getAttribute('content');
 
-    profileBtn.addEventListener('click', e => {
-        e.preventDefault();
-        profileMenu.classList.toggle('show');
+const profileBtn  = document.getElementById('profile-btn');
+const profileMenu = document.getElementById('profile-menu');
+
+const searchModal   = document.getElementById('searchModal');
+const searchInput   = document.getElementById('searchInput');
+const searchResults = document.getElementById('searchResults');
+
+
+/* =========================
+   PROFILE MENU
+========================= */
+profileBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    profileMenu.classList.toggle('show');
+});
+
+document.addEventListener('click', (e) => {
+    if (!profileMenu.contains(e.target) && !profileBtn.contains(e.target)) {
+        profileMenu.classList.remove('show');
+    }
+});
+
+
+/* =========================
+   INVITATIONS TABS
+========================= */
+function showTab(tabId) {
+    ['received', 'sent'].forEach(tab => {
+        document.getElementById(`${tab}-content`).style.display = 'none';
+        document.getElementById(`tab-${tab}`).classList.remove('active');
     });
-    document.addEventListener('click', e => {
-        if (!profileMenu.contains(e.target) && !profileBtn.contains(e.target)) {
-            profileMenu.classList.remove('show');
+
+    document.getElementById(`${tabId}-content`).style.display = 'block';
+    document.getElementById(`tab-${tabId}`).classList.add('active');
+}
+
+
+/* =========================
+   SEARCH MODAL
+========================= */
+function openSearch() {
+    searchModal.style.display = 'flex';
+    searchInput.focus();
+}
+
+function closeSearch() {
+    searchModal.style.display = 'none';
+    searchInput.value = '';
+    searchResults.innerHTML = '';
+}
+
+/* =========================
+   RENDER USER CARD
+========================= */
+function renderUser(u) {
+    const avatar = u.avatar ??
+        'https://cdn-icons-png.flaticon.com/512/3135/3135715.png';
+
+    return `
+        <div class="search-person">
+            <img class="avatar" src="${avatar}" alt="Avatar">
+
+            <div class="person-info">
+                <div class="person-name">
+                    ${u.name} ${u.lastname}
+                </div>
+
+                <div class="person-meta">
+                    ${u.position || ''}
+                    ${u.company ? ' · ' + u.company : ''}
+                </div>
+
+                ${u.school ? `<div class="person-meta">${u.school}</div>` : ''}
+            </div>
+
+            <button class="connect-btn" onclick="invitar(${u.id})">
+                <i class="fas fa-user-plus"></i> Conectar
+            </button>
+        </div>
+    `;
+}
+
+
+
+/* =========================
+   SEARCH USERS
+========================= */
+
+function buscarUsuarios() {
+    const q = searchInput.value.trim();
+
+    if (q.length < 2) {
+        searchResults.innerHTML = '';
+        return;
+    }
+
+    fetch(`/buscar-usuarios?q=${encodeURIComponent(q)}`, {
+        headers: {
+            'Accept': 'application/json'
         }
+    })
+    .then(async res => {
+        // 🔐 No autenticado
+        if (res.status === 401) {
+            return [];
+        }
+
+        const data = await res.json();
+        return data;
+    })
+    .then(data => {
+
+        // 🛑 Backend devolvió error
+        if (data && data.error) {
+            console.error('Backend error:', data);
+            searchResults.innerHTML =
+                "<p style='padding:1rem; color:red;'>Error del servidor.</p>";
+            return;
+        }
+
+        // 🛡️ Normalizar: si NO es array → array vacío
+        if (!Array.isArray(data)) {
+            data = [];
+        }
+
+        if (data.length === 0) {
+            searchResults.innerHTML =
+                "<p style='padding:1rem;'>No se encontraron usuarios.</p>";
+            return;
+        }
+
+        searchResults.innerHTML = data.map(renderUser).join('');
+    })
+    .catch(err => {
+        console.error('Buscar usuarios error:', err);
+        searchResults.innerHTML =
+            "<p style='padding:1rem; color:red;'>Error al buscar usuarios.</p>";
     });
+}
 
-    function showTab(tabId) {
-        document.getElementById('received-content').style.display = 'none';
-        document.getElementById('sent-content').style.display = 'none';
-        document.getElementById('tab-received').classList.remove('active');
-        document.getElementById('tab-sent').classList.remove('active');
-        document.getElementById(tabId + '-content').style.display = 'block';
-        document.getElementById('tab-' + tabId).classList.add('active');
-    }
 
-    function openSearch() { document.getElementById('searchModal').style.display = 'flex'; }
-    function closeSearch() { document.getElementById('searchModal').style.display = 'none'; }
 
-    function buscarUsuarios() {
-        let q = document.getElementById('searchInput').value;
-        fetch("/buscar-usuarios?q=" + encodeURIComponent(q))
-            .then(res => res.json())
-            .then(data => {
-                let html = "";
-                if (data.length === 0) {
-                    html = "<p style='padding:1rem;'>No se encontraron usuarios.</p>";
-                } else {
-                    data.forEach(u => {
-                        html += `<div class="search-person">
-                            <img class="avatar" src="${u.avatar ?? 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png'}">
-                            <div class="person-info">
-                                <div class="person-name">${u.name} ${u.lastname}</div>
-                                <div class="person-meta">${u.position ?? ''} ${u.company ? ' · ' + u.company : ''}</div>
-                                <div class="person-meta">${u.school ?? ''}</div>
-                            </div>
-                            <button class="connect-btn" onclick="invitar(${u.id})">
-                                <i class="fas fa-user-plus"></i> Conectar
-                            </button>
-                        </div>`;
-                    });
-                }
-                document.getElementById('searchResults').innerHTML = html;
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                document.getElementById('searchResults').innerHTML = '<p style="padding:1rem; color:red;">Error al buscar usuarios.</p>';
-            });
-    }
 
-    function invitar(id) {
-        fetch(`/invitar/${id}`, {
-            method: "POST",
-            headers: {'X-CSRF-TOKEN': csrfToken,'Content-Type':'application/json'}
-        })
-        .then(res => res.json())
-        .then(() => alert("Solicitud enviada"))
-        .catch(err => { console.error(err); alert("Error al enviar la solicitud."); });
-    }
+/* =========================
+   SEND INVITATION
+========================= */
+function invitar(id) {
+    fetch(`/invitar/${id}`, {
+        method: 'POST',
+        headers: {
+            'X-CSRF-TOKEN': csrfToken,
+            'Content-Type': 'application/json'
+        }
+    })
+    .then(res => {
+        if (!res.ok) throw new Error('Error al enviar invitación');
+        return res.json();
+    })
+    .then(() => {
+        alert('Solicitud enviada');
+        buscarUsuarios(); // refrescar resultados
+    })
+    .catch(err => {
+        console.error(err);
+        alert('Error al enviar la solicitud');
+    });
+}
 </script>
+
 </body>
 </html>

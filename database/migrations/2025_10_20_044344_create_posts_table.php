@@ -8,8 +8,8 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::create('posts', function (Blueprint $table) {
-            $table->id();
-            $table->unsignedBigInteger('post_id');
+            $table->id(); // ← ESTE es el post_id
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->text('content')->nullable();
             $table->string('visibility')->default('public');
             $table->timestamps();
@@ -21,4 +21,5 @@ return new class extends Migration {
         Schema::dropIfExists('posts');
     }
 };
+
 

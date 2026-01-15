@@ -458,13 +458,23 @@ submitPostBtn.addEventListener('click', async () => {
         ? `/posts/${editingPostId}`
         : "{{ route('posts.store') }}";
 
-    await fetch(url, {
-        method: 'POST', // 🔥 SIEMPRE POST
+    const res = await fetch(url, {
+        method: 'POST',
+        credentials: 'same-origin', // ✅ ESTA LÍNEA ES CLAVE
         headers: {
             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
         },
         body: formData
     });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+        console.error(data);
+        alert(data.error || 'Error al crear la publicación');
+        return;
+    }
+
 
     editingPostId = null;
     submitPostBtn.innerText = 'Publicar';
@@ -726,10 +736,8 @@ async function loadPosts() {
         });
         const posts = await response.json();
 
-        console.log('POSTS:', posts);
-
-        if (!posts.length) {
-            allLoaded = true;
+        if (!Array.isArray(posts)) {
+            console.error('Respuesta inválida:', posts);
             return;
         }
 

@@ -1,10 +1,18 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\Mongo;
 
-use Illuminate\Database\Eloquent\Model;
+use MongoDB\Laravel\Eloquent\Model;
 
 class PostMedia extends Model
 {
-    //
+    protected $connection = 'mongodb';
+    protected $collection = 'post_media';
+
+    protected $fillable = [
+        'post_id',
+        'type',
+        'path',
+        'mime',
+    ];
 }

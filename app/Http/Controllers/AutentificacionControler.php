@@ -84,12 +84,13 @@ class AutentificacionControler extends Controller
 
 
 
-    /**
-     * Cierra sesión del usuario.
-     */
-    public function logout()
+    public function logout(Request $request)
     {
-        session()->flush();
+        Auth::logout();                 // 🔥 CIERRA AUTH
+        $request->session()->invalidate(); // 🔥 invalida sesión
+        $request->session()->regenerateToken(); // 🔥 seguridad CSRF
+
         return redirect()->route('login');
     }
+
 }

@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Models\Invitation;
-use App\Models\Connection;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
@@ -77,7 +76,7 @@ class MiRedController extends Controller
     }
 
 
-   public function buscar(Request $request)
+ public function buscar(Request $request)
 {
     if (!auth()->check()) {
         return response()->json([], 401);
@@ -89,36 +88,35 @@ class MiRedController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | 1. Conexiones existentes (ya son contactos)
+        | 1. IDs de usuarios que YA NO deben aparecer
         |--------------------------------------------------------------------------
         */
-        $contactos = Connection::where('user_id', $usuarioId)
-            ->pluck('connection_id')
-            ->merge(
-                Connection::where('connection_id', $usuarioId)
-                    ->pluck('user_id')
-            )
-            ->unique()
-            ->values();
 
-        /*
-        |--------------------------------------------------------------------------
-        | 2. Invitaciones pendientes (enviadas y recibidas)
-        |--------------------------------------------------------------------------
-        | Ajusta los nombres si tus columnas difieren
-        */
+        // Invitaciones aceptadas (conexiones)
+        $conectados = Invitation::where('status', 'accepted')
+            ->where(function ($q) use ($usuarioId) {
+                $q->where('sender_id', $usuarioId)
+                  ->orWhere('receiver_id', $usuarioId);
+            })
+            ->get()
+            ->map(function ($inv) use ($usuarioId) {
+                return $inv->sender_id == $usuarioId
+                    ? $inv->receiver_id
+                    : $inv->sender_id;
+            });
+
+        // Invitaciones pendientes
         $enviadas = Invitation::where('sender_id', $usuarioId)
+            ->where('status', 'pending')
             ->pluck('receiver_id');
 
         $recibidas = Invitation::where('receiver_id', $usuarioId)
+            ->where('status', 'pending')
             ->pluck('sender_id');
 
-        /*
-        |--------------------------------------------------------------------------
-        | 3. IDs bloqueados (no deben aparecer en búsqueda)
-        |--------------------------------------------------------------------------
-        */
-        $idsBloqueados = $contactos
+        // IDs bloqueados
+        $idsBloqueados = collect([$usuarioId])
+            ->merge($conectados)
             ->merge($enviadas)
             ->merge($recibidas)
             ->unique()
@@ -126,11 +124,11 @@ class MiRedController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | 4. Búsqueda de usuarios
+        | 2. Búsqueda de usuarios
         |--------------------------------------------------------------------------
         */
-        $usuarios = User::where('id', '!=', $usuarioId)
-            ->whereNotIn('id', $idsBloqueados)
+
+        $usuarios = User::whereNotIn('id', $idsBloqueados)
             ->when($query && strlen($query) >= 2, function ($q) use ($query) {
                 $q->where(function ($qq) use ($query) {
                     $qq->where('name', 'ILIKE', "%{$query}%")
@@ -166,8 +164,6 @@ class MiRedController extends Controller
         ], 500);
     }
 }
-
-
 
 
 
