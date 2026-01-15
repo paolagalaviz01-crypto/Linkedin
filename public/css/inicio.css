@@ -1,0 +1,397 @@
+/* === ESTILOS GENERALES === */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f3f2ef;
+    color: #333;
+    padding-top: 70px;
+}
+
+/* === ENCABEZADO === */
+.linkedin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    border-bottom: 1px solid #ddd;
+    padding: 10px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.linkedin-logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: #0a66c2;
+    margin-right: 20px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: #eef3f8;
+    border-radius: 5px;
+    padding: 5px 10px;
+}
+
+.search-bar input {
+    border: none;
+    background: none;
+    outline: none;
+    margin-left: 5px;
+}
+
+/* === NAVEGACIÓN === */
+.header-center {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    font-size: 12px;
+    color: #666;
+}
+
+.nav-item.active {
+    color: #0a66c2;
+    border-bottom: 2px solid #0a66c2;
+    padding-bottom: 5px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.premium-btn {
+    background-color: #fff;
+    border: 1px solid #0a66c2;
+    padding: 5px 10px;
+    border-radius: 20px;
+    color: #0a66c2;
+    cursor: pointer;
+}
+
+.premium-btn:hover {
+    background-color: #0a66c2;
+    color: #fff;
+}
+
+/* === DISEÑO PRINCIPAL === */
+.linkedin-main {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 20px;
+    width: 90%;
+    margin: 20px auto;
+}
+
+/* === COLUMNA IZQUIERDA === */
+.left-sidebar {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+.profile-card {
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 15px;
+}
+
+.profile-photo {
+    background-color: #0a66c2;
+    color: white;
+    font-weight: bold;
+    font-size: 22px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+}
+
+.experience-btn {
+    background-color: #0a66c2;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.sidebar-section {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* === COLUMNA CENTRAL === */
+.main-feed {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+.create-post {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+.create-post input {
+    width: 100%;
+    border: none;
+    outline: none;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: #f3f2ef;
+}
+
+.post-options {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 10px;
+}
+
+.post-options button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-weight: 500;
+    color: #0a66c2;
+}
+
+.recommendations {
+    margin-top: 20px;
+}
+
+.user-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.user-card button {
+    background-color: #0a66c2;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+/* === COLUMNA DERECHA === */
+.right-sidebar {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+.games ul {
+    list-style: none;
+    padding: 0;
+}
+
+.games li {
+    padding: 5px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.add-feed {
+    margin-top: 20px;
+}
+
+.add-feed button {
+    background-color: #0a66c2;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 20px;
+    margin-top: 5px;
+    cursor: pointer;
+}
+    /* ===== EFECTO HOVER EN LA BARRA SUPERIOR ===== */
+
+/* --- Íconos y textos de navegación --- */
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    font-size: 12px;
+    color: #666;
+    padding: 8px 10px;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Cambia color al pasar el mouse */
+.nav-item:hover {
+    background-color: #eef3f8;
+    color: #0a66c2;
+}
+
+/* Ítem activo (Inicio) */
+.nav-item.active {
+    color: #0a66c2;
+    border-bottom: 2px solid #0a66c2;
+}
+
+/* --- Logo de LinkedIn --- */
+.linkedin-logo:hover {
+    color: #004182;
+    cursor: pointer;
+}
+
+/* --- Botón de Premium --- */
+.premium-btn:hover {
+    background-color: #0a66c2;
+    color: white;
+}
+
+/* --- Sección “Para negocios” --- */
+.vertical-separator:hover {
+    color: #0a66c2;
+}
+
+
+        /* Navbar */
+        .navbar {
+            background: white;
+            padding: 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.08);
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1128px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            height: 52px;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo {
+            width: 34px;
+            height: 34px;
+            background: #0a66c2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            text-decoration: none;
+        }
+
+        .search-bar {
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 280px;
+            padding: 8px 12px 8px 36px;
+            border: none;
+            background: #eef3f8;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+        }
+
+        .nav-menu {
+            display: flex;
+            margin-left: auto;
+            gap: 4px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 4px 12px;
+            cursor: pointer;
+            color: #666;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-item:hover {
+            color: #000;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            margin-bottom: 2px;
+        }
+
+        .nav-item span {
+            font-size: 12px;
+        }
+
+        .nav-divider {
+            width: 1px;
+            height: 24px;
+            background: #e0e0e0;
+            margin: 0 4px;
+        }
+
+        .nav-premium {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            padding: 4px 12px;
+            cursor: pointer;
+            color: #915907;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-premium:hover {
+            color: #915907;
+        }
+
+        .nav-premium i {
+            font-size: 20px;
+            margin-bottom: 2px;
+        }
+
+        .nav-premium span {
+            font-size: 12px;
+        }
+
+    
+

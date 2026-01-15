@@ -1,0 +1,272 @@
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: #f3f2ef;
+    margin: 0;
+  padding: 0;
+}
+
+.header {
+  position: absolute;
+  top: 20px;
+  left: 40px;
+}
+
+.logoizq {
+  height: 75px;
+  margin-left: 150px;
+}
+
+/* Pantallas medianas (tablets, laptops pequeños) */
+@media (max-width: 1024px) {
+  .logoizq {
+    margin-left: 150px;
+  }
+}
+
+/* Pantallas pequeñas (celulares en horizontal) */
+@media (max-width: 768px) {
+  .logoizq {
+    margin-left: 80px;
+    height: 65px; /* opcional, por si quieres reducir un poco el tamaño */
+  }
+}
+
+/* Pantallas muy pequeñas (celulares vertical) */
+@media (max-width: 480px) {
+  .logoizq {
+    margin-left: 20px;
+    height: 55px; /* opcional */
+  }
+}
+
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+            text-align: center;
+        }
+
+.title {
+  font-size: 28px;
+  font-weight: 400;
+  color: #000;
+            margin-bottom: 20px;
+  margin-top: -100px; /* súbelo un poco */
+}
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .title {
+    font-size: 24px;
+    margin-top: 20px; /* súbelo un poco */
+  }
+}
+
+/* Celulares horizontales */
+@media (max-width: 768px) {
+  .title {
+    font-size: 22px;
+  }
+}
+
+/* Celulares verticales */
+@media (max-width: 480px) {
+  .title {
+            font-size: 20px;
+  }
+}
+
+
+.form-container {
+  background-color: #fff;
+  padding: 32px 24px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  width: 380px;
+  
+}
+
+.form-group {
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  color: #222;
+  margin-bottom: 4px;
+        }
+
+        input[type="email"], 
+        input[type="password"] {
+            width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+        }
+
+.password-container {
+  position: relative;
+}
+
+.show-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #0a66c2;
+  cursor: pointer;
+            font-size: 13px;
+  font-weight: 600;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+  gap: 8px;
+            font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.terms {
+  font-size: 12px;
+  color: #666;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.terms a {
+  color: #0a66c2;
+  text-decoration: none;
+}
+
+        .btn-submit {
+  width: 100%;
+  padding: 14px;
+            background-color: #0a66c2;
+            color: #fff;
+            border: none;
+  border-radius: 28px;
+  font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+}
+
+.btn-submit:hover {
+  background-color: #004182;
+        }
+
+        .bottom-text {
+            margin-top: 20px;
+  font-size: 14px;
+        }
+
+        .bottom-text a {
+            color: #0a66c2;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+.errors ul {
+  color: red;
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0 0;
+}
+
+/* ---------------------- */
+/* FOOTER ESTILO LINKEDIN */
+/* ---------------------- */
+.footer {
+  width: 100%;
+  background: #fff;
+  border-top: 1px solid #ddd;
+  padding: 20px 0;
+  text-align: center;
+  font-size: 13px;
+            color: #666;
+  position: relative;
+  bottom: 0;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  align-items: center;
+}
+
+.footer-logo {
+  height: 14px;
+  vertical-align: middle;
+  opacity: 0.7;
+}
+
+.footer-content a {
+  color: #666;
+  text-decoration: none;
+}
+
+.footer-content a:hover {
+  text-decoration: underline;
+}
+
+.footer-lang {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-lang select {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+
+.password-container {
+  position: relative;
+}
+
+.password-container input {
+  width: 100%;
+            padding: 12px 15px; /* Padding vertical y a la izquierda */
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Fundamental: padding no aumenta el ancho total */
+            font-size: 16px;
+            
+            /* *CLAVE:* Aumentamos el padding-right a 110px para garantizar
+               que el botón de 75px quepa sin empujar el área de texto. */
+            padding-right: 110px; 
+            background-color: #f7f9fc;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #0a66c2;
+  font-weight: 600;
+  /* ¡CLAVE! Establece un ancho fijo para contener el texto más largo ("Ocultar") */
+  width: 75px; 
+  /* Asegura que el texto esté alineado a la derecha dentro de ese espacio fijo */
+  text-align: right; 
+  user-select: none;
+  /* Añadido para asegurar que el botón siempre esté visible */
+  z-index: 10; 
+}

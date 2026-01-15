@@ -91,6 +91,19 @@ return [
             'prefix_indexes' => true,
         ],
 
+        'mongodb' => [
+            'driver'   => 'mongodb',
+            'host'     => env('MONGO_DB_HOST', 'mongodb'),
+            'port'     => env('MONGO_DB_PORT', 27017),
+            'database' => env('MONGO_DB_DATABASE', 'linkedin_media'),
+            'username' => env('MONGO_DB_USERNAME', 'root'),
+            'password' => env('MONGO_DB_PASSWORD', 'secret'),
+            'options'  => [
+                'authSource' => 'admin',
+            ],
+        ],
+
+
     ],
 
     /*

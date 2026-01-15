@@ -1,0 +1,830 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background-gray);
+    margin: 0;
+    padding: 0;
+    padding-top: 80px; /* espacio para navbar fijo */
+    color: var(--text-dark);
+    line-height: 1.5;
+}
+
+
+       :root {
+    --linkedin-blue: #0073b1;
+    --background-gray: #f3f2ef;
+    --text-dark: #191919;
+    --text-muted: #666;
+    --border-light: #e0e0e0;
+    --white: #fff;
+}
+
+        .main-container {
+            display: flex; 
+            max-width: 1100px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+        .left-sidebar {
+            width: 250px;
+            margin-right: 25px;
+        }
+        .main-content {
+            flex-grow: 1;
+            max-width: 825px; 
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            margin-bottom: 10px;
+            padding: 20px;
+        }
+        
+        /* --- Botones Genéricos --- */
+        .blue-button {
+            background-color: #0073b1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .blue-button i { margin-right: 5px; }
+
+        .ghost-button {
+            background: none;
+            color: #404344;
+            border: none;
+            padding: 8px 15px;
+            
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+        .ghost-button:hover {
+             background-color: #e6f5ff;
+        }
+        .ellipsis-button {
+            cursor: pointer;
+            color: #666;
+            font-size: 18px;
+            padding: 5px;
+        }
+        .network-summary {
+            padding: 15px;
+        }
+        .network-summary h3 {
+            font-size: 16px;
+            color: #333333;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        .network-stats {
+            display: flex;
+            justify-content: space-between;
+            text-align: center;
+            gap: 25px;
+        }
+
+        .stat-item{
+            flex: 1;
+            
+        }
+        .stat-item .count {
+            display: block;
+            font-size: 20px;
+            font-weight: bold;
+            color: #0073b1; 
+        }
+        .stat-item .label {
+            display: block;
+            font-size: 12px;
+            color: #666666;
+            line-height: 1.2;
+        }
+        .show-more {
+            display: block;
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            text-decoration: none;
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid #e0e0e0; 
+        }
+        
+        /* --- Contenedor de Anuncio (Sidebar) --- */
+        .ad-container {
+            padding: 0; 
+            overflow: hidden;
+            text-align: center;
+        }
+        .ad-text-section {
+            padding: 10px 0;
+            line-height: 1.2;
+        }
+        .ad-title {
+            font-size: 12px;
+            color: #666;
+            margin: 0;
+        }
+        .ad-subtitle {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin: 0;
+        }
+        .ad-image {
+            display: block;
+            width: 100%;
+            height: 150px; 
+            background-color: #ccc;
+            background-image: url('URL_DE_LA_IMAGEN_DEL_ANUNCIO');
+            background-size: cover;
+            background-position: center bottom;
+        }
+        
+        /* --- Tarjeta de Personas/Empleo (person-card / job-card) --- */
+        .person-card, .job-card {
+            flex: 1; 
+            min-width: 200px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+            padding-top: 0; 
+            overflow: hidden;
+            
+        }
+        .people-list .person-card, 
+        .modal-body-list .person-card {
+            border: 1px solid #e0e0e0; 
+            border-radius: 8px; 
+        }
+
+        .background-img { 
+            height: 60px; 
+            width: 100%; 
+            background-color: #dcdcf1; 
+            background-size: cover; 
+            background-position: center; 
+            border-top-left-radius: 8px; 
+            border-top-right-radius: 8px; 
+        }
+        .profile-pic {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            border: 2px solid white;
+            margin-top: -36px;
+            object-fit: cover;
+            background-color: #eee;
+        }
+        .profile-info { 
+            padding: 0 10px;
+        }
+        .name { 
+            font-size: 16px; 
+            font-weight: bold; 
+            color: #333; 
+            margin: 5px 0 2px 0; 
+        }
+        .title, .job-description { 
+            font-size: 12px; 
+            color: #666; 
+            margin: 0 0 5px 0; 
+            height: 30px; 
+            overflow: hidden; 
+        }
+        .followers { 
+            font-size: 12px; 
+            color: #666; 
+            margin: 0 0 15px 0; 
+        }
+        .follow-button { 
+            margin: 0 0 10px 0;
+        }
+        .close-icon {
+            position: absolute; 
+            top: 5px; 
+            right: 10px; 
+            cursor: pointer; 
+            color: white;
+            font-size: 20px; 
+            line-height: 1;
+        }
+        .modal-body-list .person-card .close-icon {
+            color: #666;
+        }
+        
+        .connect-invitation h2 { font-size: 20px; margin-top: 0; }
+        .connect-invitation p { font-size: 14px; color: #666; margin-bottom: 15px; }
+
+        .pending-invitations { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 15px 20px; 
+        } 
+        .pending-invitations p { 
+            font-size: 16px; 
+            font-weight: bold; 
+            margin: 0; 
+        }
+        
+        .popular-linkedin .people-list { 
+            display: flex; 
+            gap: 15px; 
+        }
+        .section-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 0 10px 10px 10px; 
+        } 
+        .section-header h2 { 
+            font-size: 18px; 
+            color: #333; 
+            margin: 0; 
+        }
+        
+        .activity-list { 
+            padding-top: 15px; 
+            border-top: 1px solid #e0e0e0; 
+        }
+        .activity-item { 
+            display: flex; 
+            align-items: flex-start; 
+            margin-bottom: 15px; 
+        }
+        .activity-icon { 
+            color: #0073b1; 
+            font-size: 18px; 
+            width: 30px; 
+            text-align: center; 
+            margin-top: 2px; 
+        }
+        .activity-details { 
+            flex-grow: 1; 
+        }
+        .activity-details p { 
+            margin: 0; 
+            font-size: 14px; 
+            color: #333; 
+            line-height: 1.4; 
+        }
+        .activity-details .timestamp { 
+            font-size: 12px; 
+            color: #666; 
+        }
+
+        /* --- Footer (Sidebar) --- */
+        .sidebar-footer {
+            margin-top: 20px;
+            padding: 10px;
+            font-size: 12px;
+            text-align: center;
+        }
+        .sidebar-footer a {
+            display: inline-block;
+            margin: 5px 8px;
+            color: #666;
+            text-decoration: none;
+        }
+        .sidebar-footer a:hover {
+            color: #0073b1;
+            text-decoration: underline;
+        }
+        
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.75); 
+            display: none; 
+            justify-content: center; align-items: center;
+            z-index: 1000; 
+        }
+        .modal-content {
+            background-color: #ffffff;
+            border-radius: 12px;
+            width: 800px; 
+            max-height: 90vh; 
+            overflow-y: auto; 
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            padding: 0;
+        }
+        .modal-header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 20px; border-bottom: 1px solid #e0e0e0;
+            position: sticky; top: 0; background-color: white; z-index: 10;
+        }
+        .modal-header h2 { 
+            font-size: 20px; 
+            font-weight: normal; 
+            margin: 0; 
+        }
+        .modal-close { 
+            font-size: 24px; 
+            cursor: pointer; 
+            color: #666; 
+            background: none; 
+            border: none; 
+            padding: 0; 
+            line-height: 1; 
+        }
+        #popularModal .modal-body-list {
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 20px; 
+            padding: 20px;
+        }
+        #popularModal .modal-body-list .person-card { 
+            margin: 0; 
+            padding: 0; 
+        }
+        #invitationsModal .modal-content {
+            max-width: 600px; 
+        } 
+        #invitationsModal .modal-header {
+             border-bottom: none; 
+        }
+        #invitationsModal .modal-header h2 {
+            font-weight: bold;
+        }
+        #invitationsModal .modal-header .modal-close {
+
+            order: 3; 
+        }
+        #invitationsModal .modal-header .ellipsis-button {
+            
+            order: 2;
+            margin-left: auto; 
+        }
+
+        .invitations-nav {
+            border-bottom: 1px solid #e0e0e0;
+            padding: 0 20px;
+        }
+        .invitations-nav ul {
+            list-style: none;
+            display: flex;
+            padding: 0;
+            margin: 0;
+        }
+        .invitations-nav li {
+            padding: 10px 0;
+            margin-right: 20px;
+            cursor: pointer;
+            color: #666;
+            font-weight: bold;
+            position: relative;
+        }
+        .invitations-nav li.active {
+            color: #333;
+        }
+        .invitations-nav li.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px; 
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #0073b1;
+        }
+        .invitations-tab-content {
+            padding: 10px 20px;
+        }
+        .invitations-filter {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            font-weight: bold;
+            color: #0073b1;
+        }
+        .invitation-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0; 
+        }
+        .invitation-item:last-child {
+            border-bottom: none;
+        }
+        .invitation-item .profile-pic {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            margin-right: 15px;
+            margin-top: 0;
+            border: none;
+        }
+        .invitation-details {
+            flex-grow: 1;
+        }
+        .invitation-details p {
+            margin: 0;
+            line-height: 1.4;
+        }
+        .invitation-details .name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+        .invitation-details .title-text {
+            font-size: 14px;
+            color: #666;
+        }
+        .invitation-details .time-sent {
+            font-size: 12px;
+            color: #999;
+        }
+        .invitation-actions {
+            display: flex;
+            gap: 10px;
+            min-width: 150px;
+            justify-content: flex-end;
+        }
+        .invitation-actions .action-button {
+             font-size: 14px;
+             font-weight: bold;
+             padding: 6px 15px;
+             border-radius: 20px;
+             cursor: pointer;
+        }
+        .invitation-actions .ignore {
+            background: none;
+            color: #666;
+            border: 1px solid #666;
+        }
+        .invitation-actions .accept {
+            background: #0073b1;
+            color: white;
+            border: 1px solid #0073b1;
+        }
+        .invitation-actions .retire {
+            background: none;
+            color: #D62137;
+            border: 1px solid #D62137;
+        }
+        .message-link-container {
+            text-align: right; 
+            margin-top: 10px; 
+            padding-right: 175px; 
+        }
+        .message-link {
+            color: #0073b1; 
+            text-decoration: none; 
+            font-size: 14px;
+        }
+
+:root {
+    --linkedin-blue: #0a66c2;
+    --background-gray: #f3f2ef;
+    --text-dark: #191919;
+    --text-muted: #666;
+    --border-light: #e0e0e0;
+}
+
+
+/* Navbar */
+        .navbar {
+            background: white;
+            padding: 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.08);
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1128px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            height: 52px;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo {
+            width: 34px;
+            height: 34px;
+            background: #0a66c2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            text-decoration: none;
+        }
+
+        .search-bar {
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 230px;
+            padding: 8px 12px 8px 36px;
+            border: none;
+            background: #eef3f8;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+        }
+
+        .nav-menu {
+            display: flex;
+            margin-left: auto;
+            gap: 4px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 4px 12px;
+            cursor: pointer;
+            color: #666;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-item:hover {
+            color: #000;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            margin-bottom: 2px;
+        }
+
+        .nav-item span {
+            font-size: 12px;
+        }
+
+        .nav-divider {
+            width: 1px;
+            height: 24px;
+            background: #e0e0e0;
+            margin: 0 4px;
+        }
+
+/* --- MENÚ DEL PERFIL (Desplegable) --- */
+.profile-menu {
+    position: absolute;
+    top: 60px;
+    right: 320px;
+    width: 260px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: none;
+    flex-direction: column;
+    z-index: 200;
+    padding: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.profile-menu.show {
+    display: flex;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 10px;
+}
+
+.profile-header .avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    background-color: #e0e0e0;
+}
+
+.profile-header .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-text h4 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #000;
+}
+
+.profile-text p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: #666;
+}
+
+/* Botones del menú perfil */
+.profile-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.view-profile-btn {
+    background: #fff;
+    border: 1px solid var(--linkedin-blue);
+    color: var(--linkedin-blue);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.verify-btn {
+    background-color: var(--linkedin-blue);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.view-profile-btn:hover {
+    background-color: #f3f2ef;
+}
+
+.verify-btn:hover {
+    background-color: #004182;
+}
+
+/* Secciones internas del menú */
+.menu-section {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 8px;
+}
+
+.menu-section .menu-title {
+    font-weight: 600;
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 4px;
+}
+
+.menu-section a {
+    font-size: 13px;
+    color: #333;
+    text-decoration: none;
+    padding: 4px 0;
+}
+
+.menu-section a:hover {
+    color: var(--linkedin-blue);
+}
+
+/* Cerrar sesión */
+.signout-link {
+    border-top: 1px solid #e0e0e0;
+    padding-top: 8px;
+    font-weight: 600;
+    color: var(--linkedin-blue);
+    text-align: center;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.signout-link:hover {
+    background-color: #f3f2ef;
+    border-radius: 6px;
+}
+
+
+/* ===== MODAL BUSCAR PERSONAS (LISTA HORIZONTAL) ===== */
+
+.search-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.search-person {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border-light);
+    background: #fff;
+}
+
+.search-person:last-child {
+    border-bottom: none;
+}
+
+/* Avatar */
+.search-person .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+/* Info */
+.search-person .person-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-person .person-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.search-person .person-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.3;
+}
+
+/* Botón conectar */
+.search-person .connect-btn {
+    background: #fff;
+    border: 1px solid var(--linkedin-blue);
+    color: var(--linkedin-blue);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.search-person .connect-btn:hover {
+    background-color: #e8f3ff;
+}
+
+
+
+.search-box {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 14px 16px 14px 48px;
+    font-size: 16px;
+    border-radius: 999px;
+    border: 1px solid #cfcfcf;
+    background-color: #fff;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.search-box input::placeholder {
+    color: #6f6f6f;
+}
+
+.search-box input:focus {
+    border-color: #0a66c2;
+    box-shadow: 0 0 0 2px rgba(10, 102, 194, 0.2);
+}
+
+.search-icon {
+    position: absolute;
+    top: 50%;
+    left: 18px;
+    width: 20px;
+    height: 20px;
+    color: #6f6f6f;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
