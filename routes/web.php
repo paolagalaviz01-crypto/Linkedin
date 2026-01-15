@@ -10,6 +10,7 @@ use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\AdminUserController;
+use App\Http\Controllers\PostController;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,7 +18,11 @@ use App\Http\Controllers\AdminUserController;
 |--------------------------------------------------------------------------
 */
 
-Route::get('/', fn() => view('pantallainicio'));
+Route::get('/', function () {
+    return auth()->check()
+        ? redirect()->route('home')
+        : view('pantallainicio');
+});
 Route::get('/index', fn() => view('pantallainicio'));
 
 /*
@@ -65,7 +70,6 @@ Route::get('/register/phone-number', [RegisterStepsController::class, 'showPhone
 
 Route::get('/inbox', fn () => view('inbox'))->name('inbox');
 Route::get('/elementosguardados', fn () => view('elementosguardados'))->name('elementosguardados');
-Route::get('/home', fn () => view('home'))->name('home');
 
 /*
 |--------------------------------------------------------------------------
@@ -118,4 +122,25 @@ Route::middleware('auth')->group(function () {
     Route::put('/newsletters/{newsletter}', [NewsletterController::class, 'update'])->name('newsletters.update');
     Route::delete('/newsletters/{newsletter}', [NewsletterController::class, 'destroy'])->name('newsletters.destroy');
     Route::get('/newsletters/{newsletter}/more', [NewsletterController::class, 'more'])->name('newsletters.more');
+
+
+    Route::get('/home', fn () => view('home'))->name('home');
+    Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
+    Route::post('/posts', [PostController::class, 'store'])->name('posts.store');
+    Route::put('/posts/{id}', [PostController::class, 'update'])->name('posts.update');
+    Route::delete('/posts/{id}', [PostController::class, 'destroy']);
+
+
+
+    Route::post('/posts/{id}/comments', [PostController::class, 'storeComment']);
+    Route::get('/posts/{id}/comments', [PostController::class, 'getComments']);
+    Route::post('/posts/{id}/react', [PostController::class, 'react']);
+    Route::get('/posts/{id}/reactions', [PostController::class, 'reactions']);
+
+    Route::get('/posts/{id}/comments', [PostController::class, 'comments']);
+
+
+
+
+
 });

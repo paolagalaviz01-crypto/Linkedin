@@ -6,6 +6,8 @@
     <title>LinkedIn Clone Layout (FA)</title>
     <link rel="stylesheet" href="{{ asset('css/font_awesome_6_0_0.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/home.css') }}">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
 </head>
 <header>
 
@@ -143,21 +145,51 @@
                 </div>
 
                 <!-- Modal (post window) -->
-                <div id="post-modal" class="post-modal" style="display:none;">
-                    <div class="post-modal-content">
+                <div id="post-modal" class="post-modal">
+                    <div class="post-modal-content linkedin-style">
+
+                        <!-- HEADER -->
                         <div class="post-modal-header">
-                            <h3>Create a post</h3>
-                            <button id="close-post-modal" style="background:none;border:none;font-size:20px;">&times;</button>
+                        <div class="user-info">
+                            <div class="avatar">M</div>
+                            <div>
+                            <strong>MARIO MEZA CUEN</strong>
+                            <div class="visibility">Publicar para · Cualquiera</div>
+                            </div>
                         </div>
+                        <button id="close-post-modal" class="close-btn">✕</button>
+                        </div>
+
+                        <!-- BODY -->
                         <div class="post-modal-body">
-                            <div class="post-avatar"></div>
-                            <textarea id="post-text" placeholder="What do you want to talk about?" style="width:100%;height:150px;"></textarea>
+
+                        <!-- TEXT -->
+                        <textarea
+                            id="post-text"
+                            maxlength="2654"
+                            placeholder="¿Sobre qué quieres hablar?"
+                        ></textarea>
+
+
+
+                        <!-- MEDIA PREVIEW -->
+                        <div id="mediaPreview" class="media-preview"></div>
+
                         </div>
+
+                        <!-- FOOTER -->
                         <div class="post-modal-footer">
-                            <button id="submit-post" style="background-color:#0a66c2;color:white;padding:8px 16px;border:none;border-radius:4px;">Post</button>
+                        <label class="media-btn">
+                            📷
+                            <input type="file" id="media" accept="image/*" hidden>
+                        </label>
+
+                        <button id="submit-post" class="publish-btn">Publicar</button>
                         </div>
+
                     </div>
-                </div>
+                    </div>
+
             </div>
             
             <div class="sort-by-bar">Sort by: **Top** <span class="dropdown-arrow">▼</span></div>
@@ -255,64 +287,643 @@
     </div>
 
 <script>
-    const profileBtn = document.getElementById('profile-btn');
-    const profileMenu = document.getElementById('profile-menu');
+/* =======================
+   GLOBALS
+======================= */
+const profileBtn = document.getElementById('profile-btn');
+const profileMenu = document.getElementById('profile-menu');
 
-    profileBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        profileMenu.classList.toggle('show');
+const mediaInput = document.getElementById('media');
+const mediaPreview = document.getElementById('mediaPreview');
+
+const postModal = document.getElementById('post-modal');
+const openPostModalBtn = document.getElementById('open-post-modal');
+const closePostModalBtn = document.getElementById('close-post-modal');
+const submitPostBtn = document.getElementById('submit-post');
+const postText = document.getElementById('post-text');
+const feedContainer = document.getElementById('feed-container');
+
+
+let editingPostId = null;
+
+
+/* =======================
+        REACCIONES (LINKEDIN STYLE)
+        ======================= */
+
+        const emojiMap = {
+            like: '👍',
+            love: '❤️',
+            celebrate: '👏',
+            insightful: '💡',
+            funny: '😂',
+            curious: '🤔'
+        };
+
+        const textMap = {
+            like: 'Recomendaste',
+            love: 'Te encanta',
+            celebrate: 'Celebraste',
+            insightful: 'Interesante',
+            funny: 'Divertido',
+            curious: 'Tienes curiosidad'
+        };
+
+
+/* =======================
+   PROFILE MENU
+======================= */
+profileBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    profileMenu.classList.toggle('show');
+});
+
+document.addEventListener('click', (e) => {
+    if (!profileMenu.contains(e.target) && !profileBtn.contains(e.target)) {
+        profileMenu.classList.remove('show');
+    }
+});
+
+/* =======================
+   MODAL
+======================= */
+openPostModalBtn.addEventListener('click', () => {
+    postModal.style.display = 'flex';
+});
+
+closePostModalBtn.addEventListener('click', () => {
+    postModal.style.display = 'none';
+});
+
+window.addEventListener('click', (e) => {
+    if (e.target === postModal) postModal.style.display = 'none';
+});
+
+/* =======================
+   PHOTO BUTTON
+======================= */
+const photoBtn = document.querySelector('.post-actions button:nth-child(2)');
+photoBtn.addEventListener('click', () => mediaInput.click());
+
+/* =======================
+   CREATE POST
+======================= */
+submitPostBtn.addEventListener('click', async () => {
+    const content = postText.value.trim();
+    if (!content && mediaInput.files.length === 0) return;
+
+    const formData = new FormData();
+    formData.append('content', content);
+
+    Array.from(mediaInput.files).forEach(file => {
+        formData.append('media[]', file);
     });
 
-    document.addEventListener('click', (e) => {
-        if (!profileMenu.contains(e.target) && !profileBtn.contains(e.target)) {
-            profileMenu.classList.remove('show');
-        }
+    if (editingPostId) {
+        formData.append('_method', 'PUT'); // 🔥 Laravel method spoofing
+    }
+
+    const postCard = document.querySelector(`.user-post[data-id="${editingPostId}"]`);
+
+    if (postCard?.dataset.removeMedia === '1') {
+        formData.append('remove_media', '1');
+    }
+
+
+    const url = editingPostId
+        ? `/posts/${editingPostId}`
+        : "{{ route('posts.store') }}";
+
+    await fetch(url, {
+        method: 'POST', // 🔥 SIEMPRE POST
+        headers: {
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+        },
+        body: formData
     });
 
-    // Post modal logic
-    const postModal = document.getElementById('post-modal');
-    const openPostModalBtn = document.getElementById('open-post-modal');
-    const closePostModalBtn = document.getElementById('close-post-modal');
-    const submitPostBtn = document.getElementById('submit-post');
-    const postText = document.getElementById('post-text');
-    const feedContainer = document.getElementById('feed-container');
+    editingPostId = null;
+    submitPostBtn.innerText = 'Publicar';
+    postText.value = '';
+    mediaInput.value = '';
+    mediaPreview.innerHTML = '';
+    postModal.style.display = 'none';
 
-    openPostModalBtn.addEventListener('click', () => {
-        postModal.style.display = 'flex';
-    });
+    feedContainer.innerHTML = '';
+    currentPage = 1;
+    allLoaded = false;
+    loadPosts(); // 🔥 recargar desde backend
+});
 
-    closePostModalBtn.addEventListener('click', () => {
-        postModal.style.display = 'none';
-    });
 
-    window.addEventListener('click', (e) => {
-        if (e.target === postModal) postModal.style.display = 'none';
-    });
 
-    submitPostBtn.addEventListener('click', () => {
-        const content = postText.value.trim();
-        if (content) {
-            // Create post card dynamically
-            const postCard = document.createElement('div');
-            postCard.className = 'card user-post';
-            postCard.innerHTML = `
-                <div class="post-header">
-                    <div class="post-avatar"></div>
-                    <div class="post-user-info">
-                        <h4>Mario Meza Cuen</h4>
-                        <p class="muted-small">Just now</p>
+/* =======================
+   MEDIA PREVIEW
+======================= */
+mediaInput.addEventListener('change', () => {
+    mediaPreview.innerHTML = '';
+    const file = mediaInput.files[0];
+    if (!file) return;
+
+    const wrapper = document.createElement('div');
+    wrapper.style.position = 'relative';
+
+    let mediaEl;
+    if (file.type.startsWith('image')) {
+        mediaEl = document.createElement('img');
+        mediaEl.src = URL.createObjectURL(file);
+    } else {
+        mediaEl = document.createElement('video');
+        mediaEl.src = URL.createObjectURL(file);
+        mediaEl.controls = true;
+    }
+
+    const removeBtn = document.createElement('button');
+    removeBtn.className = 'remove-media-btn';
+    removeBtn.innerHTML = '✕';
+    removeBtn.onclick = () => {
+        mediaPreview.innerHTML = '';
+        mediaInput.value = '';
+    };
+
+    wrapper.appendChild(mediaEl);
+    wrapper.appendChild(removeBtn);
+    mediaPreview.appendChild(wrapper);
+});
+
+/* =======================
+   RENDER POST (ÚNICO)
+======================= */
+function renderPost(post, prepend = false) {
+    let mediaHtml = '';
+
+    if (Array.isArray(post.media)) {
+        post.media.forEach(m => {
+            if (m.type === 'image') {
+                mediaHtml += `
+                    <div class="post-media">
+                        <img src="${m.path}" alt="Post image">
                     </div>
-                </div>
-                <div class="post-content">
-                    <p>${content}</p>
-                </div>
-            `;
-            feedContainer.prepend(postCard);
+                `;
+            }
+            if (m.type === 'video') {
+                mediaHtml += `
+                    <div class="post-media">
+                        <video src="${m.path}" controls></video>
+                    </div>
+                `;
+            }
+        });
+    }
 
-            postText.value = '';
-            postModal.style.display = 'none';
-        }
+    /* =======================
+       REACCIÓN DEL USUARIO
+    ======================= */
+    const userReaction = post.user_reaction; // 👈 viene del backend
+    const emoji = userReaction ? emojiMap[userReaction] : '👍';
+    const text  = userReaction ? textMap[userReaction] : 'Recomendar';
+
+    /* =======================
+       CONTADORES
+    ======================= */
+    let countsHtml = '';
+    if (post.reactions_count && typeof post.reactions_count === 'object') {
+        Object.entries(post.reactions_count).forEach(([type, count]) => {
+            countsHtml += `<span>${emojiMap[type]} ${count}</span>`;
+        });
+    }
+
+    const postCard = document.createElement('div');
+    postCard.className = 'card user-post';
+    postCard.dataset.id = post.id;
+    postCard.dataset.media = JSON.stringify(post.media || []);
+
+    postCard.innerHTML = `
+        <div class="post-header">
+            <div class="post-left">
+                <div class="post-avatar"></div>
+                <div class="post-user-info">
+                    <h4>
+                        ${post.user?.name ?? 'Usuario'}
+                        ${post.is_owner ? '<span class="post-you">· Tú</span>' : ''}
+                    </h4>
+                    <p class="muted-small">${new Date(post.created_at).toLocaleString()}</p>
+                </div>
+            </div>
+
+            ${post.is_owner ? `
+            <div class="post-menu-wrapper">
+                <button class="post-menu-btn">⋯</button>
+                <div class="post-menu">
+                    <button class="edit-post-btn">✏️ Editar publicación</button>
+                    <button class="delete-post-btn">🗑 Eliminar publicación</button>
+                </div>
+            </div>
+            ` : ''}
+        </div>
+
+        <div class="post-content">
+            ${post.content ? `<p>${escapeHtml(post.content)}</p>` : ''}
+            ${mediaHtml}
+        </div>
+
+        <div class="post-social-bar">
+            <div class="social-left">
+                <div class="reaction-counts">
+                    ${countsHtml}
+                </div>
+            </div>
+
+            <div class="social-right">
+                <span class="comment-count" data-id="${post.id}">
+                    ${post.comments_count} comentarios
+                </span>
+
+            </div>
+        </div>
+
+        <div class="post-divider"></div>
+
+
+        <div class="post-actions">
+            <div class="reaction-wrapper" data-id="${post.id}">
+                <button class="recommend-btn" title="${text}">
+                    <span class="recommend-emoji">${emoji}</span>
+                    <span class="recommend-text">${text}</span>
+                </button>
+
+                <div class="reaction-popup">
+                    <span data-reaction="like">👍</span>
+                    <span data-reaction="celebrate">👏</span>
+                    <span data-reaction="love">❤️</span>
+                    <span data-reaction="insightful">💡</span>
+                    <span data-reaction="funny">😂</span>
+                    <span data-reaction="curious">🤔</span>
+                </div>
+            </div>
+
+            <button>💬 Comentar</button>
+            <button>🔁 Compartir</button>
+            <button>✉️ Enviar</button>
+        </div>
+
+        <div class="comments"
+            data-post-id="${post.id}"
+            data-loaded="false"
+            data-page="1"
+            style="display:none">
+            <div class="comments-list"></div>
+
+            <input
+                type="text"
+                class="comment-input"
+                placeholder="Escribe un comentario..."
+                data-id="${post.id}"
+            >
+        </div>
+
+    `;
+
+    prepend ? feedContainer.prepend(postCard) : feedContainer.appendChild(postCard);
+}
+
+
+
+/* =======================
+   CLICK EN REACCIÓN
+======================= */
+document.addEventListener('click', async (e) => {
+
+    const reactionEl = e.target.closest('.reaction-popup span');
+    if (!reactionEl) return;
+
+    const reaction = reactionEl.dataset.reaction;
+    const wrapper = reactionEl.closest('.reaction-wrapper');
+    const postId = wrapper.dataset.id;
+
+    const res = await fetch(`/posts/${postId}/react`, {
+        method: 'POST',
+        headers: {
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ reaction })
     });
+
+    const data = await res.json();
+
+    /* BOTÓN */
+    const btn = wrapper.querySelector('.recommend-btn');
+    btn.querySelector('.recommend-emoji').innerText = emojiMap[reaction];
+    btn.querySelector('.recommend-text').innerText = textMap[reaction];
+    btn.title = `Tú reaccionaste con ${emojiMap[reaction]}`;
+
+    /* CONTADORES */
+    const postCard = wrapper.closest('.user-post');
+    const counts = postCard.querySelector('.reaction-counts');
+
+    const order = ['like','celebrate','love','insightful','funny','curious'];
+
+    counts.innerHTML = order
+        .filter(type => data.counts[type])
+        .map(type => `<span>${emojiMap[type]} ${data.counts[type]}</span>`)
+        .join('');
+
+});
+
+
+/* =======================
+   SCROLL INFINITO
+======================= */
+let currentPage = 1;
+let loadingPosts = false;
+let allLoaded = false;
+
+async function loadPosts() {
+
+
+    if (loadingPosts || allLoaded) return;
+    loadingPosts = true;
+
+    try {
+        const response = await fetch(`/posts?page=${currentPage}`, {
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+        const posts = await response.json();
+
+        console.log('POSTS:', posts);
+
+        if (!posts.length) {
+            allLoaded = true;
+            return;
+        }
+
+        posts.forEach(post => renderPost(post));
+        currentPage++;
+
+    } catch (e) {
+        console.error(e);
+    } finally {
+        loadingPosts = false;
+    }
+}
+
+window.addEventListener('scroll', () => {
+    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 200) {
+        loadPosts();
+    }
+});
+
+loadPosts();
+
+/* =======================
+   MENU ⋯ HANDLER
+======================= */
+document.addEventListener('click', (e) => {
+    if (e.target.classList.contains('post-menu-btn')) {
+        const menu = e.target.nextElementSibling;
+        document.querySelectorAll('.post-menu').forEach(m => m.style.display = 'none');
+        menu.style.display = 'flex';
+        return;
+    }
+    document.querySelectorAll('.post-menu').forEach(menu => {
+        if (!menu.contains(e.target)) menu.style.display = 'none';
+    });
+});
+
+/* =======================
+   EDITAR / ELIMINAR POST
+======================= */
+document.addEventListener('click', (e) => {
+
+
+    /* ✏️ EDITAR */
+        if (e.target.classList.contains('edit-post-btn')) {
+        const postCard = e.target.closest('.user-post');
+        postCard.dataset.removeMedia = '0'; // ✅ RESET
+
+        const contentEl = postCard.querySelector('.post-content p');
+
+        editingPostId = postCard.dataset.id;
+        postText.value = contentEl ? contentEl.innerText : '';
+
+        // 🔥 LIMPIAR INPUT
+        mediaInput.value = '';
+        mediaPreview.innerHTML = '';
+
+        // 🔥 CARGAR MEDIA EXISTENTE
+        const media = JSON.parse(postCard.dataset.media || '[]');
+
+        media.forEach(m => {
+            const wrapper = document.createElement('div');
+            wrapper.style.position = 'relative';
+
+            let el;
+            if (m.type === 'image') {
+                el = document.createElement('img');
+                el.src = m.path;
+            } else {
+                el = document.createElement('video');
+                el.src = m.path;
+                el.controls = true;
+            }
+
+            // 🔥 BOTÓN ELIMINAR MEDIA EXISTENTE
+            const removeBtn = document.createElement('button');
+            removeBtn.className = 'remove-media-btn';
+            removeBtn.innerHTML = '✕';
+
+            removeBtn.onclick = () => {
+                wrapper.remove();
+                postCard.dataset.media = '[]'; // marcar como eliminada
+                postCard.dataset.removeMedia = '1'; // 🔥 AVISO AL BACKEND
+            };
+
+            wrapper.appendChild(el);
+            wrapper.appendChild(removeBtn);
+            mediaPreview.appendChild(wrapper);
+        });
+
+        submitPostBtn.innerText = 'Guardar cambios';
+        postModal.style.display = 'flex';
+    }
+
+
+    /* 🗑 ELIMINAR */
+    if (e.target.classList.contains('delete-post-btn')) {
+        const postCard = e.target.closest('.user-post');
+        const postId = postCard.dataset.id;
+
+        if (!confirm('¿Eliminar esta publicación?')) return;
+
+        fetch(`/posts/${postId}`, {
+            method: 'DELETE',
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+            }
+        })
+        .then(() => {
+            postCard.remove();
+            document.querySelectorAll('.post-menu').forEach(m => m.style.display = 'none');
+        });
+
+    }
+});
+
+
+
+document.addEventListener('keypress', async (e) => {
+    if (!e.target.classList.contains('comment-input')) return;
+    if (e.key !== 'Enter') return;
+
+    const postId = e.target.dataset.id;
+    const content = e.target.value.trim();
+    if (!content) return;
+
+    const res = await fetch(`/posts/${postId}/comments`, {
+        method: 'POST',
+        headers: {
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+        },
+        body: JSON.stringify({ content })
+    });
+
+    const comment = await res.json();
+
+    const list = e.target.closest('.comments').querySelector('.comments-list');
+    list.insertAdjacentHTML('afterbegin', `
+        <div class="comment">
+            <strong>${comment.user}</strong>
+            <span>${comment.content}</span>
+        </div>
+    `);
+
+    e.target.value = '';
+});
+
+/* =======================
+   MODAL DE REACCIONES
+======================= */
+document.addEventListener('click', async (e) => {
+    if (!e.target.closest('.reaction-counts span')) return;
+
+    const postActions = e.target.closest('.post-actions');
+    const postId = postActions.querySelector('.reaction-wrapper').dataset.id;
+
+    const res = await fetch(`/posts/${postId}/reactions`);
+    const data = await res.json();
+
+    const list = document.getElementById('reactions-list');
+    list.innerHTML = '';
+
+    Object.entries(data).forEach(([reaction, users]) => {
+        list.innerHTML += `<h4>${emojiMap[reaction]}</h4>`;
+        users.forEach(u => {
+            list.innerHTML += `<div>${u.user.name}</div>`;
+        });
+    });
+
+    document.getElementById('reactions-modal').style.display = 'flex';
+});
+
+function closeReactions() {
+    document.getElementById('reactions-modal').style.display = 'none';
+}
+
+
+document.addEventListener('click', async (e) => {
+    const counter = e.target.closest('.comment-count');
+    if (!counter) return;
+
+    const postId = counter.dataset.id;
+    const postCard = counter.closest('.user-post');
+    const commentsBox = postCard.querySelector('.comments');
+
+    // Toggle estilo LinkedIn
+    if (commentsBox.style.display === 'block') {
+        commentsBox.style.display = 'none';
+        return;
+    }
+
+    commentsBox.style.display = 'block';
+
+    if (commentsBox.dataset.loaded === 'true') return;
+
+    loadComments(postId, commentsBox);
+});
+
+async function loadComments(postId, container) {
+    const page = container.dataset.page;
+
+    const res = await fetch(`/posts/${postId}/comments?page=${page}`);
+    const data = await res.json();
+
+    data.data.forEach(comment => {
+        container.querySelector('.comments-list')
+            .insertAdjacentHTML('beforeend', renderComment(comment));
+    });
+
+    if (data.next_page_url) {
+        container.dataset.page = parseInt(page) + 1;
+
+        container.insertAdjacentHTML(
+            'beforeend',
+            `<button class="load-more-comments">Ver más comentarios</button>`
+        );
+    }
+
+    container.dataset.loaded = 'true';
+}
+
+function renderComment(comment) {
+    return `
+        <div class="comment" data-id="${comment.id}">
+            <strong>${comment.user}</strong>
+            <span>${escapeHtml(comment.content)}</span>
+
+            <div class="comment-meta">
+                ${comment.created_at}
+                ${comment.is_owner ? '<button class="delete-comment">Eliminar</button>' : ''}
+            </div>
+        </div>
+    `;
+}
+
+
+document.addEventListener('click', (e) => {
+    if (!e.target.classList.contains('load-more-comments')) return;
+
+    const container = e.target.closest('.comments');
+    const postId = container.dataset.postId;
+
+    e.target.remove();
+    loadComments(postId, container);
+});
+
+
+
+/* =======================
+   UTILS
+======================= */
+function escapeHtml(text) {
+    return text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
 </script>
+
+<!-- 🔥 MODAL GLOBAL DE REACCIONES -->
+<div id="reactions-modal" class="modal">
+    <div class="modal-content">
+        <h3>Reacciones</h3>
+
+        <div id="reactions-list"></div>
+
+        <button onclick="closeReactions()">Cerrar</button>
+    </div>
+</div>
+
 </body>
 </html>
