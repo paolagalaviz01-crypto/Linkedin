@@ -11,6 +11,10 @@ use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\PostController;
+use App\Http\Controllers\ExperienceController;
+use App\Http\Controllers\ProfileAvatarController;
+use App\Http\Controllers\SkillController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -96,6 +100,28 @@ Route::middleware('auth')->group(function () {
     // Perfil
     Route::get('/perfil', [ProfileController::class, 'index'])->name('perfil');
 
+    Route::post('/profile/cover', [ProfileController::class, 'updateCover']);
+
+    Route::put('/profile/about', [ProfileController::class, 'updateAbout'])
+        ->name('profile.about.update');
+
+    Route::post('/profile/avatar', [ProfileAvatarController::class, 'store']);
+
+    Route::post('/profile/contact', [ProfileController::class, 'updateContact']);
+
+    Route::post('/profile/language', [ProfileController::class, 'updateLanguage']);
+
+    Route::post('/profile/about', [ProfileController::class, 'updateAbout']);
+
+    Route::post('/profile/education', [ProfileController::class, 'updateEducation']);
+
+    Route::post('/profile/experience', [ExperienceController::class, 'store']);
+    Route::delete('/profile/experience/{id}', [ExperienceController::class, 'destroy']);
+
+    Route::post('/profile/skills', [SkillController::class, 'store']);
+    Route::delete('/profile/skills/{id}', [SkillController::class, 'destroy']);
+
+
     // Administración de usuarios
     Route::get('/usuarios/editar/{id}', [UsuarioController::class, 'edit'])->name('usuarios.edit');
     Route::post('/usuarios/actualizar-status/{id}', [UsuarioController::class, 'updateStatus'])->name('usuarios.updateStatus');
@@ -118,11 +144,14 @@ Route::middleware('auth')->group(function () {
     Route::post('/aceptar/{id}', [InvitationController::class, 'aceptar'])->name('invitar.aceptar');
     Route::post('/ignorar/{id}', [InvitationController::class, 'ignorar'])->name('invitar.ignorar');
     Route::post('/retirar/{id}', [InvitationController::class, 'retirar'])->name('invitar.retirar');
+    
+
 
     Route::get('/gestionar-invitaciones', [MiRedController::class, 'gestionarInvitaciones'])->name('gestionarInvitaciones');
     Route::get('/invitaciones/recibidas', [MiRedController::class, 'recibidas'])->name('invitaciones.recibidas');
     Route::get('/invitaciones/enviadas', [MiRedController::class, 'enviadas'])->name('invitaciones.enviadas');
     Route::delete('/invitaciones/{id}/retirar', [MiRedController::class, 'retirar'])->name('invitaciones.retirar');
+    
 
     /*
     |--------------------------------------------------------------------------

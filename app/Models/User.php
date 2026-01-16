@@ -12,6 +12,9 @@ use App\Models\Profile;
 use App\Models\Experience;
 use App\Models\Post;
 use App\Models\Newsletter;
+use App\Models\Skill;
+use App\Models\Invitation;
+use App\Models\Education;
 
 class User extends Authenticatable
 {
@@ -97,4 +100,25 @@ class User extends Authenticatable
     {
         return $this->hasMany(Newsletter::class);
     }
+
+        public function sentInvitations()
+    {
+        return $this->hasMany(Invitation::class, 'sender_id');
+    }
+
+    public function receivedInvitations()
+    {
+        return $this->hasMany(Invitation::class, 'receiver_id');
+    }
+
+        public function skills()
+    {
+        return $this->hasMany(Skill::class);
+    }
+
+    public function educations()
+    {
+        return $this->hasMany(Education::class);
+    }
+
 }

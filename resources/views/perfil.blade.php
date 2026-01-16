@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Perfil - LinkedIn</title>
     <link rel="stylesheet" href="{{ asset('css/font_awesome_6_0_0.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/perfil.css') }}">
@@ -10,102 +11,178 @@
 
    
 </head>
-
 <body>
-    
-
+<header>
     <nav class="navbar">
         <div class="nav-container">
+
+            <!-- IZQUIERDA -->
             <div class="nav-left">
                 <a href="{{ route('home') }}" class="logo">in</a>
+
                 <div class="search-bar">
                     <i class="fas fa-search"></i>
                     <input type="text" placeholder="Buscar">
                 </div>
             </div>
+
+            <!-- DERECHA -->
             <div class="nav-menu">
+
                 <a href="{{ route('home') }}" class="nav-item">
                     <i class="fas fa-home"></i>
                     <span>Inicio</span>
                 </a>
+
                 <a href="{{ route('mired') }}" class="nav-item">
                     <i class="fas fa-user-friends"></i>
                     <span>Mi red</span>
                 </a>
+
                 <a href="#" class="nav-item">
                     <i class="fas fa-briefcase"></i>
                     <span>Empleos</span>
                 </a>
+
                 <a href="{{ route('inbox') }}" class="nav-item">
                     <i class="fas fa-comment-dots"></i>
                     <span>Mensajes</span>
                 </a>
+
                 <a href="#" class="nav-item">
                     <i class="fas fa-bell"></i>
                     <span>Notificaciones</span>
                 </a>
-                <a href="#" class="nav-item" id="profile-btn">
-    <i class="fas fa-user-circle"></i>
-    <span>Yo</span>
-</a>
-                    <!-- Menú desplegable del perfil -->
-<div class="profile-menu" id="profile-menu">
-    <div class="profile-header">
-  <div class="avatar">
-    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Avatar">
-  </div>
-  <div class="profile-text">
-    <h4>Mario Meza Cuen</h4>
-    <p>--</p>
 
-    <!-- Contenedor de los botones -->
-    <div class="profile-buttons">
-      <a href="{{ route('perfil') }}" class="view-profile-btn">View profile</a>
+                <!-- 👤 PERFIL -->
+                <div class="profile-wrapper">
+
+                    <a href="#" class="nav-item" id="profile-btn">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Yo</span>
+                    </a>
+
+                    <!-- MENÚ DESPLEGABLE -->
+                    <div class="profile-menu" id="profile-menu">
 
 
-      <button class="verify-btn">Verify</button>
-    </div>
-  </div>
-</div>
+                        <!-- HEADER -->
+                        <div class="modal-header" style="padding: 12px 16px;">
+                            <div class="profile-header">
+                                <div class="avatar">
+                                    @if($avatarUrl)
+                                        <img src="{{ $avatarUrl }}" alt="Avatar">
+                                    @else
+                                        <span class="avatar-letter">
+                                            {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                                        </span>
+                                    @endif
+                                </div>
+
+                                <div class="profile-text">
+                                    <h4>
+                                        {{ trim(auth()->user()->name . ' ' . auth()->user()->lastname) }}
+                                    </h4>
+                                    <p>{{ auth()->user()->profile?->headline ?? '—' }}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BODY -->
+                        <div class="modal-body" style="padding: 12px 16px;">
+
+                            <!-- ACCIONES -->
+                            <div class="profile-actions" style="margin-bottom: 12px;">
+                                <a href="{{ route('perfil') }}" class="btn-outline">
+                                    View profile
+                                </a>
+                                <button class="btn-primary">
+                                    Verify
+                                </button>
+                            </div>
+
+                            <div class="divider"></div>
+
+                            <!-- CUENTA -->
+                            <div class="section">
+                                <h4>Cuenta</h4>
+                                <a href="#">Configuración y privacidad</a><br>
+                                <a href="#">Ayuda</a><br>
+                                <a href="#">Idioma</a>
+                            </div>
+
+                            <div class="divider"></div>
+
+                            <!-- GESTIONAR -->
+                            <div class="section">
+                                <h4>Gestionar</h4>
+                                <a href="#">Publicaciones y actividad</a><br>
+                                <a href="#">Cuenta de empleo</a>
+                            </div>
+
+                        </div>
+
+                        <!-- FOOTER -->
+                        <div class="modal-footer" style="justify-content: center;">
+                            <a href="{{ route('logout') }}" class="logout-link">
+                                Cerrar sesión
+                            </a>
+                        </div>
+
+                    </div>
 
 
-    <div class="menu-section">
-        <p class="menu-title">Cuenta</p>
-        <a href="#">Configuración y privacidad</a>
-        <a href="#">Ayuda</a>
-        <a href="#">Idioma</a>
-    </div>
-
-    <div class="menu-section">
-        <p class="menu-title">Gestionar</p>
-        <a href="#">Publicaciones y actividad</a>
-        <a href="#">Cuenta de empleo</a>
-    </div>
-
-    <a href="{{ route('logout') }}" class="signout-link">Cerrar sesión</a>
-</div>
+                </div>
 
                 <div class="nav-divider"></div>
+
                 <a href="#" class="nav-item">
                     <i class="fas fa-th"></i>
                     <span>Para negocios</span>
                 </a>
-                
+
             </div>
         </div>
     </nav>
+</header>
+
+
+    
     <main>
         <div class="main-content">
 
             
             <section class="profile">
-                <div class="banner">
-                    <button class="edit-banner-btn" id="btnEditarBanner">Cambiar fondo</button>
+                <div class="banner"
+                style="
+                    @if($coverUrl)
+                        background-image: url('{{ $coverUrl }}');
+                    @endif
+                ">
+                    <button class="edit-banner-btn" id="btnEditarBanner">
+                        <i class="fas fa-camera"></i> Cambiar fondo
+                    </button>
                 </div>
                 <div class="profile-info">
-                    <div class="profile-pic">{{ $user->profile_initial ?? '' }}</div>
+                    <div class="profile-pic" id="profilePic">
+                        @if($avatarUrl ?? false)
+                            <img src="{{ $avatarUrl }}" alt="Avatar" id="avatarImg">
+                        @else
+                            <span class="avatar-letter">
+                                {{ strtoupper(substr($user->name, 0, 1)) }}
+                            </span>
+                        @endif
+                    </div>
+                    <input 
+                        type="file" 
+                        id="avatarInput" 
+                        accept="image/*" 
+                        hidden
+                    >
                     <div class="profile-text">
-                        <h2 id="nombre">{{ $user->name }}</h2>
+                        <h2 id="nombre">
+                            {{ trim($user->name . ' ' . $user->lastname) }}
+                        </h2>
                        <p>{{ $user->profile?->headline ?? 'Sin descripción' }}</p>
 
                         <p class="location">Culiacán Rosales, Sinaloa, México • <a href="#" id="mostrarContacto">Información de contacto</a></p>
@@ -145,264 +222,323 @@
             </section>
 
             <section class="details">
+
                 <div class="box">
-                    <h4>Análisis</h4>
-                    <p>0 visualizaciones del perfil | 0 impresiones de tu publicación</p>
+                    <h4>Acerca de</h4>
+
+                    @if($user->profile && $user->profile->about)
+                        <p>{{ $user->profile->about }}</p>
+                    @else
+                        <p style="color:#666;">Añade una presentación para destacar tu perfil.</p>
+                    @endif
+
+                    <button class="secondary" id="btnEditarAbout">Editar</button>
                 </div>
                 <div class="box">
                     <h4>Experiencia</h4>
-                    <p>Cargo laboral — Organización (2023 - actualidad)</p>
-                    <button>Añadir experiencia</button>
+
+                    <ul id="experienceList" class="experience-list">
+                    @forelse($user->experiences as $exp)
+                        <li class="experience-item" data-id="{{ $exp->id }}">
+
+                            <div class="experience-header">
+                                <div class="experience-logo">
+                                    {{ strtoupper(substr($exp->company, 0, 1)) }}
+                                </div>
+
+                                <div class="experience-main">
+                                    <h5 class="experience-title">{{ $exp->title }}</h5>
+
+                                    <div class="experience-meta">
+                                        <span class="company">{{ $exp->company }}</span>
+                                        <span class="dot">·</span>
+                                        <span class="dates">
+                                            {{ \Carbon\Carbon::parse($exp->start_date)->translatedFormat('M Y') }}
+                                            –
+                                            {{ $exp->end_date
+                                                ? \Carbon\Carbon::parse($exp->end_date)->translatedFormat('M Y')
+                                                : 'Actualidad'
+                                            }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            @if($exp->description)
+                                <p class="experience-description">
+                                    {{ $exp->description }}
+                                </p>
+                            @endif
+
+                        </li>
+                    @empty
+                        <li class="experience-empty">
+                            Añade tu experiencia profesional.
+                        </li>
+                    @endforelse
+                    </ul>
+
+                    <button class="secondary" id="btnAddExperience">
+                        Añadir experiencia
+                    </button>
                 </div>
+
                 <div class="box">
                     <h4>Educación</h4>
-                    <p>Facultad de informática culiacán — Licenciatura (2021 - 2026)</p>
-                    <button>Añadir educación</button>
+
+                    @forelse($user->educations as $edu)
+                        <p>
+                            <strong>{{ $edu->institution }}</strong><br>
+                            {{ $edu->degree }} {{ $edu->field }}
+                        </p>
+                    @empty
+                        <p style="color:#666;">Añade tu formación académica.</p>
+                    @endforelse
+
+                    <button class="secondary" id="btnAddEducation">
+                        Añadir educación
+                    </button>
                 </div>
-                <div class="box">
-                    <h4>Aptitudes</h4>
-                    <p>Informa sobre tu idoneidad para nuevas oportunidades laborales.</p>
-                    <button>Añadir aptitudes</button>
+                <div id="skillsList">
+                @forelse($user->skills as $skill)
+                    <span class="tag">{{ $skill->name }}</span>
+                @empty
+                    <span style="color:#666;">Añade aptitudes</span>
+                @endforelse
                 </div>
+
+                <input id="skillInput" placeholder="Añade una aptitud y Enter">
             </section>
         </div>
 
         <aside class="right">
+
+            <!-- Idioma del perfil -->
             <div class="box">
                 <h4>Idioma del perfil</h4>
-                <p>Español</p>
+
+                <div class="profile-language">
+                    <span class="language-label">
+                        {{ $user->profile?->profile_language ?? 'Español' }}
+                    </span>
+                    <button class="icon-btn small" id="btnEditarIdioma">
+                        <i class="fas fa-pen"></i>
+                    </button>
+                </div>
+
+                <p class="muted">
+                    El idioma principal de tu perfil
+                </p>
             </div>
+
+            <!-- URL perfil -->
             <div class="box">
                 <h4>URL y perfil público</h4>
-                <p>www.linkedin.com/in/usuario</p>
+
+                <a class="profile-url" href="#">
+                    linkedin.com/in/{{ $user->username }}
+                </a>
             </div>
-            <div class="box ad">
-                <h4>See who’s hiring on LinkedIn</h4>
-                <div class="img-placeholder"></div>
-            </div>
+
+            <!-- Personas sugeridas -->
             <div class="box">
                 <h4>Personas que podrías conocer</h4>
-                <ul>
-                    <li>Andrés M. – Ingeniero de Pruebas</li>
-                    <li>Jorge B. – Gerente de Sistemas</li>
-                    <li>Jesús A. – Desarrollador Java | Python</li>
+
+                <ul class="suggestions" id="suggestionsList">
+                @foreach($suggestions as $suggestion)
+                    <li class="suggestion-item" data-user="{{ $suggestion->id }}">
+                        <div class="avatar-circle">
+                            {{ strtoupper(substr($suggestion->name, 0, 1)) }}
+                        </div>
+
+                        <div class="suggestion-info">
+                            <strong>{{ $suggestion->name }}</strong>
+                            <span>{{ $suggestion->profile?->headline ?? '—' }}</span>
+                        </div>
+
+                        <button class="btn-outline small btn-connect" data-id="{{ $suggestion->id }}">
+                            Conectar
+                        </button>
+                    </li>
+                @endforeach
                 </ul>
             </div>
+
         </aside>
     </main>
 
     <div id="modalPerfil" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" id="cerrarModal">&times;</span>
+        <div class="modal-content modal-sm">
+
+            <div class="modal-header">
             <h2>Acerca de este perfil</h2>
-            <div class="modal-section">
-                <p><strong>RAUL FERNANDO CONTRERAS VILLAGOMEZ</strong></p>
-                <p>Miembro desde <strong>octubre de 2025</strong></p>
+            <span class="close-btn" id="cerrarModal">&times;</span>
             </div>
-            <div class="modal-section">
-                <h4>Información de contacto</h4>
-                <p>Actualizado hace menos de una semana</p>
+
+            <div class="modal-body">
+            <p><strong>{{ $user->name }}</strong></p>
+            <p>Miembro desde <strong>octubre de 2025</strong></p>
+
+            <hr>
+
+            <h4>Verificaciones</h4>
+            <p>Más información sobre cómo los miembros verifican su información.</p>
+
+            <button class="primary">Verifica tu identidad gratis</button>
             </div>
-            <div class="modal-section">
-                <h4>Foto del perfil</h4>
-                <p>Actualizado hace menos de una semana</p>
-            </div>
-            <div class="modal-section">
-                <h4>Verificaciones</h4>
-                <p>Más información sobre cómo los miembros verifican su información.</p>
-                <button style="background-color:#0a66c2;color:white;border:none;padding:10px 15px;border-radius:8px;cursor:pointer;">Verifica tu identidad gratis</button>
-                <p style="font-size:14px;margin-top:8px;color:#555;">Transmite autenticidad para inspirar confianza.</p>
-            </div>
+
         </div>
     </div>
+
 
     <div id="modalContacto" class="modal">
-        <div class="modal-content" style="max-width: 400px; padding: 20px;">
-            <span class="close-btn" id="cerrarContactoModal">&times;</span>
-            <h2 style="font-size: 20px; color: #333; border-bottom: 1px solid #ddd; padding-bottom: 10px; margin-bottom: 15px;">
-                RAUL FERNANDO CONTRERAS VILLAGOMEZ
-            </h2>
+        <div class="modal-content modal-sm">
 
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-                <h4 style="font-size: 16px; font-weight: 600; color: #333; margin: 0;">Información de contacto</h4>
-                <span id="abrirEdicionContacto" style="font-size: 18px; color: #555; cursor: pointer;">&#9998;</span>
+            <div class="modal-header">
+                <h2>Información de contacto</h2>
+
+                <!-- ✏️ BOTÓN EDITAR -->
+                <button id="btnEditarContacto" class="icon-btn">
+                    <i class="fas fa-pen"></i>
+                </button>
+
+                <span class="close-btn" id="cerrarContactoModal">&times;</span>
             </div>
 
-            <div style="margin-bottom: 15px;">
-                <p style="font-size: 14px; color: #555; margin-bottom: 5px;">Tu perfil</p>
-                <p style="font-weight: 600; font-size: 14px; color: #0a66c2;">linkedin.com/in/raul-fernando-contreras-villagomez</p>
-            </div>
+            <div class="modal-body">
 
-             <div style="margin-bottom: 10px;">
-                <p style="font-size: 14px; color: #555; margin-bottom: 5px;">Enviar email</p>
-                <p style="font-weight: 600; font-size: 14px; color: #333;">{{ $user->email }}</p> 
-            </div>
-            
-            <div id="cumpleanosDisplay" class="hidden-if-empty" style="margin-bottom: 10px;">
-                <p style="font-size: 14px; color: #555; margin-bottom: 5px;">Cumpleaños</p>
-                <p id="fechaCumpleanos" style="font-weight: 600; font-size: 14px; color: #333;"></p>
-            </div>
+                <div class="section">
+                    <h4>Tu perfil</h4>
+                    <a href="#">
+                        linkedin.com/in/{{ $user->username }}
+                    </a>
+                </div>
 
-        </div>
-    </div>
+                <div class="section">
+                    <h4>Email</h4>
+                    <p>{{ $user->email }}</p>
+                </div>
 
-    <div id="modalEdicionContacto" class="modal">
-        <div class="modal-content" style="max-width: 550px; padding: 0;">
-            <div style="border-bottom: 1px solid #ddd; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center;">
-                <h2 style="font-size: 20px; color: #333; margin: 0; color: #333;">Editar información de contacto</h2>
-                <span class="close-btn" id="cerrarEdicionContactoModal" style="position: static; margin: 0; padding: 0;">&times;</span>
-            </div>
-
-            <div style="padding: 20px 30px; overflow-y: auto; max-height: 80vh;"> <form id="formEdicionContacto">
-                    <div style="margin-bottom: 20px;">
-                        <label for="urlPerfil" style="display: block; font-size: 14px; color: #555; margin-bottom: 5px;">URL del perfil</label>
-                        <p style="font-size: 14px; color: #0a66c2; margin-top: 0;">
-                            <a href="https://www.linkedin.com/in/raul-fernando-contreras-villagomez" target="_blank" style="color: #0a66c2; text-decoration: none;">https://www.linkedin.com/in/raul-fernando-contreras-villagomez</a>
-                        </p>
+                @if($user->phone_number)
+                    <div class="section">
+                        <h4>Teléfono</h4>
+                        <p>{{ $user->phone_number }}</p>
                     </div>
+                @endif
 
-                    <div style="margin-bottom: 20px;">
-                        <label for="email" style="display: block; font-size: 14px; color: #555; margin-bottom: 5px;">Email</label>
-                        <input type="email" id="email" value="{{ $user->email }}" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px;" readonly>
-                    </div>
+                @if($user->profile?->address)
+                <div class="section">
+                    <h4>Dirección</h4>
+                    <p>{{ $user->profile->address }}</p>
+                </div>
+                @endif
 
-                    <div style="margin-bottom: 20px;">
-                        <label for="telefono" style="display: block; font-size: 14px; color: #555; margin-bottom: 5px;">Número de teléfono</label>
-                        <input type="text" id="telefono"value="{{ $user->phone_number ?? '' style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px;">
+                @if(
+                    $user->profile?->birth_visibility === 'public' ||
+                    ($user->profile?->birth_visibility === 'connections' && auth()->id() === $user->id)
+                )
+                    <div class="section">
+                        <h4>Cumpleaños</h4>
+                        <p>{{ $user->profile->birth_day }} de {{ $user->profile->birth_month }}</p>
                     </div>
+                @endif
 
-                    <div style="margin-bottom: 20px;">
-                        <label for="tipoTelefono" style="display: block; font-size: 14px; color: #555; margin-bottom: 5px;">Tipo de número de teléfono</label>
-                        <select id="tipoTelefono" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; background: white;">
-                            <option value="">Selecciona una opción</option>
-                            <option value="Móvil">Móvil</option>
-                            <option value="Casa">Casa</option>
-                            <option value="Trabajo">Trabajo</option>
-                        </select>
-                    </div>
-
-                    <div style="margin-bottom: 20px;">
-                        <label for="direccion" style="display: block; font-size: 14px; color: #555; margin-bottom: 5px;">Dirección</label>
-                        <textarea id="direccion" rows="2" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; resize: none;"></textarea>
-                    </div>
-
-                    <div style="margin-bottom: 20px;">
-                        <label style="display: block; font-size: 14px; color: #555; margin-bottom: 5px;">Fecha de nacimiento</label>
-                        <div style="display: flex; gap: 10px;">
-                            <select id="selectMesNacimiento" style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; background: white;">
-                                <option value="">Mes</option>
-                                <option value="Enero">Enero</option>
-                                <option value="Febrero">Febrero</option>
-                                <option value="Marzo">Marzo</option>
-                                <option value="Abril">Abril</option>
-                                <option value="Mayo">Mayo</option>
-                                <option value="Junio">Junio</option>
-                                <option value="Julio">Julio</option>
-                                <option value="Agosto">Agosto</option>
-                                <option value="Septiembre">Septiembre</option>
-                                <option value="Octubre">Octubre</option>
-                                <option value="Noviembre">Noviembre</option>
-                                <option value="Diciembre">Diciembre</option>
-                            </select>
-                            <select id="selectDiaNacimiento" style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; background: white;">
-                                <option value="">Día</option>
-                                </select>
-                        </div>
-                    </div>
-                    
-                    <div style="margin-bottom: 20px;">
-                        <label style="display: block; font-size: 14px; color: #555; margin-bottom: 5px;">Visibilidad de la fecha de nacimiento</label>
-                        <div id="campoVisibilidad" class="visibility-field">
-                            <span id="textoVisibilidad">Solo tú</span>
-                            <span>&#9998;</span> 
-                        </div>
-                    </div>
-
-                    <div style="margin-bottom: 20px;">
-                        <h4 style="font-size: 16px; margin-bottom: 5px; color: #333;">Sitio web</h4>
-                        <a href="#" style="font-size: 14px; color: #0a66c2; text-decoration: none;">+ Añadir sitio web</a>
-                    </div>
-
-                    <div style="margin-bottom: 20px;">
-                        <h4 style="font-size: 16px; margin-bottom: 5px; color: #333;">Mensajería instantánea</h4>
-                        <a href="#" style="font-size: 14px; color: #0a66c2; text-decoration: none;">+ Añadir opción de mensajería</a>
-                    </div>
-                </form>
-            </div>
-
-            <div style="border-top: 1px solid #ddd; padding: 10px 30px; text-align: right;">
-                <button id="btnGuardarContacto" type="button" style="background-color:#0a66c2; color:white; border:none; padding:10px 15px; border-radius:20px; cursor:pointer; font-weight: 600;">Guardar</button>
             </div>
         </div>
     </div>
+
 
     <div id="modalVisibilidadNacimiento" class="modal">
-        <div class="modal-content" style="max-width: 450px; padding: 0;">
-            <div style="border-bottom: 1px solid #ddd; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center;">
-                <h2 style="font-size: 20px; color: #333; margin: 0;">Visibilidad de la fecha de nacimiento</h2>
-                <span class="close-btn" id="cerrarModalVisibilidadNacimiento" style="position: static; margin: 0; padding: 0;">&times;</span>
-            </div>
-            <div style="padding: 20px 30px;">
-                <div style="margin-bottom: 15px;">
-                    <label style="display: block; font-size: 14px; margin-bottom: 8px;">
-                        <input type="radio" name="visibilidadNacimiento" value="Solo tú" checked>
-                        Solo tú
-                    </label>
-                    <label style="display: block; font-size: 14px; margin-bottom: 8px;">
-                        <input type="radio" name="visibilidadNacimiento" value="Tus contactos">
-                        Tus contactos
-                        <p style="font-size: 12px; color: #777; margin-left: 20px;">Solo los miembros de LinkedIn conectados directamente contigo.</p>
-                    </label>
-                    <label style="display: block; font-size: 14px; margin-bottom: 8px;">
-                        <input type="radio" name="visibilidadNacimiento" value="Tu red">
-                        Tu red
-                        <p style="font-size: 12px; color: #777; margin-left: 20px;">Solo los miembros de LinkedIn conectados directamente contigo y tu red.</p>
-                    </label>
-                    <label style="display: block; font-size: 14px; margin-bottom: 8px;">
-                        <input type="radio" name="visibilidadNacimiento" value="Todos los miembros de LinkedIn">
-                        Todos los miembros de LinkedIn
-                        <p style="font-size: 12px; color: #777; margin-left: 20px;">Incluyendo a personas que han optado por ver los perfiles de toda su red.</p>
-                    </label>
-                </div>
-            </div>
-            <div style="border-top: 1px solid #ddd; padding: 10px 30px; text-align: right;">
-                <button id="btnSeleccionarVisibilidad" type="button" style="background-color:#0a66c2; color:white; border:none; padding:10px 15px; border-radius:20px; cursor:pointer; font-weight: 600;">Seleccionar</button>
-            </div>
-        </div>
-    </div>
+        <div class="modal-content modal-sm">
 
-    <div id="modalEditarBanner" class="modal">
-        <div class="modal-content" style="max-width: 550px; padding: 0;">
             <div class="modal-header">
-                <h2 style="font-size: 20px; color: #333; margin: 0;">Añadir una imagen de portada</h2>
-                <span class="close-btn" id="cerrarModalBanner" style="position: static; margin: 0; padding: 0;">&times;</span>
+            <h2>Visibilidad de la fecha de nacimiento</h2>
+            <span class="close-btn" id="cerrarModalVisibilidadNacimiento">&times;</span>
             </div>
-            <div class="modal-body">
-                <div class="upload-section">
-                    <h3>Cargar una foto</h3>
-                    <p>Muestra tu personalidad, intereses, trabajo o momentos con tu equipo</p>
-                    <label for="inputBannerFile" class="custom-file-upload">
-                        <button type="button">Cargar foto</button>
-                    </label>
-                    <input type="file" id="inputBannerFile" accept="image/*" style="display: none;">
-                </div>
 
-                <div class="image-selection-section">
-                    <h3>Elegir imagen</h3>
-                    <p style="font-size: 14px; color: #555; margin-bottom: 15px;">Con la tecnología de <a href="#">Lummi.ai</a></p>
-                    <div class="image-selection-grid" id="imageSelectionGrid">
-                       </div>
-                    </div>
-                </div>
+            <div class="modal-body">
+
+            <label class="radio-option">
+                <input type="radio" name="visibilidadNacimiento" value="private">
+                <strong>Solo tú</strong>
+            </label>
+
+            <label class="radio-option">
+                <input type="radio" name="visibilidadNacimiento" value="connections">
+                <strong>Tus contactos</strong>
+                <p>Solo los miembros conectados directamente contigo.</p>
+            </label>
+
+            <label class="radio-option">
+                <input type="radio" name="visibilidadNacimiento" value="public">
+                <strong>Tu red</strong>
+                <p>Contactos directos y su red.</p>
+            </label>
+
+            <label class="radio-option">
+                <input type="radio" name="visibilidadNacimiento" value="public">
+                <strong>Todos los miembros de LinkedIn</strong>
+                <p>Incluye usuarios que ven perfiles públicos.</p>
+            </label>
+
             </div>
+
             <div class="modal-footer">
-                <div class="help-text">
-                    Una imagen de portada te ayudará a destacar. <a href="#">Más información</a>
-                </div>
-                <button id="btnGuardarBanner" type="button" style="background-color:#0a66c2; color:white; border:none; padding:10px 15px; border-radius:20px; cursor:pointer; font-weight: 600; opacity: 0.5;" disabled>Guardar</button>
+            <button id="btnSeleccionarVisibilidad" class="primary">
+                Seleccionar
+            </button>
             </div>
+
         </div>
     </div>
+
+
+    
+    <div id="modalEditarBanner" class="modal">
+        <div class="modal-content modal-md">
+
+            <div class="modal-header">
+            <h2>Añadir imagen de portada</h2>
+            <span class="close-btn" id="cerrarModalBanner">&times;</span>
+            </div>
+
+            <div class="modal-body">
+
+                <!-- PREVIEW -->
+                <div id="bannerPreview" class="banner-preview">
+                    <span>Vista previa</span>
+                </div>
+
+                <!-- INPUT FILE -->
+                <input
+                    type="file"
+                    id="inputBannerFile"
+                    accept="image/*"
+                    hidden
+                >
+
+                <!-- BOTÓN -->
+                <button class="secondary" id="btnSeleccionarBanner">
+                    Seleccionar imagen
+                </button>
+
+            </div>
+
+            <div class="modal-footer">
+            <button
+                type="button"
+                class="primary"
+                id="btnGuardarBanner"
+                disabled
+            >
+                Guardar
+            </button>
+            </div>
+
+        </div>
+    </div>
+
+
     <div id="notificacionGuardado" style="
         display: none; 
         position: fixed; 
@@ -419,268 +555,754 @@
         Se ha guardado
     </div>
 
-    <script>
 
-        const profileBtn = document.getElementById('profile-btn');
-    const profileMenu = document.getElementById('profile-menu');
 
-    profileBtn.addEventListener('click', (e) => {
+    <div id="modalEditarContacto" class="modal">
+        <div class="modal-content modal-md">
+
+            <div class="modal-header">
+                <h2>Editar información de contacto</h2>
+                <span class="close-btn" id="cerrarEditarContacto">&times;</span>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="section">
+                    <h4>URL del perfil</h4>
+                    <p>linkedin.com/in/{{ $user->username }}</p>
+                </div>
+
+                <div class="section">
+                    <h4>Email</h4>
+                    <p>{{ $user->email }}</p>
+                </div>
+
+                <div class="section">
+                    <label>Número de teléfono</label>
+                    <input type="text" id="inputTelefono"
+                             value="{{ $user->phone_number ?? '' }}">
+                </div>
+
+                <div class="section">
+                    <label>Dirección</label>
+                    <input type="text" id="inputDireccion"
+                        value="{{ $user->profile->address ?? '' }}">
+                </div>
+
+                <div class="section">
+                    <label>Fecha de nacimiento</label>
+                    <div class="row">
+                        @php
+                        $months = [
+                            'Enero','Febrero','Marzo','Abril','Mayo','Junio',
+                            'Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'
+                        ];
+                        @endphp
+                        <select id="birthMonth">
+                            <option value="">Mes</option>
+                            @foreach($months as $month)
+                                <option value="{{ $month }}"
+                                    @selected($user->profile?->birth_month === $month)>
+                                    {{ $month }}
+                                </option>
+                            @endforeach
+                        </select>
+
+                        <select id="birthDay">
+                            <option value="">Día</option>
+                            @for($i=1;$i<=31;$i++)
+                                <option value="{{ $i }}"
+                                    @selected($user->profile?->birth_day === $i)>
+                                    {{ $i }}
+                                </option>
+                            @endfor
+                        </select>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <label>Visibilidad del cumpleaños</label>
+                    <select id="birthVisibility">
+                        <option value="private">Solo tú</option>
+                        <option value="connections">Tus contactos</option>
+                        <option value="public">Todos</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button id="btnGuardarContacto" class="primary">
+                    Guardar
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="modalIdiomaPerfil" class="modal">
+        <div class="modal-content modal-sm">
+
+            <div class="modal-header">
+                <h2>Idioma del perfil</h2>
+                <span class="close-btn" id="cerrarModalIdioma">&times;</span>
+            </div>
+
+            <div class="modal-body">
+                <label>Idioma</label>
+                <select id="selectIdiomaPerfil">
+                    <option value="Español">Español</option>
+                    <option value="English">English</option>
+                    <option value="Português">Português</option>
+                    <option value="Français">Français</option>
+                </select>
+            </div>
+
+            <div class="modal-footer">
+                <button id="btnGuardarIdioma" class="primary">
+                    Guardar
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="modalEditarAbout" class="modal">
+        <div class="modal-content modal-md modal-about">
+
+            <div class="modal-header">
+                <h2>Acerca de</h2>
+                <span class="close-btn" id="cerrarModalAbout">&times;</span>
+            </div>
+
+            <div class="modal-body">
+                <p class="about-helper">
+                    Describe tu experiencia profesional, habilidades y objetivos.
+                </p>
+
+                <textarea
+                    id="inputAbout"
+                    rows="6"
+                    placeholder="Ejemplo: Desarrollador backend con experiencia en Laravel y PostgreSQL..."
+                >{{ $user->profile->about ?? '' }}</textarea>
+
+                <div class="about-footer">
+                    <span id="aboutCounter">0 / 2600</span>
+                </div>
+            </div>
+
+            <div class="modal-footer modal-footer-split">
+                <button class="secondary" id="cancelarAbout">Cancelar</button>
+                <button class="primary" id="btnGuardarAbout">
+                    Guardar
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+
+<div id="modalExperience" class="modal">
+    <div class="modal-content modal-md">
+        <div class="modal-header">
+            <h2>Añadir experiencia</h2>
+            <span class="close-btn" id="closeExperienceModal">&times;</span>
+        </div>
+
+        <div class="modal-body">
+            <label>Cargo</label>
+            <input id="expTitle" type="text">
+
+            <label>Empresa</label>
+            <input id="expCompany" type="text">
+
+            <label>Descripción</label>
+            <textarea id="expDescription" rows="4"></textarea>
+
+            <div class="row">
+                <div>
+                    <label>Fecha inicio</label>
+                    <input id="expStart" type="date">
+                </div>
+                <div>
+                    <label>Fecha fin</label>
+                    <input id="expEnd" type="date">
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button class="secondary" id="cancelExperience">Cancelar</button>
+            <button class="primary" id="saveExperience">Guardar</button>
+        </div>
+    </div>
+</div>
+
+<div id="modalEducation" class="modal">
+    <div class="modal-content modal-md">
+
+        <div class="modal-header">
+            <h2>Añadir educación</h2>
+            <span class="close-btn" id="closeEducationModal">&times;</span>
+        </div>
+
+        <div class="modal-body">
+
+            <label>Institución</label>
+            <input id="eduInstitution" type="text" placeholder="Ej. Universidad Autónoma de Sinaloa">
+
+            <label>Título o grado</label>
+            <input id="eduDegree" type="text" placeholder="Ej. Licenciatura">
+
+            <label>Campo de estudio</label>
+            <input id="eduField" type="text" placeholder="Ej. Ingeniería en Sistemas">
+
+            <div class="row">
+                <div>
+                    <label>Fecha inicio</label>
+                    <input id="eduStart" type="date">
+                </div>
+                <div>
+                    <label>Fecha fin</label>
+                    <input id="eduEnd" type="date">
+                </div>
+            </div>
+
+            <label>Descripción (opcional)</label>
+            <textarea id="eduDescription" rows="3"
+                placeholder="Logros, actividades, reconocimiento..."></textarea>
+
+        </div>
+
+        <div class="modal-footer">
+            <button class="secondary" id="cancelEducation">Cancelar</button>
+            <button class="primary" id="saveEducation">Guardar</button>
+        </div>
+
+    </div>
+</div>
+
+
+<script>
+/* =========================================================
+   PERFIL – SCRIPT LIMPIO, SEGURO Y ESCALABLE
+   ========================================================= */
+
+/* -----------------------------
+   0. Utilidades
+------------------------------ */
+const csrfToken = document
+    .querySelector('meta[name="csrf-token"]')
+    ?.getAttribute('content') || '';
+
+function openModal(modal) {
+    if (!modal) return;
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal(modal) {
+    if (!modal) return;
+    modal.style.display = 'none';
+    document.body.style.overflow = '';
+}
+
+/* -----------------------------
+   1. Navbar – menú "Yo"
+------------------------------ */
+const profileBtn = document.getElementById('profile-btn');
+const profileMenu = document.getElementById('profile-menu');
+
+if (profileBtn && profileMenu) {
+    profileBtn.addEventListener('click', e => {
         e.preventDefault();
+        e.stopPropagation();
         profileMenu.classList.toggle('show');
     });
 
-    // Cerrar el menú si haces clic fuera de él
-    document.addEventListener('click', (e) => {
+    document.addEventListener('click', e => {
         if (!profileMenu.contains(e.target) && !profileBtn.contains(e.target)) {
             profileMenu.classList.remove('show');
         }
     });
-        // --- Referencias a los Modales principales ---
-        const nombre = document.getElementById('nombre');
-        const modalPerfil = document.getElementById('modalPerfil');
-        const cerrarPerfil = document.getElementById('cerrarModal');
+}
 
-        const mostrarContacto = document.getElementById('mostrarContacto');
-        const modalContacto = document.getElementById('modalContacto');
-        const cerrarContacto = document.getElementById('cerrarContactoModal');
-        const abrirEdicion = document.getElementById('abrirEdicionContacto');
-        
-        const modalEdicion = document.getElementById('modalEdicionContacto');
-        const cerrarEdicion = document.getElementById('cerrarEdicionContactoModal');
-        
-        // --- Elementos de Fecha de Nacimiento ---
-        const selectMesNacimiento = document.getElementById('selectMesNacimiento');
-        const selectDiaNacimiento = document.getElementById('selectDiaNacimiento');
-        const cumpleanosDisplay = document.getElementById('cumpleanosDisplay');
-        const fechaCumpleanos = document.getElementById('fechaCumpleanos');
+/* -----------------------------
+   2. Referencias a modales
+------------------------------ */
+const modalPerfil = document.getElementById('modalPerfil');
+const modalContacto = document.getElementById('modalContacto');
+const modalEditarContacto = document.getElementById('modalEditarContacto');
+const modalEditarBanner = document.getElementById('modalEditarBanner');
+const modalVisibilidadNacimiento = document.getElementById('modalVisibilidadNacimiento');
 
-        // --- Elementos para la funcionalidad de Guardar Contacto ---
-        const btnGuardarContacto = document.getElementById('btnGuardarContacto');
-        const notificacionGuardado = document.getElementById('notificacionGuardado');
+const cerrarPerfil = document.getElementById('cerrarModal');
+const cerrarContacto = document.getElementById('cerrarContactoModal');
+const cerrarEditarContacto = document.getElementById('cerrarEditarContacto');
+const cerrarModalBanner = document.getElementById('cerrarModalBanner');
+const cerrarModalVisibilidadNacimiento = document.getElementById('cerrarModalVisibilidadNacimiento');
 
-        // --- Elementos para el Modal de Visibilidad de Fecha de Nacimiento ---
-        const campoVisibilidad = document.getElementById('campoVisibilidad');
-        const textoVisibilidad = document.getElementById('textoVisibilidad');
-        const modalVisibilidadNacimiento = document.getElementById('modalVisibilidadNacimiento');
-        const cerrarModalVisibilidadNacimiento = document.getElementById('cerrarModalVisibilidadNacimiento');
-        const btnSeleccionarVisibilidad = document.getElementById('btnSeleccionarVisibilidad');
-        const radioButtonsVisibilidad = document.querySelectorAll('#modalVisibilidadNacimiento input[name="visibilidadNacimiento"]');
+/* -----------------------------
+   3. Abrir modales
+------------------------------ */
+document.getElementById('nombre')?.addEventListener('click', () => openModal(modalPerfil));
+document.getElementById('mostrarContacto')?.addEventListener('click', e => {
+    e.preventDefault();
+    openModal(modalContacto);
+});
+document.getElementById('btnEditarContacto')?.addEventListener('click', () => {
+    closeModal(modalContacto);
+    openModal(modalEditarContacto);
+});
+document.getElementById('btnEditarBanner')?.addEventListener('click', () => {
+    openModal(modalEditarBanner);
+});
 
-        // --- Elementos para la Edición del Banner (NUEVOS Y ACTUALIZADOS) ---
-        const btnEditarBanner = document.getElementById('btnEditarBanner');
-        const modalEditarBanner = document.getElementById('modalEditarBanner');
-        const cerrarModalBanner = document.getElementById('cerrarModalBanner');
-        const inputBannerFile = document.getElementById('inputBannerFile');
-        const btnGuardarBanner = document.getElementById('btnGuardarBanner');
-        const bannerDiv = document.querySelector('.banner'); // Referencia al div del fondo
-        const imageSelectionGrid = document.getElementById('imageSelectionGrid');
-        const imageOptions = document.querySelectorAll('.image-option');
+const modalIdioma = document.getElementById('modalIdiomaPerfil');
 
-        let selectedImageURL = null; // Para almacenar la URL de la imagen seleccionada de la cuadrícula
+document.getElementById('btnEditarIdioma')?.addEventListener('click', () => {
+    openModal(modalIdioma);
+});
 
+document.getElementById('cerrarModalIdioma')?.addEventListener('click', () => {
+    closeModal(modalIdioma);
+});
 
-        // Variable para almacenar la opción de visibilidad seleccionada
-        let visibilidadSeleccionada = "Solo tú"; 
+document.getElementById('btnGuardarIdioma')?.addEventListener('click', async () => {
+    const idioma = document.getElementById('selectIdiomaPerfil').value;
 
+    const res = await fetch('/profile/language', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': csrfToken
+        },
+        body: JSON.stringify({ profile_language: idioma })
+    });
 
-        // --- 1. Control del modal "Acerca de este perfil" ---
-        nombre.addEventListener('click', () => modalPerfil.style.display = 'flex');
-        cerrarPerfil.addEventListener('click', () => modalPerfil.style.display = 'none');
+    if (!res.ok) {
+        alert('Error al guardar idioma');
+        return;
+    }
 
+    location.reload();
+});
+/* -----------------------------
+   4. Cerrar modales
+------------------------------ */
+cerrarPerfil?.addEventListener('click', () => closeModal(modalPerfil));
+cerrarContacto?.addEventListener('click', () => closeModal(modalContacto));
+cerrarEditarContacto?.addEventListener('click', () => closeModal(modalEditarContacto));
+cerrarModalBanner?.addEventListener('click', () => closeModal(modalEditarBanner));
+cerrarModalVisibilidadNacimiento?.addEventListener('click', () => closeModal(modalVisibilidadNacimiento));
 
-        // --- 2. Control del modal "Información de contacto" ---
-        mostrarContacto.addEventListener('click', (e) => {
-            e.preventDefault(); 
-            actualizarCumpleanosEnContacto();
-            modalContacto.style.display = 'flex';
+window.addEventListener('click', e => {
+    [modalPerfil, modalContacto, modalEditarContacto, modalEditarBanner, modalVisibilidadNacimiento]
+        .forEach(modal => {
+            if (e.target === modal) closeModal(modal);
         });
-        cerrarContacto.addEventListener('click', () => modalContacto.style.display = 'none');
-        
-        
-        // --- 3. Control del modal "Editar información de contacto" ---
-        abrirEdicion.addEventListener('click', () => {
-            modalContacto.style.display = 'none';
-            modalEdicion.style.display = 'flex';
-            textoVisibilidad.textContent = visibilidadSeleccionada;
-        });
-        cerrarEdicion.addEventListener('click', () => modalEdicion.style.display = 'none');
+});
 
-        // --- 4. Control del Modal de Visibilidad de Fecha de Nacimiento ---
-        campoVisibilidad.addEventListener('click', () => {
-            modalVisibilidadNacimiento.style.display = 'flex';
-            radioButtonsVisibilidad.forEach(radio => {
-                if (radio.value === visibilidadSeleccionada) {
-                    radio.checked = true;
-                } else {
-                    radio.checked = false;
-                }
-            });
-        });
-        cerrarModalVisibilidadNacimiento.addEventListener('click', () => {
-            modalVisibilidadNacimiento.style.display = 'none';
-        });
+/* -----------------------------
+   5. Guardar información de contacto
+------------------------------ */
+const btnGuardarContacto = document.getElementById('btnGuardarContacto');
+const notificacion = document.getElementById('notificacionGuardado');
 
-        btnSeleccionarVisibilidad.addEventListener('click', () => {
-            let selectedValue = '';
-            radioButtonsVisibilidad.forEach(radio => {
-                if (radio.checked) {
-                    selectedValue = radio.value;
-                }
-            });
-            visibilidadSeleccionada = selectedValue;
-            textoVisibilidad.textContent = selectedValue; 
-            modalVisibilidadNacimiento.style.display = 'none';
-        });
+btnGuardarContacto?.addEventListener('click', async () => {
+    const payload = {
+        phone_number: document.getElementById('inputTelefono')?.value || null,
+        address: document.getElementById('inputDireccion')?.value || null,
+        birth_month: document.getElementById('birthMonth')?.value || null,
+        birth_day: document.getElementById('birthDay')?.value || null,
+        birth_visibility: document.getElementById('birthVisibility')?.value || 'private'
+    };
 
+    const res = await fetch('/profile/contact', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': csrfToken
+        },
+        body: JSON.stringify(payload)
+    });
 
-        // --- 5. Funcionalidad de Guardar Contacto y Notificación ---
-        btnGuardarContacto.addEventListener('click', () => {
-            actualizarCumpleanosEnContacto(); 
-            
-            modalEdicion.style.display = 'none';
-            notificacionGuardado.textContent = 'Se ha guardado';
-            notificacionGuardado.style.display = 'block';
+    if (!res.ok) {
+        alert('Error al guardar información de contacto');
+        return;
+    }
 
-            setTimeout(() => {
-                notificacionGuardado.style.display = 'none';
-            }, 3000);
-        });
-        
-        // --- 6. Función para actualizar el cumpleaños en el modal de contacto ---
-        function actualizarCumpleanosEnContacto() {
-            const dia = selectDiaNacimiento.value;
-            const mes = selectMesNacimiento.value;
+    closeModal(modalEditarContacto);
 
-            if (dia && mes) {
-                fechaCumpleanos.textContent = `${dia} de ${mes}`;
-                cumpleanosDisplay.classList.remove('hidden-if-empty');
-                cumpleanosDisplay.style.display = 'block'; 
-            } else {
-                fechaCumpleanos.textContent = '';
-                cumpleanosDisplay.classList.add('hidden-if-empty');
-                cumpleanosDisplay.style.display = 'none';
-            }
+    notificacion.textContent = 'Información de contacto guardada';
+    notificacion.style.display = 'block';
+    setTimeout(() => notificacion.style.display = 'none', 3000);
+
+    location.reload(); // luego lo quitamos
+});
+
+/* -----------------------------
+   6. Banner (portada)
+------------------------------ */
+const inputBannerFile = document.getElementById('inputBannerFile');
+const btnGuardarBanner = document.getElementById('btnGuardarBanner');
+const bannerPreview = document.getElementById('bannerPreview');
+const bannerDiv = document.querySelector('.banner');
+
+document.getElementById('btnSeleccionarBanner')?.addEventListener('click', () => {
+    inputBannerFile?.click();
+});
+
+inputBannerFile?.addEventListener('change', () => {
+    if (!inputBannerFile.files.length) return;
+
+    const reader = new FileReader();
+    reader.onload = e => {
+        bannerPreview.style.backgroundImage = `url('${e.target.result}')`;
+        bannerPreview.textContent = '';
+    };
+    reader.readAsDataURL(inputBannerFile.files[0]);
+
+    btnGuardarBanner.disabled = false;
+    btnGuardarBanner.style.opacity = 1;
+});
+
+btnGuardarBanner?.addEventListener('click', async () => {
+    if (!inputBannerFile.files.length) return;
+
+    const formData = new FormData();
+    formData.append('cover', inputBannerFile.files[0]);
+
+    const res = await fetch('/profile/cover', {
+        method: 'POST',
+        headers: { 'X-CSRF-TOKEN': csrfToken },
+        body: formData
+    });
+
+    if (!res.ok) {
+        alert('Error al guardar banner');
+        return;
+    }
+
+    const data = await res.json();
+    bannerDiv.style.backgroundImage = `url('${data.url}')`;
+    closeModal(modalEditarBanner);
+});
+
+/* -----------------------------
+   7. Avatar
+------------------------------ */
+const profilePic = document.getElementById('profilePic');
+const avatarInput = document.getElementById('avatarInput');
+
+profilePic?.addEventListener('click', () => avatarInput.click());
+
+avatarInput?.addEventListener('change', async () => {
+    if (!avatarInput.files.length) return;
+
+    const formData = new FormData();
+    formData.append('avatar', avatarInput.files[0]);
+
+    const res = await fetch('/profile/avatar', {
+        method: 'POST',
+        headers: { 'X-CSRF-TOKEN': csrfToken },
+        body: formData
+    });
+
+    if (!res.ok) {
+        alert('Error al subir avatar');
+        return;
+    }
+
+    const data = await res.json();
+
+    profilePic.innerHTML = `<img src="${data.url}" id="avatarImg" style="width:100%;height:100%;object-fit:cover;">`;
+    document.querySelector('.profile-menu .avatar').innerHTML =
+        `<img src="${data.url}" alt="Avatar">`;
+});
+
+/* -----------------------------
+   8. Carrusel (real y estable)
+------------------------------ */
+const carousel = document.getElementById('carousel');
+const next = document.getElementById('next');
+const prev = document.getElementById('prev');
+
+if (carousel && next && prev) {
+    const cardWidth = carousel.querySelector('.card').offsetWidth + 16; // ancho + gap
+    const visibleCards = Math.floor(
+        document.querySelector('.carousel-inner-wrapper').offsetWidth / cardWidth
+    );
+
+    const totalCards = carousel.children.length;
+    const maxIndex = Math.max(totalCards - visibleCards, 0);
+
+    let index = 0;
+
+    function updateCarousel() {
+        carousel.style.transform = `translateX(-${index * cardWidth}px)`;
+        prev.disabled = index === 0;
+        next.disabled = index >= maxIndex;
+    }
+
+    next.addEventListener('click', () => {
+        if (index < maxIndex) {
+            index++;
+            updateCarousel();
         }
+    });
 
-        // --- 7. Funcionalidad de Edición de Banner (ACTUALIZADA) ---
-        function updateGuardarBannerButtonState() {
-            if (inputBannerFile.files.length > 0 || selectedImageURL) {
-                btnGuardarBanner.disabled = false;
-                btnGuardarBanner.style.opacity = 1;
-            } else {
-                btnGuardarBanner.disabled = true;
-                btnGuardarBanner.style.opacity = 0.5;
-            }
+    prev.addEventListener('click', () => {
+        if (index > 0) {
+            index--;
+            updateCarousel();
         }
+    });
 
-        btnEditarBanner.addEventListener('click', () => {
-            modalEditarBanner.style.display = 'flex';
-            // Restablecer el estado del botón al abrir el modal
-            inputBannerFile.value = ''; // Limpiar el input de archivo
-            selectedImageURL = null; // Limpiar la selección de imagen
-            imageOptions.forEach(option => option.classList.remove('selected')); // Desmarcar todas
-            updateGuardarBannerButtonState();
-        });
+    updateCarousel();
+}
 
-        cerrarModalBanner.addEventListener('click', () => {
-            modalEditarBanner.style.display = 'none';
-        });
+/* -----------------------------
+   9. Seguridad botones
+------------------------------ */
+document.querySelectorAll('button').forEach(btn => {
+    if (!btn.hasAttribute('type')) btn.type = 'button';
+});
 
-        // Cuando se selecciona un archivo para subir
-        inputBannerFile.addEventListener('change', () => {
-            // Desmarcar cualquier imagen predefinida seleccionada
-            imageOptions.forEach(option => option.classList.remove('selected'));
-            selectedImageURL = null; 
-            updateGuardarBannerButtonState();
-        });
 
-        // Cuando se selecciona una imagen predefinida
-        imageOptions.forEach(option => {
-            option.addEventListener('click', () => {
-                // Desmarcar todas las opciones primero
-                imageOptions.forEach(opt => opt.classList.remove('selected'));
-                // Marcar la opción seleccionada
-                option.classList.add('selected');
-                selectedImageURL = option.dataset.imageUrl;
-                inputBannerFile.value = ''; // Limpiar el input de archivo si se selecciona una imagen predefinida
-                updateGuardarBannerButtonState();
-            });
-        });
 
-        btnGuardarBanner.addEventListener('click', () => {
-            if (inputBannerFile.files.length > 0) {
-                const file = inputBannerFile.files[0];
-                const reader = new FileReader();
+document.querySelectorAll('.btn-connect').forEach(btn => {
+    btn.addEventListener('click', async () => {
+        const userId = btn.dataset.id;
 
-                reader.onload = function(event) {
-                    bannerDiv.style.backgroundImage = `url('${event.target.result}')`;
-                };
-                reader.readAsDataURL(file);
-
-            } else if (selectedImageURL) {
-                bannerDiv.style.backgroundImage = `url('${selectedImageURL}')`;
+        const res = await fetch(`/invitar/${userId}`, {
+            method: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': csrfToken
             }
-
-            modalEditarBanner.style.display = 'none';
-            notificacionGuardado.textContent = 'Fondo actualizado'; 
-            notificacionGuardado.style.display = 'block';
-
-            setTimeout(() => {
-                notificacionGuardado.style.display = 'none';
-                notificacionGuardado.textContent = 'Se ha guardado'; 
-            }, 3000);
         });
 
-        // --- 8. Cierre al hacer clic fuera (para todos los modales) ---
-        window.addEventListener('click', (e) => { 
-            if (e.target === modalPerfil) modalPerfil.style.display = 'none';
-            if (e.target === modalContacto) modalContacto.style.display = 'none';
-            if (e.target === modalEdicion) modalEdicion.style.display = 'none';
-            if (e.target === modalVisibilidadNacimiento) modalVisibilidadNacimiento.style.display = 'none';
-            if (e.target === modalEditarBanner) modalEditarBanner.style.display = 'none'; 
-        });
-
-        // --- 9. Carrusel ---
-        const carousel = document.getElementById('carousel');
-        const next = document.getElementById('next');
-        const prev = document.getElementById('prev');
-        let index = 0; 
-
-        next.addEventListener('click', () => {
-            const cardCount = carousel.children.length; 
-            const visibleCards = 2; 
-            const maxIndex = Math.max(0, cardCount - visibleCards); 
-            
-            index = Math.min(index + 1, maxIndex); 
-            carousel.style.transform = `translateX(-${index * (100 / visibleCards + 1.5)}%)`; 
-        });
-
-        prev.addEventListener('click', () => {
-            index = Math.max(index - 1, 0);
-            const visibleCards = 2; 
-            carousel.style.transform = `translateX(-${index * (100 / visibleCards + 1.5)}%)`;
-        });
-        
-        
-        // --- 10. FUNCIÓN DE GENERACIÓN DE DÍAS ---
-        function generarOpcionesDia() {
-            const select = document.getElementById('selectDiaNacimiento');
-            for (let i = 1; i <= 31; i++) {
-                const option = document.createElement('option');
-                
-                option.value = i;
-                option.textContent = i;
-                select.appendChild(option);
-            }
+        if (res.ok) {
+            btn.textContent = 'Pendiente';
+            btn.disabled = true;
         }
-
-        // Llama a la función al cargar la página para poblar el select
-        generarOpcionesDia();
-
+    });
+});
 
 
+/* -----------------------------
+   10. Acerca de (About)
+------------------------------ */
+const btnEditarAbout = document.getElementById('btnEditarAbout');
+const modalEditarAbout = document.getElementById('modalEditarAbout');
+const cerrarModalAbout = document.getElementById('cerrarModalAbout');
+const btnGuardarAbout = document.getElementById('btnGuardarAbout');
+const inputAbout = document.getElementById('inputAbout');
+
+// Abrir modal
+btnEditarAbout?.addEventListener('click', () => {
+    openModal(modalEditarAbout);
+});
+
+// Cerrar modal
+cerrarModalAbout?.addEventListener('click', () => {
+    closeModal(modalEditarAbout);
+});
+
+// Guardar About
+btnGuardarAbout?.addEventListener('click', async () => {
+    const about = inputAbout.value.trim();
+
+    const res = await fetch('/profile/about', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': csrfToken
+        },
+        body: JSON.stringify({ about })
+    });
+
+    if (!res.ok) {
+        alert('Error al guardar');
+        return;
+    }
+
+    // Actualizar UI sin reload
+    const aboutBox = btnEditarAbout.closest('.box');
+    const p = aboutBox.querySelector('p');
+
+    p.textContent = about || 'Añade una presentación para destacar tu perfil.';
+    p.style.color = about ? '#111' : '#666';
+
+    closeModal(modalEditarAbout);
+});
+
+/* -----------------------------
+   11. Skills (tags tipo LinkedIn)
+------------------------------ */
+const skillInput = document.getElementById('skillInput');
+const skillsList = document.getElementById('skillsList');
+
+skillInput?.addEventListener('keydown', async (e) => {
+    if (e.key !== 'Enter') return;
+
+    e.preventDefault();
+
+    const name = skillInput.value.trim();
+    if (!name) return;
+
+    const res = await fetch('/profile/skills', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': csrfToken
+        },
+        body: JSON.stringify({ name })
+    });
+
+    if (!res.ok) {
+        alert('Error al guardar skill');
+        return;
+    }
+
+    const skill = await res.json();
+
+    const tag = document.createElement('span');
+    tag.className = 'tag';
+    tag.draggable = true;
+    tag.textContent = skill.name;
+    tag.dataset.id = skill.id;
+
+    skillsList.appendChild(tag);
+    skillInput.value = '';
+});
+
+/* -----------------------------
+   Experiencia CRUD
+------------------------------ */
+const btnAddExperience = document.getElementById('btnAddExperience');
+const modalExperience = document.getElementById('modalExperience');
+
+btnAddExperience?.addEventListener('click', () => {
+    openModal(modalExperience);
+});
+
+document.getElementById('closeExperienceModal')?.addEventListener('click', () => {
+    closeModal(modalExperience);
+});
+
+document.getElementById('cancelExperience')?.addEventListener('click', () => {
+    closeModal(modalExperience);
+});
+
+document.getElementById('saveExperience')?.addEventListener('click', async () => {
+
+    // ✅ VALIDACIÓN PRIMERO
+    if (!expTitle.value || !expCompany.value || !expStart.value) {
+        alert('Cargo, empresa y fecha de inicio son obligatorios');
+        return;
+    }
+
+    const payload = {
+        title: expTitle.value,
+        company: expCompany.value,
+        description: expDescription.value,
+        start_date: expStart.value,
+        end_date: expEnd.value || null
+    };
+
+    const res = await fetch('/profile/experience', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': csrfToken
+        },
+        body: JSON.stringify(payload)
+    });
+
+    if (!res.ok) {
+        alert('Error al guardar experiencia');
+        return;
+    }
+
+    location.reload(); // luego lo optimizamos
+});
 
 
-    </script>
+const aboutInput = document.getElementById('inputAbout');
+const aboutCounter = document.getElementById('aboutCounter');
+const MAX_ABOUT = 2600;
+
+function updateCounter() {
+    const length = aboutInput.value.length;
+    aboutCounter.textContent = `${length} / ${MAX_ABOUT}`;
+}
+
+aboutInput?.addEventListener('input', updateCounter);
+updateCounter();
+
+
+</script>
+
+<script>
+/* -----------------------------
+   Educación CRUD
+------------------------------ */
+const btnAddEducation = document.getElementById('btnAddEducation');
+const modalEducation = document.getElementById('modalEducation');
+
+const eduInstitution = document.getElementById('eduInstitution');
+const eduDegree = document.getElementById('eduDegree');
+const eduField = document.getElementById('eduField');
+const eduStart = document.getElementById('eduStart');
+const eduEnd = document.getElementById('eduEnd');
+const eduDescription = document.getElementById('eduDescription');
+
+btnAddEducation?.addEventListener('click', () => {
+    openModal(modalEducation);
+});
+
+document.getElementById('closeEducationModal')?.addEventListener('click', () => {
+    closeModal(modalEducation);
+});
+
+document.getElementById('cancelEducation')?.addEventListener('click', () => {
+    closeModal(modalEducation);
+});
+
+document.getElementById('saveEducation')?.addEventListener('click', async () => {
+
+    // Validación mínima
+    if (!eduInstitution.value || !eduDegree.value || !eduStart.value) {
+        alert('Institución, título y fecha de inicio son obligatorios');
+        return;
+    }
+
+    const payload = {
+        institution: eduInstitution.value,
+        degree: eduDegree.value,
+        field: eduField.value,
+        start_date: eduStart.value,
+        end_date: eduEnd.value || null,
+        description: eduDescription.value
+    };
+
+    const res = await fetch('/profile/education', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': csrfToken
+        },
+        body: JSON.stringify(payload)
+    });
+
+    if (!res.ok) {
+        alert('Error al guardar educación');
+        return;
+    }
+
+    location.reload(); // luego se optimiza sin reload
+});
+</script>
 </body>
 </html>

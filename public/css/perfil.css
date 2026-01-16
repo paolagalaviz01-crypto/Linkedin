@@ -1,13 +1,20 @@
-/* === VARIABLES DE COLOR === */
+/* ======================================================
+   VARIABLES GLOBALES
+====================================================== */
 :root {
     --linkedin-blue: #0a66c2;
     --background-gray: #f3f2ef;
     --text-dark: #191919;
     --text-muted: #666;
     --border-light: #e0e0e0;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.08);
+    --shadow-md: 0 4px 12px rgba(0,0,0,.08);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,.12);
 }
 
-/* === RESETEO GLOBAL === */
+/* ======================================================
+   RESET GLOBAL
+====================================================== */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -18,36 +25,7 @@ body {
     background-color: var(--background-gray);
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     color: var(--text-dark);
-    padding-top: 70px;
-}
-
-/* === LAYOUT PRINCIPAL (3 COLUMNAS) === */
-.linkedin-container {
-    display: grid;
-    grid-template-columns: 225px 1fr 300px;
-    gap: 25px;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-/* === TARJETAS (CARDS) === */
-.card {
-    background-color: white;
-    border-radius: 10px;
-    border: 1px solid var(--border-light);
-    margin-bottom: 8px;
-    overflow: hidden;
-    padding: 0;
-}
-
-h3, h4 {
-    font-size: 16px;
-    font-weight: 600;
-}
-
-p {
-    font-size: 12px;
-    color: var(--text-muted);
+    padding-top: 52px; /* altura real del navbar */
 }
 
 a {
@@ -56,160 +34,150 @@ a {
     font-weight: 600;
 }
 
-.action-btn {
-    background: none;
-    border: 1px solid var(--linkedin-blue);
-    color: var(--linkedin-blue);
-    padding: 5px 10px;
-    border-radius: 20px;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 14px;
+p {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.tag {
     display: inline-flex;
     align-items: center;
+    gap: 6px;
+
+    background: #eef3f8;
+    color: #111;
+
+    padding: 6px 14px;
+    border-radius: 999px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    margin: 6px 6px 0 0;
+    cursor: grab;
+
+    transition: background .15s ease, transform .1s ease;
 }
 
-/* === COLUMNA IZQUIERDA (Perfil / Navegación) === */
-.left-column {
-    position: sticky;
-    top: 15px;
-    align-self: start;
+.tag:hover {
+    background: #e2eaf2;
+    transform: translateY(-1px);
 }
 
-.profile-card {
-    text-align: center;
-    padding-bottom: 10px;
+/* ===============================
+   EXPERIENCE LIST – LinkedIn Style
+================================ */
+
+.experience-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
-.profile-bg {
-    height: 56px;
-    background-color: #90b8b8;
+/* Item */
+.experience-item {
+    padding: 16px 0;
+    border-bottom: 1px solid #e5e7eb;
 }
 
-.profile-avatar {
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    border: 2px solid white;
-    margin-top: -36px;
-    margin-bottom: 10px;
-    background-color: #ccc;
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
+.experience-item:last-child {
+    border-bottom: none;
 }
 
-.profile-info {
-    padding: 0 10px;
-}
-
-.location {
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-bottom: 10px;
-}
-
-.profile-links {
-    padding: 8px 10px 0;
-    border-top: 1px solid var(--border-light);
-    margin-top: 10px;
-}
-
-.link-item {
+/* Header */
+.experience-header {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 4px 0;
-    font-size: 12px;
+    gap: 12px;
 }
 
-/* === COLUMNA CENTRAL (Feed) === */
-.sort-by-bar {
-    text-align: right;
-    font-size: 12px;
-    color: var(--text-muted);
-    margin: 5px 0 10px;
-}
-
-.create-post-card {
-    padding: 10px 15px;
-}
-
-.post-input-area {
-    display: flex;
-    align-items: center;
-    padding-bottom: 10px;
-}
-
-.post-avatar {
+/* Logo empresa */
+.experience-logo {
     width: 48px;
     height: 48px;
-    border-radius: 50%;
-    background-color: #ccc;
-}
+    border-radius: 8px;
 
-.post-input-area input {
-    flex-grow: 1;
-    border: 1px solid #ccc;
-    border-radius: 24px;
-    padding: 10px 15px;
-    margin-left: 10px;
-    font-size: 14px;
-    color: var(--text-muted);
-}
+    background: #eef3f8;
+    color: #0a66c2;
 
-.post-actions {
-    display: flex;
-    justify-content: space-around;
-    padding-top: 10px;
-    border-top: 1px solid var(--border-light);
-}
-
-.post-actions button {
-    background: none;
-    border: none;
-    color: var(--text-muted);
-    font-size: 14px;
-    cursor: pointer;
-    padding: 8px 10px;
-    border-radius: 5px;
     display: flex;
     align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
 }
 
-.post-actions button i {
-    margin-right: 5px;
+/* Contenido principal */
+.experience-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* Cargo */
+.experience-title {
     font-size: 16px;
+    font-weight: 600;
+    color: #111;
+    line-height: 1.3;
 }
 
-.post-actions button:hover {
-    background-color: #f0f0f0;
+/* Meta */
+.experience-meta {
+    font-size: 14px;
+    color: #4b5563;
+    display: flex;
+    align-items: center;
+    gap: 4px;
 }
 
-/* === COLUMNA DERECHA === */
-.right-column {
-    position: sticky;
-    top: 15px;
-    align-self: start;
+.experience-meta .company {
+    font-weight: 500;
 }
 
-/* === NAVBAR === */
+.experience-meta .dot {
+    font-weight: 700;
+}
+
+/* Descripción */
+.experience-description {
+    margin-top: 10px;
+    margin-left: 60px;
+
+    font-size: 14px;
+    color: #374151;
+    line-height: 1.5;
+    white-space: pre-line;
+}
+
+/* Estado vacío */
+.experience-empty {
+    color: #6b7280;
+    font-size: 14px;
+    padding: 8px 0;
+}
+
+/* ======================================================
+   NAVBAR SUPERIOR (ÚNICO HEADER)
+====================================================== */
 .navbar {
-    background: white;
     position: fixed;
     top: 0;
     width: 100%;
+    height: 52px;
+    background: #fff;
     box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.08);
-    z-index: 100;
+    z-index: 1100;
 }
 
 .nav-container {
     max-width: 1128px;
+    height: 100%;
     margin: 0 auto;
     display: flex;
     align-items: center;
     padding: 0 24px;
-    height: 52px;
 }
 
 .nav-left {
@@ -222,13 +190,13 @@ a {
     width: 34px;
     height: 34px;
     background: var(--linkedin-blue);
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
-    font-weight: bold;
-    font-size: 20px;
-    text-decoration: none;
+    border-radius: 4px;
 }
 
 .search-bar {
@@ -263,9 +231,8 @@ a {
     flex-direction: column;
     align-items: center;
     padding: 4px 12px;
-    cursor: pointer;
     color: #666;
-    text-decoration: none;
+    cursor: pointer;
 }
 
 .nav-item:hover {
@@ -274,7 +241,6 @@ a {
 
 .nav-item i {
     font-size: 20px;
-    margin-bottom: 2px;
 }
 
 .nav-item span {
@@ -288,878 +254,1208 @@ a {
     margin: 0 4px;
 }
 
-.nav-premium {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    padding: 4px 12px;
-    color: #915907;
-    cursor: pointer;
+/* ======================================================
+   MODAL EXPERIENCE – PRO LEVEL
+====================================================== */
+
+#modalExperience .modal-content {
+    border-radius: 14px;
+    box-shadow: var(--shadow-lg);
 }
 
-/* === MENÚ DE PERFIL (Desplegable) === */
+/* Header más limpio y fuerte */
+#modalExperience .modal-header {
+    background: linear-gradient(
+        to bottom,
+        #fafafa,
+        #ffffff
+    );
+}
+
+#modalExperience .modal-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+}
+
+/* Body como formulario real */
+#modalExperience .modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Labels */
+#modalExperience label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #111;
+    margin-bottom: 4px;
+}
+
+/* Inputs & textarea */
+#modalExperience input,
+#modalExperience textarea {
+    width: 100%;
+    padding: 12px 14px;
+
+    font-size: 14px;
+    line-height: 1.4;
+
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    background: #fff;
+
+    transition:
+        border-color .18s ease,
+        box-shadow .18s ease,
+        background .18s ease;
+}
+
+#modalExperience textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* Focus real (LinkedIn-style) */
+#modalExperience input:focus,
+#modalExperience textarea:focus {
+    border-color: var(--linkedin-blue);
+    box-shadow: 0 0 0 3px rgba(10,102,194,.15);
+    background: #fcfdff;
+}
+
+/* Grupo fechas */
+#modalExperience .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* Separación visual entre secciones */
+#modalExperience .modal-body > *:not(:last-child) {
+    padding-bottom: 4px;
+}
+
+/* Footer con jerarquía clara */
+#modalExperience .modal-footer {
+    background: #fafafa;
+    border-top: 1px solid #e5e7eb;
+
+    padding: 16px 24px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Botón primario dominante */
+#modalExperience .modal-footer .primary {
+    padding: 10px 22px;
+    font-size: 14px;
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Botón secundario más discreto */
+#modalExperience .modal-footer .secondary {
+    background: transparent;
+    border-color: #d1d5db;
+}
+
+#modalExperience .modal-footer .secondary:hover {
+    background: #f3f4f6;
+}
+
+/* Animación más suave */
+#modalExperience .modal-content {
+    animation: experienceIn .18s ease-out;
+}
+
+@keyframes experienceIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ======================================================
+   MENÚ DE PERFIL
+====================================================== */
 .profile-wrapper {
     position: relative;
+    display: flex;
+    align-items: center;
 }
 
 .profile-menu {
-  position: absolute;
-  top: 60px;
-  right: 320px;
-  width: 260px;
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  display: none;
-  flex-direction: column;
-  z-index: 200;
-  padding: 12px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    position: absolute;
+    top: 52px;
+    right: 0;
+    width: 280px;
+    display: none;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.15);
+    z-index: 2000;
+    overflow: hidden;
+}
+
+.profile-menu .profile-header,
+.profile-menu .menu-section,
+.profile-menu .logout-link {
+    padding: 12px 16px;
 }
 
 .profile-menu.show {
-  display: flex;
+    display: block;
 }
 
-/* --- Encabezado del menú --- */
-.profile-top {
-  display: flex;
-  align-items: center;
-  margin-bottom: 10px;
+/* FIX DEFINITIVO: PROFILE MENU */
+.profile-menu.modal-content {
+    width: 280px;          /* 🔥 fuerza el ancho real */
+    max-width: 280px;
+    padding: 0;            /* el padding ya está en header/body/footer */
 }
 
-.profile-top .avatar {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  margin-right: 10px;
-  object-fit: cover;
-}
-
-.profile-info h4 {
-  font-size: 15px;
-  font-weight: 600;
-  margin: 0;
-}
-
-.profile-info p {
-  font-size: 13px;
-  color: #666;
-  margin: 0;
-}
-
+/* HEADER */
 .profile-header {
-  display: flex;
-  align-items: center;
-  margin-bottom: 10px;
-  gap: 10px;
+    display: flex;
+    gap: 12px;
 }
+
+/* Ajuste avatar dentro del modal */
+.profile-menu .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #0a66c2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-menu .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-menu .avatar-letter {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 600;
+    user-select: none;
+}
+
+.avatar-letter {
+    font-size: 64px;
+    font-weight: 600;
+    color: #fff;
+    user-select: none;
+}
+
+.profile-menu .profile-header {
+    align-items: center;
+}
+
+.profile-menu .profile-text {
+    margin-left: 0;
+}
+
 
 .profile-header .avatar {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  overflow: hidden;
-  flex-shrink: 0;
-  background-color: #e0e0e0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #e0e0e0;
 }
 
-.profile-header .avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.profile-text h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
 }
 
-/* --- Botones debajo del perfil --- */
+.profile-header img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 .profile-buttons {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 10px;
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.view-profile-btn,
+.verify-btn {
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
 }
 
 .view-profile-btn {
-  background: #fff;
-  border: 1px solid var(--linkedin-blue);
-  color: var(--linkedin-blue);
-  border-radius: 20px;
-  padding: 6px 16px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
+    border: 1px solid var(--linkedin-blue);
+    color: var(--linkedin-blue);
+    background: #fff;
 }
 
 .verify-btn {
-  background-color: var(--linkedin-blue);
-  color: white;
-  border: none;
-  border-radius: 20px;
-  padding: 6px 16px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
+    background: var(--linkedin-blue);
+    color: #fff;
+    border: none;
 }
 
-.view-profile-btn:hover {
-  background-color: #f3f2ef;
-}
-
-.verify-btn:hover {
-  background-color: #004182;
-}
-
-/* --- Secciones del menú --- */
+/* SECCIONES */
 .menu-section {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 12px;
-  border-top: 1px solid #e0e0e0;
-  padding-top: 8px;
-}
-
-.menu-section .menu-title {
-  font-weight: 600;
-  font-size: 13px;
-  color: #555;
-  margin-bottom: 4px;
-}
-
-.menu-section a {
-  font-size: 13px;
-  color: #333;
-  text-decoration: none;
-  padding: 4px 0;
-}
-
-.menu-section a:hover {
-  color: var(--linkedin-blue);
-}
-
-.premium-icon {
-  margin-right: 4px;
-  font-size: 14px;
-}
-
-/* --- Sign Out --- */
-.signout-link {
-  border-top: 1px solid #e0e0e0;
-  padding-top: 8px;
-  font-weight: 600;
-  color: var(--linkedin-blue);
-  text-align: center;
-  font-size: 13px;
-  text-decoration: none;
-}
-
-.signout-link:hover {
-  background-color: #f3f2ef;
-  border-radius: 6px;
-}
-
-.profile-wrapper {
-  position: relative; /* 🔹 Importante: el menú se posiciona relativo a este contenedor */
-}
-
-
-.profile-menu.show {
-  display: flex;
-}
-
-.profile-info h4 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-  color: #000;
-}
-
-.profile-info p {
-  margin: 2px 0 0;
-  font-size: 13px;
-  color: #666;
-}
-
-
-/* HEADER */
-header {
-  background: white;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 40px;
-  box-shadow: 0 0 0 1px rgba(0,0,0,.15);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-header .logo {
-  font-weight: bold;
-  color: white;
-  background: #0a66c2;
-  border-radius: 4px;
-  padding: 3px 7px;
-  font-size: 22px;
-}
-
-header input {
-  width: 300px;
-  padding: 6px 12px;
-  border-radius: 4px;
-  border: none;
-  background-color: #eef3f8;
-  font-size: 14px;
-}
-
-header nav a {
-  margin-left: 20px;
-  text-decoration: none;
-  color: #555;
-  font-size: 14px;
-}
-
-/* --- LAYOUT AJUSTADO (COLUMNAS) --- */
-main {
-  max-width: 1128px;
-  display: grid;
-  grid-template-columns: 750px minmax(280px, 1fr);
-  gap: 24px;
-  padding: 24px;
-  margin: 0 auto;
-  align-items: start;
-}
-
-/* Contenedor de la columna izquierda */
-.main-content {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-
-/* --- PROFILE SECTION --- */
-.profile {
-  background: #fff;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 0 0 1px rgba(0,0,0,.15), 0 2px 3px rgba(0,0,0,.05);
-  padding-bottom: 20px;
-}
-
-.banner {
-  width: 100%;
-  height: 180px;
-  background: #dce6f1;
-  position: relative;
-}
-/* NUEVO: Ícono de edición para el banner */
-.edit-banner-icon {
-  position: absolute;
-  bottom: 15px; 
-  right: 15px; 
-  background-color: rgba(255, 255, 255, 0.9);
-  color: #333;
-  border-radius: 50%;
-  padding: 8px;
-  cursor: pointer;
-  box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
-  font-size: 16px;
-  transition: background-color 0.2s;
-}
-
-.edit-banner-icon:hover {
-  background-color: rgba(255, 255, 255, 1);
-}
-/* FIN NUEVO */
-
-.profile-info {
-  display: flex;
-  flex-direction: column;
-  padding: 0 24px;
-  position: relative;
-  margin-top: -80px;
-}
-
-.profile-pic {
-  width: 160px;
-  height: 160px;
-  background: #0a66c2;
-  color: #fff;
-  font-size: 60px;
-  font-weight: 500;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 12px;
-  border: 5px solid #fff;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-}
-
-.profile-text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-}
-
-.profile-text h2 {
-  font-size: 26px;
-  font-weight: 600;
-  margin: 0;
-  cursor: pointer;
-}
-
-.profile-text p {
-  font-size: 16px;
-  color: #333;
-  margin: 3px 0;
-}
-
-.profile-text .location {
-  font-size: 14px;
-  color: #555;
-  margin-top: 8px;
-  margin-bottom: 15px;
-}
-
-.profile-text .location a {
-  color: #0a66c2;
-  text-decoration: none;
-}
-
-.buttons {
-  display: flex;
-  gap: 8px;
-  margin-top: 10px;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  padding-bottom: 15px;
-}
-
-button {
-  transition: all 0.15s ease-in-out;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-button.primary {
-  background: #0a66c2;
-  color: white;
-  padding: 8px 16px;
-  border-radius: 20px;
-  border: 1px solid #0a66c2;
-}
-button.primary:hover {
-  background: #004182;
-}
-
-button.secondary {
-  background: white;
-  color: #0a66c2;
-  padding: 8px 16px;
-  border-radius: 20px;
-  border: 1px solid #0a66c2;
-}
-button.secondary:hover {
-  background: #f3f8fe;
-}
-
-
-/* --- SECCIONES DE CONTENIDO --- */
-.details {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.details .box {
-  background: #fff;
-  border-radius: 10px;
-  padding: 18px 24px;
-  margin-bottom: 0;
-  box-shadow: 0 0 0 1px rgba(0,0,0,.15), 0 2px 3px rgba(0,0,0,.05);
-}
-
-.details .box h4 {
-  margin-bottom: 8px;
-  font-size: 18px;
-  font-weight: 600;
-}
-
-/* --- CARRUSEL COMO SECCIÓN SEPARADA --- */
-.carousel-section {
-  background: #fff;
-  border-radius: 10px;
-  margin-bottom: 0;
-  padding: 18px 0;
-  box-shadow: 0 0 0 1px rgba(0,0,0,.15), 0 2px 3px rgba(0,0,0,.05);
-}
-
-.carousel-section h3 {
-  font-size: 18px;
-  font-weight: 600;
-  padding: 0 24px 10px 24px;
-  margin: 0;
-}
-
-.carousel-inner-wrapper {
-  padding: 0 24px;
-  position: relative;
-  overflow: hidden;
-}
-
-.carousel {
-  display: flex;
-  gap: 12px;
-  transition: transform 0.4s ease;
-}
-
-.card {
-  /* Muestra 2 tarjetas */
-  flex: 0 0 calc(50% - 6px); 
-  background: #f3f2ef;
-  border-radius: 8px;
-  padding: 15px;
-  box-shadow: none;
-  min-width: 0; 
-}
-
-.card h4 {
-  color: #000;
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.card p {
-  color: #555;
-  font-size: 13px;
-  margin-bottom: 12px;
-}
-
-.card button {
-  background-color: transparent;
-  color: #0a66c2;
-  border: 1px solid #0a66c2;
-  padding: 6px 16px;
-  border-radius: 20px;
-  font-size: 14px;
-  font-weight: 600;
-}
-.card button:hover {
-  background-color: #e9f0f8;
-}
-
-.arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: #fff;
-  border: 1px solid #ccc;
-  border-radius: 50%;
-  width: 36px;
-  height: 36px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 18px;
-  color: #333;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
-  z-index: 10;
-  opacity: 0.9;
-}
-.arrow:hover {
-  opacity: 1;
-}
-.arrow.left { left: 5px; }
-.arrow.right { right: 5px; }
-
-
-/* --- RIGHT PANEL (COLUMNA DERECHA) --- */
-.right {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.right .box {
-  background: #fff;
-  border-radius: 10px;
-  padding: 15px;
-  margin-bottom: 0;
-  box-shadow: 0 0 0 1px rgba(0,0,0,.15), 0 2px 3px rgba(0,0,0,.05);
-}
-
-.right .box h4 {
-  color: #333;
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.right .ad {
-  text-align: center;
-}
-
-.img-placeholder {
-  width: 100%;
-  height: 120px;
-  background: #e2e2e2;
-  border-radius: 8px;
-  margin-top: 8px;
-}
-
-/* ====================================================== */
-/* ESTILOS DE MODALES (VENTANAS EMERGENTES)      */
-/* ====================================================== */
-
-/* Contenedor principal del modal */
-.modal {
-  display: none;
-  position: fixed;
-  z-index: 1000;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0,0,0,0.5);
-  justify-content: center;
-  align-items: center;
-}
-
-/* Contenido interno del modal */
-.modal-content {
-  background-color: #fff;
-  border-radius: 12px;
-  padding: 30px;
-  width: 90%;
-  max-width: 500px;
-  text-align: left;
-  box-shadow: 0 0 20px rgba(0,0,0,0.3);
-  position: relative;
-  animation: fadeIn 0.3s ease-in-out;
-  font-family: Arial, sans-serif;
-}
-
-/* Botón de cierre (X) */
-.close-btn {
-  position: absolute;
-  top: 10px;
-  right: 20px;
-  font-size: 28px;
-  font-weight: bold;
-  color: #555;
-  cursor: pointer;
-  transition: color 0.2s;
-}
-.close-btn:hover { 
-    color: #000; 
-}
-
-/* Animación de entrada */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(-20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Estilo para el campo de Visibilidad con el ícono de lápiz */
-.visibility-field {
     display: flex;
-    align-items: center;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    padding: 8px 10px;
-    cursor: pointer;
-    background-color: #f9f9f9;
-    transition: border-color 0.2s;
+    flex-direction: column;
+    gap: 6px;
 }
-.visibility-field:hover {
-    border-color: #0a66c2;
-}
-.visibility-field span:first-child {
-    flex-grow: 1;
-    font-size: 14px;
-    color: #333;
-}
-.visibility-field span:last-child {
-    font-size: 18px;
+
+.menu-title {
+    font-size: 13px;
+    font-weight: 600;
     color: #555;
 }
 
-/* Ocultar elementos si no tienen datos (utilizado en el modal de Contacto) */
-.hidden-if-empty {
-    display: none;
-}
-
-/* Navbar */
-        .navbar {
-            background: white;
-            padding: 0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.08);
-            z-index: 100;
-        }
-
-        .nav-container {
-            max-width: 1128px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            padding: 0 24px;
-            height: 52px;
-        }
-
-        .nav-left {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .logo {
-            width: 34px;
-            height: 34px;
-            background: #0a66c2;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            font-size: 20px;
-            text-decoration: none;
-        }
-
-        .search-bar {
-            position: relative;
-        }
-
-        .search-bar input {
-            width: 280px;
-            padding: 8px 12px 8px 36px;
-            border: none;
-            background: #eef3f8;
-            border-radius: 4px;
-            font-size: 14px;
-        }
-
-        .search-bar i {
-            position: absolute;
-            left: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #666;
-        }
-
-        .nav-menu {
-            display: flex;
-            margin-left: auto;
-            gap: 4px;
-        }
-
-        .nav-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 4px 12px;
-            cursor: pointer;
-            color: #666;
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .nav-item:hover {
-            color: #000;
-        }
-
-        .nav-item i {
-            font-size: 20px;
-            margin-bottom: 2px;
-        }
-
-        .nav-item span {
-            font-size: 12px;
-        }
-
-        .nav-divider {
-            width: 1px;
-            height: 24px;
-            background: #e0e0e0;
-            margin: 0 4px;
-        }
-
-       
-
-.profile-menu {
-  position: absolute;
-  top: 60px;
-  right: 320px;
-  width: 260px;
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  display: none;
-  flex-direction: column;
-  z-index: 200;
-  padding: 12px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-}
-
-.profile-menu.show {
-  display: flex;
-}
-
-/* --- Encabezado del menú --- */
-.profile-top {
-  display: flex;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.profile-top .avatar {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  margin-right: 10px;
-  object-fit: cover;
-}
-
-.profile-info h4 {
-  font-size: 15px;
-  font-weight: 600;
-  margin: 0;
-}
-
-.profile-info p {
-  font-size: 13px;
-  color: #666;
-  margin: 0;
-}
-
-.profile-header {
-  display: flex;
-  align-items: center;
-  margin-bottom: 10px;
-  gap: 10px;
-}
-
-.profile-header .avatar {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  overflow: hidden;
-  flex-shrink: 0;
-  background-color: #e0e0e0;
-}
-
-.profile-header .avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* --- Botones debajo del perfil --- */
-.profile-buttons {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 10px;
-}
-
-.view-profile-btn {
-  background: #fff;
-  border: 1px solid var(--linkedin-blue);
-  color: var(--linkedin-blue);
-  border-radius: 20px;
-  padding: 6px 16px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.verify-btn {
-  background-color: var(--linkedin-blue);
-  color: white;
-  border: none;
-  border-radius: 20px;
-  padding: 6px 16px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.view-profile-btn:hover {
-  background-color: #f3f2ef;
-}
-
-.verify-btn:hover {
-  background-color: #004182;
-}
-
-/* --- Secciones del menú --- */
-.menu-section {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 12px;
-  border-top: 1px solid #e0e0e0;
-  padding-top: 8px;
-}
-
-.menu-section .menu-title {
-  font-weight: 600;
-  font-size: 13px;
-  color: #555;
-  margin-bottom: 4px;
-}
 
 .menu-section a {
-  font-size: 13px;
-  color: #333;
-  text-decoration: none;
-  padding: 4px 0;
+    font-size: 13px;
+    color: #333;
+    padding: 4px 0;
 }
 
 .menu-section a:hover {
-  color: var(--linkedin-blue);
+    text-decoration: underline;
 }
 
-.premium-icon {
-  margin-right: 4px;
-  font-size: 14px;
+/* LOGOUT */
+.logout-link {
+    display: block;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--linkedin-blue);
+    padding: 12px 0;
 }
-
-/* --- Sign Out --- */
-.signout-link {
-  border-top: 1px solid #e0e0e0;
-  padding-top: 8px;
-  font-weight: 600;
-  color: var(--linkedin-blue);
-  text-align: center;
-  font-size: 13px;
-  text-decoration: none;
-}
-
-.signout-link:hover {
-  background-color: #f3f2ef;
-  border-radius: 6px;
-}
-
-.profile-wrapper {
-  position: relative; /* 🔹 Importante: el menú se posiciona relativo a este contenedor */
+.logout-link:hover {
+    background: #f3f2ef;
 }
 
 
-.profile-menu.show {
-  display: flex;
+/* ======================================================
+   LAYOUT PRINCIPAL
+====================================================== */
+main {
+    max-width: 1128px;
+    margin: 0 auto;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 750px minmax(280px, 1fr);
+    gap: 24px;
 }
 
-.profile-info h4 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-  color: #000;
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
 }
 
-.profile-info p {
-  margin: 2px 0 0;
-  font-size: 13px;
-  color: #666;
+
+
+/* ======================================================
+   PERFIL (CARD PRINCIPAL)
+====================================================== */
+.profile {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.15), 0 2px 4px rgba(0,0,0,.05);
+}
+
+/* Banner */
+.banner {
+    height: 200px;
+    background: #cfd8dc;
+    position: relative;
+}
+
+/* ===== Banner upload ===== */
+
+.banner-preview {
+    width: 100%;
+    height: 180px;
+    border-radius: 8px;
+    background: #f3f2ef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 16px;
+    background-size: cover;
+    background-position: center;
+}
+
+#btnSeleccionarBanner {
+    width: 100%;
+}
+
+/* Contenido debajo del banner */
+.profile-info {
+    padding: 0 24px 24px;
+    position: relative;
+}
+
+/* Avatar */
+.profile-pic {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 5px solid #fff;
+    overflow: hidden;        /* 🔥 CLAVE */
+    background: var(--linkedin-blue);
+    position: absolute;
+    top: -80px;
+    left: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;      /* 🔥 recorte tipo LinkedIn */
+}
+/* Texto del perfil */
+.profile-text {
+    margin-left: 200px; /* espacio para la foto */
+    padding-top: 16px;
+}
+
+.profile-text h2 {
+    font-size: 26px;
+    line-height: 1.2;
+}
+
+.profile-text p {
+    font-size: 14px;
+    color: #4b5563;
+}
+
+.profile-text .location {
+    font-size: 14px;
+    color: #666;
+    margin-top: 6px;
+}
+
+/* BOTONES */
+.profile-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-outline {
+    border: 1px solid #0a66c2;
+    color: #0a66c2;
+    background: #fff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background: #0a66c2;
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+button.primary {
+    background: var(--linkedin-blue);
+    color: #fff;
+    border-radius: 20px;
+    padding: 8px 18px;
+    border: none;
+    font-weight: 600;
+}
+
+button.primary,
+.btn-primary {
+    transition: background .2s ease, box-shadow .2s ease;
+}
+
+button.secondary {
+    transition: background .2s ease, border-color .2s ease;
+}
+
+button.secondary:hover {
+    background: #f3f4f6;
+    border-color: #bdbdbd;
+}
+
+button.primary:hover,
+.btn-primary:hover {
+    background: #004182;
+    box-shadow: var(--shadow-sm);
+}
+
+button.secondary {
+    background: #fff;
+    color: #191919;
+    border-radius: 20px;
+    padding: 8px 18px;
+    border: 1px solid #cfcfcf;
+    font-weight: 600;
+}
+
+button.secondary:hover {
+    background: #f3f2ef;
+}
+
+.details .box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: var(--shadow-sm);
+}
+
+
+/* SEPARADORES */
+.divider {
+    height: 1px;
+    background: #e0e0e0;
+    margin: 10px 0;
+}
+
+/* Estado "vacío" tipo LinkedIn */
+.details .box:has(button) {
+    border: 1px dashed #c9c9c9;
+}
+
+.details .box h4 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.details .box p {
+    margin-bottom: 10px;
+}
+
+.details .box p strong {
+    color: #111;
+    font-weight: 600;
+}
+
+#experienceList li {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+#experienceList li:last-child {
+    border-bottom: none;
+}
+
+#experienceList strong {
+    display: block;
+    font-weight: 600;
+    color: #111;
+}
+
+.carousel-section {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px 16px 20px;
+    margin-bottom: 24px;
+    border: 1px solid #e5e7eb;
+}
+
+.carousel-section h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #191919;
+    margin-bottom: 12px;
+}
+
+.carousel-inner-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+.carousel {
+    display: flex;
+    gap: 16px;
+    transition: transform 0.45s cubic-bezier(.4,0,.2,1);
+    will-change: transform;
+}
+
+.carousel .card {
+    min-width: 300px;
+    max-width: 300px;
+    flex-shrink: 0;
+
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 16px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    transition: box-shadow .25s ease, transform .25s ease;
+}
+
+.carousel .card:hover {
+    box-shadow: 0 8px 24px rgba(0,0,0,.08);
+    transform: translateY(-2px);
+}
+
+.carousel .card p {
+    font-size: 14px;
+    color: #4b5563;
+    line-height: 1.4;
+}
+
+.carousel .card h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+/* Botón */
+.carousel .card button {
+    align-self: flex-start;
+    margin-top: 14px;
+
+    background: transparent;
+    border: 1px solid #0a66c2;
+    color: #0a66c2;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+
+    transition: background .2s ease, color .2s ease;
+}
+
+
+.carousel .card button:hover {
+    background: #0a66c2;
+    color: #ffffff;
+}
+
+.banner {
+    height: 200px;
+    background: #cfd8dc;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Botón estilo LinkedIn */
+.edit-banner-btn {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(255,255,255,0.95);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,.15);
+}
+
+.edit-banner-btn:hover {
+    background: #f3f2ef;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #666;
+    font-size: 16px;
+    margin-left: auto;
+}
+
+.icon-btn:hover {
+    color: #0a66c2;
+}
+/* ======================================================
+   SISTEMA DE MODALES (LinkedIn Style)
+====================================================== */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+}
+
+/* Contenedor principal */
+.modal-content {
+    background: #fff;
+    border-radius: 12px;
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 28px rgba(0,0,0,.28);
+    animation: modalFade .18s ease-out;
+}
+
+.modal-about .modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.modal-about .about-helper {
+    font-size: 14px;
+    color: #4b5563;
+    line-height: 1.4;
+}
+
+
+/* Textarea protagonista */
+.modal-about textarea {
+    width: 100%;
+    min-height: 140px;
+
+    padding: 14px 16px;
+    font-size: 14px;
+    line-height: 1.5;
+
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    outline: none;
+    resize: vertical;
+
+    font-family: inherit;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.modal-about textarea:focus {
+    border-color: #0a66c2;
+    box-shadow: 0 0 0 2px rgba(10,102,194,.15);
+}
+
+/* Footer interno */
+.about-footer {
+    display: flex;
+    justify-content: flex-end;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+/* Footer de botones */
+.modal-footer-split {
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Tamaños */
+.modal-sm { max-width: 400px; }
+.modal-md { max-width: 550px; }
+.modal-lg { max-width: 700px; }
+
+/* Header */
+.modal-header {
+    padding: 16px 24px;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fafafa;
+}
+
+.modal-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #191919;
+}
+
+/* Botón cerrar */
+.close-btn {
+    font-size: 26px;
+    cursor: pointer;
+    color: #666;
+}
+
+.close-btn:hover {
+    color: #000;
+}
+
+@media (max-width: 900px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    aside.right {
+        display: none;
+    }
+
+    .profile-text {
+        margin-left: 0;
+        padding-top: 100px;
+    }
+
+    .profile-pic {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+/* Body */
+.modal-body {
+    padding: 20px 24px;
+    overflow-y: auto;
+    font-size: 14px;
+}
+
+/* Footer */
+.modal-footer {
+    padding: 12px 24px;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+
+.modal-body .section {
+    margin-bottom: 16px;
+}
+
+.modal-body .section h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #191919;
+    margin-bottom: 4px;
+}
+
+.modal-body .section p,
+.modal-body .section a {
+    font-size: 14px;
+    color: #555;
+}
+
+
+/* Animación */
+@keyframes modalFade {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.radio-option {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 14px;
+    color: #191919;
+}
+
+.radio-option input {
+    margin-right: 8px;
+}
+
+.radio-option p {
+    font-size: 12px;
+    color: #666;
+    margin-left: 22px;
+    margin-top: 2px;
+}
+
+
+/* ===============================
+   ASIDE DERECHO (LinkedIn style)
+================================ */
+
+aside.right {
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Caja base */
+aside.right .box {
+    background: #fff;
+    border-radius: 8px;
+    padding: 12px;
+    border: 1px solid #ddd;
+}
+
+/* Títulos */
+aside.right h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* Texto suave */
+aside.right .muted {
+    font-size: 12px;
+    color: #666;
+    margin-top: 4px;
+}
+
+/* ===============================
+   Idioma del perfil
+================================ */
+
+.profile-language {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.language-label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ===============================
+   URL del perfil
+================================ */
+
+.profile-url {
+    font-size: 13px;
+    color: #0a66c2;
+    text-decoration: none;
+    word-break: break-all;
+}
+
+.profile-url:hover {
+    text-decoration: underline;
+}
+
+/* ===============================
+   Sugerencias
+================================ */
+
+.suggestions {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.suggestion-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+}
+
+.suggestion-item:not(:last-child) {
+    border-bottom: 1px solid #eee;
+}
+
+/* Avatar circular con letra */
+.avatar-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #e4e6eb;
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+/* Flechas */
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 36px;
+    height: 36px;
+
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+    color: #374151;
+
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,.15);
+    z-index: 5;
+
+    transition: background .2s ease, box-shadow .2s ease;
+}
+
+.arrow:hover {
+    background: #f3f4f6;
+    box-shadow: 0 6px 16px rgba(0,0,0,.2);
+}
+
+.arrow.left {
+    left: 6px;
+}
+
+.arrow.right {
+    right: 6px;
+}
+
+.arrow:disabled {
+    opacity: .35;
+    cursor: default;
+    box-shadow: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .carousel .card {
+        min-width: 260px;
+        max-width: 260px;
+    }
+
+    .arrow {
+        display: none;
+    }
+}
+
+/* Info */
+.suggestion-info {
+    flex: 1;
+}
+
+.suggestion-info strong {
+    display: block;
+    font-size: 13px;
+}
+
+.suggestion-info span {
+    font-size: 12px;
+    color: #666;
+}
+
+/* Botón pequeño */
+.btn-outline.small {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 16px;
+}
+
+
+/* ===============================
+   MODAL BASE
+================================ */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1200;
+}
+
+/* ===============================
+   CONTENIDO DEL MODAL
+================================ */
+.modal-content {
+    background: #fff;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    animation: modalFadeIn 0.2s ease;
+    overflow: hidden;
+}
+
+/* Tamaños */
+.modal-md {
+    max-width: 540px;
+}
+
+/* ===============================
+   HEADER
+================================ */
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.modal-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Botón cerrar */
+.close-btn {
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    color: #666;
+    transition: color 0.2s ease;
+}
+
+.close-btn:hover {
+    color: #111;
+}
+
+/* ===============================
+   BODY
+================================ */
+.modal-body {
+    padding: 20px;
+}
+
+.modal-body label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+.modal-body input,
+.modal-body textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    margin-bottom: 14px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    background-color: #fff;
+}
+
+.modal-body textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Focus */
+.modal-body input:focus,
+.modal-body textarea:focus {
+    outline: none;
+    border-color: #0a66c2;
+    box-shadow: 0 0 0 1px rgba(10, 102, 194, 0.25);
+}
+
+/* ===============================
+   ROW FECHAS
+================================ */
+.modal-body .row {
+    display: flex;
+    gap: 12px;
+}
+
+.modal-body .row > div {
+    flex: 1;
+}
+
+/* ===============================
+   FOOTER
+================================ */
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 14px 20px;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* ===============================
+   BOTONES
+================================ */
+button.primary {
+    background-color: #0a66c2;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+button.primary:hover {
+    background-color: #004182;
+}
+
+button.secondary {
+    background: transparent;
+    color: #0a66c2;
+    border: 1px solid #0a66c2;
+    border-radius: 20px;
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+button.secondary:hover {
+    background-color: rgba(10, 102, 194, 0.08);
+}
+
+/* ===============================
+   ANIMACIÓN
+================================ */
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
