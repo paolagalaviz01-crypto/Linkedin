@@ -1,0 +1,814 @@
+/* Estilos generales y reseteo */
+html {
+    /* Color de fondo aplicado al HTML para modo oscuro */
+    background-color: #f3f2ef; 
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    /* El body hereda el color de fondo del html */
+    background-color: inherit; 
+    color: #333;
+}
+
+/* ------------------- ENCABEZADO SUPERIOR ------------------- */
+.top-header {
+    background-color: #fff;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 8px 30px;
+    height: 40px;
+    position: relative; /* Para posicionar el menú de perfil */
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+/* Usamos texto para el logo ya que no podemos cargar imágenes externas */
+.linkedin-logo-text {
+    font-weight: bold;
+    font-size: 20px;
+    color: #0073b1; /* Azul de LinkedIn */
+}
+
+/* ------------------- MENÚ DESPLEGABLE DE PERFIL ------------------- */
+.user-profile-menu-container {
+    position: absolute; /* Posiciona el contenedor en la esquina */
+    right: 30px;
+    top: 8px; 
+    cursor: pointer;
+    z-index: 1000; /* Asegurar que esté por encima de todo */
+    height: 40px;
+    width: 32px;
+}
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    text-align: center;
+    border-radius: 50%;
+    background-color: #92b892; /* Un verde suave para el avatar */
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Reglas de visibilidad para el menú */
+.user-profile-menu-container:hover .profile-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.profile-menu {
+    position: absolute;
+    top: 40px; /* Debajo del avatar */
+    right: 0;
+    width: 300px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s, transform 0.2s;
+    transform: translateY(-10px);
+    padding: 10px 0;
+}
+
+/* Estilos internos del menú */
+.profile-info-card {
+    display: flex;
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 10px;
+}
+
+.avatar-large {
+    width: 56px;
+    height: 56px;
+    line-height: 56px;
+    text-align: center;
+    border-radius: 50%;
+    background-color: #92b892;
+    color: white;
+    font-weight: bold;
+    font-size: 24px;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.user-details .name {
+    font-weight: 600;
+    font-size: 1rem;
+    color: #333;
+}
+
+.user-details .title {
+    font-size: 0.85rem;
+    color: #777;
+    line-height: 1.3;
+}
+
+.btn-ver-perfil {
+    display: block;
+    text-align: center;
+    margin: 0 15px 10px;
+    padding: 6px 15px;
+    border: 1px solid #0073b1;
+    color: #0073b1;
+    border-radius: 20px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+.btn-ver-perfil:hover {
+    background-color: rgba(0, 115, 177, 0.05);
+}
+
+.menu-divider {
+    height: 1px;
+    background-color: #eee;
+    margin: 10px 0;
+}
+
+.menu-item {
+    display: block;
+    padding: 8px 15px;
+    text-decoration: none;
+    color: #555;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+}
+
+.menu-item:hover {
+    background-color: #f3f2ef;
+    color: #333;
+}
+/* ------------------- FIN MENÚ DESPLEGABLE ------------------- */
+
+
+/* ------------------- CONTENEDOR PRINCIPAL (DISEÑO DE DOS COLUMNAS) ------------------- */
+.settings-wrapper {
+    display: grid;
+    /* Columna 1: 200px para sidebar. Columna 2: el resto (1fr) */
+    grid-template-columns: 200px 1fr; 
+    /* ¡NUEVO! Espacio entre la barra lateral y el contenido */
+    gap: 20px; 
+    min-height: calc(100vh - 56px); /* Altura de la vista menos el encabezado */
+    
+    /* --- ¡CAMBIOS AQUÍ! --- */
+    max-width: 1140px; /* 1. "Más grande" */
+    margin: 20px auto 0 40px; /* 2. "Pegado a la izquierda" con margen de 40px */
+    
+    background-color: transparent; /* El fondo es el del body */
+}
+
+/* ------------------- SIDEBAR (Columna 1) ------------------- */
+.settings-sidebar {
+    /* ¡CORREGIDO! La barra lateral es una tarjeta blanca */
+    background-color: #fff; 
+    /* ¡NUEVO! Sombra y bordes redondeados como las tarjetas */
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+    /* Se elimina el borde derecho, la sombra es suficiente */
+    border-right: none; 
+    padding: 20px 0;
+    /* ¡NUEVO! Altura autoajustable */
+    height: fit-content;
+}
+
+.sidebar-title {
+    font-size: 1.25rem;
+    padding: 0 20px 15px;
+    margin-top: 0;
+    color: #333;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+}
+
+.user-avatar-small {
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    border-radius: 50%;
+    background-color: #92b892; /* Mismo verde que el avatar superior */
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+    margin-right: 10px;
+}
+
+.settings-sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.settings-sidebar nav ul li a {
+    display: flex;
+    align-items: center;
+    padding: 8px 20px;
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+    transition: background-color 0.1s;
+    border-left: 2px solid transparent; /* Borde transparente por defecto */
+}
+
+/* --- ESTILOS DE ICONOS ACTUALIZADOS --- */
+.settings-sidebar nav ul li a i {
+    width: 20px; /* Espacio para el icono */
+    text-align: center;
+    margin-right: 10px;
+    font-size: 0.9rem; /* Tamaño de icono más grande */
+    color: #555; /* Color de icono inactivo */
+}
+
+.settings-sidebar nav ul li a:hover {
+    background-color: #eaeaea; /* Hover sutil */
+    color: #333;
+}
+
+/* Estilo para el elemento activo (Modo Claro) */
+.settings-sidebar nav ul li a.active {
+    background-color: #fff; /* Fondo blanco */
+    color: #008060; /* Color de texto verde */
+    font-weight: 600;
+    border-left: 2px solid #008060; /* Indicador vertical verde */
+    padding-left: 18px; /* Compensar el borde */
+}
+
+.settings-sidebar nav ul li a.active i {
+    color: #008060; /* Icono verde */
+    font-size: 0.9rem; 
+}
+/* ------------------- FIN ESTILOS SIDEBAR ------------------- */
+
+
+/* ------------------- CONTENIDO PRINCIPAL (Columna 2) ------------------- */
+.settings-content {
+    padding: 0; /* Eliminamos el padding antiguo */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Estilo de la tarjeta flotante */
+.card-panel {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06); /* Sombra sutil */
+    margin-bottom: 25px;
+}
+
+.settings-content h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 5px; /* Menos espacio debajo del título de sección */
+    padding-bottom: 10px;
+    /* Sin borde inferior */
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    text-decoration: none;
+    color: #555;
+    border-top: 1px solid #f3f2ef; /* Separador muy claro */
+}
+
+/* Eliminar el borde superior del primer elemento en cada panel */
+.setting-panel .setting-item:first-of-type,
+.setting-panel h2 + .setting-item {
+    border-top: none; 
+}
+
+
+.setting-item:hover {
+    background-color: transparent; /* Eliminar el hover de fondo, como en la imagen */
+    padding: 10px 0;
+    margin: 0;
+}
+
+.setting-item span:first-child {
+    font-weight: 500;
+    line-height: 1.4;
+    flex-grow: 1;
+    color: #333; /* Texto de elemento un poco más oscuro */
+}
+
+.current-value {
+    color: #555;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+}
+
+.arrow {
+    font-weight: bold;
+    color: #777; /* Flecha más gris */
+    margin-left: 15px;
+    font-size: 1.1rem;
+}
+
+/* ------------------- SUBPÁGINA (Información detallada y Modo Oscuro) ------------------- */
+.subpage-content {
+    padding: 20px 30px; /* Subpage ocupa más espacio horizontalmente */
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    text-decoration: none;
+    color: #0073b1;
+    font-weight: 600;
+}
+
+.subpage-content h2 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.subpage-description {
+    color: #555;
+    margin-bottom: 10px;
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+
+.btn-eliminar {
+    background: none;
+    border: 1px solid #0073b1;
+    color: #0073b1;
+    padding: 8px 15px;
+    border-radius: 4px; /* Bordes menos redondeados para el botón */
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: 30px;
+    transition: background-color 0.2s;
+    font-size: 0.95rem;
+}
+
+.btn-eliminar:hover {
+    background-color: rgba(0, 115, 177, 0.05);
+}
+
+.form-group {
+    margin-bottom: 20px;
+    padding: 15px 0;
+    border-top: 1px solid #eee;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.form-group .description {
+    font-size: 0.85rem;
+    color: #777;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.form-group select {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    background-color: white;
+}
+
+.data-use-box {
+    border: 1px solid #eee;
+    padding: 15px;
+    margin-top: 20px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+}
+
+.data-use-box h4 {
+    margin-top: 0;
+    font-size: 1rem;
+    color: #333;
+}
+
+.data-use-box p a {
+    color: #0073b1;
+    text-decoration: none;
+}
+
+.action-buttons {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.btn-guardar {
+    background-color: #0073b1;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+}
+.btn-guardar:hover {
+    background-color: #005a87;
+}
+
+/* ------------------- FOOTER ------------------- */
+.settings-footer {
+    padding-top: 30px;
+    border-top: 1px solid #f3f2ef; /* Borde muy claro */
+    margin-top: auto;
+    font-size: 0.75rem;
+    color: #666;
+    text-align: center;
+}
+
+.settings-footer nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 15px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 15px;
+}
+
+.settings-footer nav ul li a {
+    color: #666;
+    text-decoration: none;
+}
+
+.settings-footer nav ul li a:hover {
+    text-decoration: underline;
+    color: #0073b1;
+}
+
+/* ------------------- Adaptación a móviles ------------------- */
+@media (max-width: 768px) {
+    .top-header {
+        padding: 8px 15px;
+        justify-content: space-between;
+    }
+    
+    .user-profile-menu-container {
+        position: static;
+        top: auto;
+        right: auto;
+    }
+    
+    .settings-wrapper {
+        grid-template-columns: 1fr; /* Una sola columna en móvil */
+        gap: 0; /* Sin espacio en móvil */
+        margin: 0; /* Sin margen en móvil */
+        min-height: calc(100vh - 56px);
+    }
+    
+    /* Adaptación de la barra lateral a menú superior horizontal en móvil */
+    .settings-sidebar {
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+        border-radius: 0; /* Sin bordes redondeados en móvil */
+        box-shadow: none; /* Sin sombra en móvil */
+        padding: 0;
+        overflow-x: scroll; 
+        white-space: nowrap; 
+        height: auto; /* Reset altura */
+    }
+    
+    .sidebar-title {
+        display: none; 
+    }
+    
+    .settings-sidebar nav ul {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        padding: 0;
+    }
+
+    .settings-sidebar nav ul li {
+        flex-shrink: 0; 
+        margin: 0 5px;
+    }
+
+    .settings-sidebar nav ul li a {
+        flex-direction: column;
+        text-align: center;
+        padding: 10px 10px;
+        border-left: none;
+        border-bottom: 2px solid transparent;
+        font-size: 0.75rem;
+    }
+    
+    .settings-sidebar nav ul li a i {
+        margin-right: 0;
+        margin-bottom: 3px;
+    }
+
+    .settings-sidebar nav ul li a.active {
+        border-left: none;
+        border-bottom: 2px solid #008060; 
+        background-color: transparent; 
+        padding-left: 10px; /* Reset padding */
+    }
+
+    .settings-content {
+        padding: 15px;
+    }
+
+    .card-panel {
+        padding: 15px;
+    }
+
+    .settings-footer nav ul {
+        font-size: 0.65rem;
+    }
+    
+    .form-group select {
+        max-width: 100%;
+    }
+    
+    .subpage-content {
+        padding: 20px 10px;
+    }
+}
+
+
+/* ------------------- ESTILOS MODO OSCURO (DARK MODE) ------------------- */
+
+/* 1. Definición de variables y paleta oscura */
+[data-theme="dark"] {
+    /* Fondo principal */
+    --bg-color: #1d2226; /* Fondo de la página */
+    --card-bg-color: #283035; /* Fondo de las tarjetas y sidebar */
+    /* Colores de texto */
+    --text-color: #fff;
+    --text-muted: #a6a6a6;
+    --link-color: #70b5f9; /* Azul más claro para enlaces */
+    /* Bordes y separadores */
+    --border-color: #3e474f;
+    --hover-bg: #373f45;
+    /* Color de la marca */
+    --brand-color: #70b5f9;
+}
+
+/* 2. Aplicación a elementos principales */
+[data-theme="dark"] html {
+    background-color: var(--bg-color);
+}
+
+[data-theme="dark"] body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+[data-theme="dark"] .top-header,
+[data-theme="dark"] .card-panel {
+    background-color: var(--card-bg-color);
+    border-bottom-color: var(--border-color);
+    box-shadow: none; /* Quitamos la sombra en modo oscuro */
+}
+
+/* Dark Mode para el Menú Desplegable */
+[data-theme="dark"] .profile-menu {
+    background-color: var(--card-bg-color);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .profile-info-card {
+    border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .user-details .name {
+    color: var(--text-color);
+}
+
+[data-theme="dark"] .user-details .title {
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .btn-ver-perfil {
+    border-color: var(--brand-color);
+    color: var(--brand-color);
+}
+[data-theme="dark"] .btn-ver-perfil:hover {
+    background-color: rgba(112, 181, 249, 0.1);
+}
+
+[data-theme="dark"] .menu-divider {
+    background-color: var(--border-color);
+}
+
+[data-theme="dark"] .menu-item {
+    color: var(--text-color);
+}
+
+[data-theme="dark"] .menu-item:hover {
+    background-color: var(--hover-bg);
+    color: var(--text-color);
+}
+
+/* 3. Sidebar (Dark Mode) */
+/* (En modo oscuro, mantenemos el diseño unificado que se veía en image_ee00de.png) */
+[data-theme="dark"] .settings-wrapper {
+    gap: 0; /* Sin espacio en modo oscuro */
+    margin: 0 auto; /* Centrado en modo oscuro */
+    max-width: 1000px; /* Ancho estándar en modo oscuro */
+}
+
+[data-theme="dark"] .settings-sidebar {
+    background-color: var(--card-bg-color); /* Fondo del sidebar */
+    border-right: 1px solid var(--border-color); /* Borde derecho */
+    border-radius: 0; /* Sin bordes redondeados */
+    box-shadow: none; /* Sin sombra */
+    height: auto; /* Reset altura */
+}
+
+[data-theme="dark"] .settings-content {
+    padding: 20px 30px 40px 30px; /* Restaurar padding */
+}
+
+[data-theme="dark"] .settings-sidebar nav ul li a {
+    color: var(--text-muted); /* Texto inactivo */
+}
+
+[data-theme="dark"] .settings-sidebar nav ul li a i {
+    color: var(--text-muted); /* Icono inactivo */
+}
+
+[data-theme="dark"] .settings-sidebar nav ul li a:hover {
+    background-color: var(--hover-bg);
+    color: var(--text-color);
+}
+
+/* Estilo de ítem activo en Dark Mode (como en image_ee00de.png) */
+[data-theme="dark"] .settings-sidebar nav ul li a.active {
+    color: var(--text-color); /* Texto activo (blanco) */
+    background-color: #0000004d; /* Fondo oscuro sutil */
+    border-left-color: var(--brand-color); /* Borde azul */
+}
+
+[data-theme="dark"] .settings-sidebar nav ul li a.active i {
+    color: var(--brand-color); /* Icono activo (azul) */
+}
+
+[data-theme="dark"] .sidebar-title,
+[data-theme="dark"] .settings-content h2 {
+    color: var(--text-color);
+}
+
+/* 4. Items de Configuración (Dark Mode) */
+[data-theme="dark"] .setting-item {
+    color: var(--text-color);
+    border-top-color: var(--border-color);
+}
+
+[data-theme="dark"] .setting-item span:first-child {
+    font-weight: 400; /* Se reduce el peso en dark mode */
+    color: var(--text-color);
+}
+
+[data-theme="dark"] .subpage-description,
+[data-theme="dark"] .form-group .description,
+[data-theme="dark"] .current-value {
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .back-link,
+[data-theme="dark"] .data-use-box p a,
+[data-theme="dark"] .btn-eliminar {
+    color: var(--brand-color);
+    border-color: var(--brand-color);
+}
+
+[data-theme="dark"] .btn-eliminar:hover {
+    background-color: rgba(112, 181, 249, 0.1);
+}
+
+[data-theme="dark"] .data-use-box {
+    background-color: #373f45;
+    border-color: var(--border-color);
+}
+
+/* Estilos para el select en Dark Mode */
+[data-theme="dark"] .form-group select {
+    background-color: var(--card-bg-color);
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+/* ------------------- ESTILOS DE RADIO BUTTONS (Selector de Modo) ------------------- */
+
+.mode-selector {
+    padding: 20px 0 0 0;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    cursor: pointer;
+    font-size: 1rem;
+    position: relative;
+}
+
+.radio-option input[type="radio"] {
+    /* Ocultar el radio button nativo */
+    opacity: 0;
+    position: absolute;
+}
+
+.radio-option label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 500;
+    padding-left: 0; 
+}
+
+/* El círculo exterior (el radio button personalizado) */
+.custom-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #555; /* Gris estándar */
+    margin-right: 10px;
+    display: inline-block;
+    position: relative;
+    flex-shrink: 0;
+    transition: border-color 0.1s;
+}
+
+/* Círculo central (el 'punto' de selección) */
+.custom-radio::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #008060; /* Punto verde */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0); /* Oculto por defecto */
+    transition: transform 0.1s ease-in-out;
+}
+
+/* Estado activo: Punto visible y borde verde */
+.radio-option input[type="radio"]:checked + label .custom-radio {
+    border-color: #008060; /* Color verde del check */
+}
+
+.radio-option input[type="radio"]:checked + label .custom-radio::after {
+    transform: translate(-50%, -50%) scale(1); /* Muestra el punto */
+}
+
+/* Texto de información */
+.mode-info {
+    font-size: 0.85rem;
+    color: #777;
+    margin-top: 20px;
+}
+
+/* Adaptación de los radios al Modo Oscuro */
+[data-theme="dark"] .radio-option label {
+    color: var(--text-color);
+}
+
+[data-theme="dark"] .custom-radio {
+    border-color: var(--border-color); 
+}
+
+[data-theme="dark"] .radio-option input[type="radio"]:checked + label .custom-radio {
+    border-color: #008060; 
+}
+
+[data-theme="dark"] .radio-option input[type="radio"]:checked + label .custom-radio::after {
+    background-color: #008060; 
+}
+
+[data-theme="dark"] .mode-info {
+    color: var(--text-muted);
+}
