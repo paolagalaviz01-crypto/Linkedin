@@ -56,7 +56,9 @@ $es_subpagina = ($seccion_actual == 'info_detallada' || $seccion_actual == 'modo
 </head>
 <body>
     <header class="top-header">
-        <a href="#" class="logo-link"><div class="linkedin-logo-text">LinkedIn</div></a> 
+        <a href="{{ route('home') }}" class="logo-link">
+            <div class="linkedin-logo-text">LinkedIn</div>
+        </a>
         <div class="user-profile-menu-container">
             <div class="user-avatar">R</div>
             

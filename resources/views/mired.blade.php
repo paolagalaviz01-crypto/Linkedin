@@ -40,7 +40,7 @@
                     <i class="fas fa-comment-dots"></i>
                     <span>Mensajes</span>
                 </a>
-                <a href="#" class="nav-item">
+                <a href="{{ route('notificaciones') }}" class="nav-item">
                     <i class="fas fa-bell"></i>
                     <span>Notificaciones</span>
                 </a>
@@ -66,7 +66,9 @@
                     </div>
                     <div class="menu-section">
                         <p class="menu-title">Cuenta</p>
-                        <a href="#">Configuración y privacidad</a>
+                        <a href="{{ route('configuracion') }}">
+                            Configuración y privacidad
+                        </a>
                         <a href="#">Ayuda</a>
                         <a href="#">Idioma</a>
                     </div>

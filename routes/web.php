@@ -85,6 +85,20 @@ Route::get('/register/phone-number', [RegisterStepsController::class, 'showPhone
 
 Route::get('/inbox', fn () => view('inbox'))->name('inbox');
 Route::get('/elementosguardados', fn () => view('elementosguardados'))->name('elementosguardados');
+Route::get('/configuracion', function () {
+    return view('configuracion');
+})->name('configuracion');
+
+Route::get('/notificaciones', function () {
+    return view('notificaciones');
+})->name('notificaciones');
+
+
+Route::middleware('auth')->group(function () {
+    Route::get('/grupos', function () {
+        return view('grupos');
+    })->name('grupos');
+});
 
 /*
 |--------------------------------------------------------------------------

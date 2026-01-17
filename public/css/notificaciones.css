@@ -180,10 +180,10 @@ body {
 /* --- ESTRUCTURA PRINCIPAL DE TRES COLUMNAS --- */
 .main-content-area {
     display: flex;
-    max-width: 1128px; 
-    margin: 24px auto;
-    padding: 0 15px;
-    gap: 20px; 
+    max-width: 1128px;
+    margin: 24px auto 0;
+    padding: 50px 15px 0; /* ⬅️ empuja desde arriba */
+    gap: 20px;
 }
 
 .left-sidebar {

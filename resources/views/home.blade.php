@@ -37,7 +37,7 @@
                     <i class="fas fa-comment-dots"></i>
                     <span>Mensajes</span>
                 </a>
-                <a href="#" class="nav-item">
+                <a href="{{ route('notificaciones') }}" class="nav-item">
                     <i class="fas fa-bell"></i>
                     <span>Notificaciones</span>
                 </a>
@@ -68,7 +68,9 @@
 
     <div class="menu-section">
         <p class="menu-title">Cuenta</p>
-        <a href="#">Configuración y privacidad</a>
+        <a href="{{ route('configuracion') }}">
+            Configuración y privacidad
+        </a>
         <a href="#">Ayuda</a>
         <a href="#">Idioma</a>
     </div>
@@ -140,7 +142,11 @@
                      <a href="{{ route('elementosguardados') }}" style="text-decoration: none; color: inherit;">
                             <li><i class="fa-solid fa-bookmark"></i> Saved items</li>
                     </a>
-                            <li><i class="fa-solid fa-user-group"></i> Groups</li>
+                            <a href="{{ route('grupos') }}" style="text-decoration:none; color:inherit;">
+                                <li>
+                                    <i class="fa-solid fa-user-group"></i> Groups
+                                </li>
+                            </a>
                     <a href="{{ route('newsletters.index') }}" style="text-decoration: none; color: inherit;">
                             <li><i class="fa-solid fa-newspaper"></i> Newsletters</li>
                     </a>

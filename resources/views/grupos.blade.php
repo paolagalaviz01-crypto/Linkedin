@@ -416,18 +416,18 @@
     <nav class="navbar">
         <div class="nav-container">
             <div class="nav-left">
-                <a href="#" class="logo">in</a>
+                <a href="{{ route('home') }}" class="logo">in</a>
                 <div class="search-bar">
                     <i class="fas fa-search"></i>
                     <input type="text" placeholder="Buscar">
                 </div>
             </div>
             <div class="nav-menu">
-                <a href="#" class="nav-item">
+                <a href="{{ route('home') }}" class="nav-item">
                     <i class="fas fa-home"></i>
                     <span>Inicio</span>
                 </a>
-                <a href="#" class="nav-item">
+                <a href="{{ route('mired') }}" class="nav-item">
                     <i class="fas fa-user-friends"></i>
                     <span>Mi red</span>
                 </a>
@@ -435,11 +435,11 @@
                     <i class="fas fa-briefcase"></i>
                     <span>Empleos</span>
                 </a>
-                <a href="#" class="nav-item">
+                <a href="{{ route('inbox') }}" class="nav-item">
                     <i class="fas fa-comment-dots"></i>
                     <span>Mensajes</span>
                 </a>
-                <a href="#" class="nav-item">
+                <a href="{{ route('notificaciones') }}" class="nav-item">
                     <i class="fas fa-bell"></i>
                     <span>Notificaciones</span>
                 </a>
@@ -451,10 +451,6 @@
                 <a href="#" class="nav-item">
                     <i class="fas fa-th"></i>
                     <span>Para negocios</span>
-                </a>
-                <a href="#" class="nav-premium">
-                    <i class="fas fa-crown"></i>
-                    <span>Probar Premium por 0<br>MXN</span>
                 </a>
             </div>
         </div>
