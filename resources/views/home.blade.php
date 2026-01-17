@@ -102,13 +102,30 @@
         <aside class="left-column">
             <div class="card profile-card">
                 <div class="profile-bg"></div>
-                <div class="profile-avatar"></div>
+                <div class="profile-avatar">
+                @if(auth()->user()->avatar_path)
+                    <img 
+                        src="{{ asset(auth()->user()->avatar_path) }}" 
+                        alt="Avatar de {{ auth()->user()->name }}"
+                    >
+                @else
+                    <span class="avatar-letter">
+                        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                    </span>
+                @endif
+            </div>
                 <div class="profile-info">
-                    <h3>Mario Meza Cuen</h3>
-                    <p class="location">Culiacán, Sinaloa</p>
-                    <button class="action-btn experience-btn">
+                    <h3>
+                        {{ trim(auth()->user()->name . ' ' . auth()->user()->lastname) }}
+                    </h3>
+
+                    <p class="location">
+                        {{ auth()->user()->profile?->address ?? 'Añade tu ubicación' }}
+                    </p>
+
+                    <a href="{{ route('perfil') }}" class="action-btn experience-btn">
                         <span class="plus-icon">+</span> Experience
-                    </button>
+                    </a>
                 </div>
                 <div class="profile-links">
                     <div class="link-item">

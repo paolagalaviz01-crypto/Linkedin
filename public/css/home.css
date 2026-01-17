@@ -282,12 +282,15 @@ a {
     height: 72px;
     border-radius: 50%;
     border: 2px solid white;
-    margin-top: -36px;
-    margin-bottom: 10px;
-    background-color: #ccc;
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
+
+    margin: -36px auto 10px;   /* 👈 CLAVE */
+
+    background: #ccc;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .profile-info {
@@ -423,6 +426,25 @@ a {
     gap: 12px;
 }
 
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;     /* 🔥 CLAVE */
+    display: block;
+}
+
+.avatar-letter {
+    font-size: 28px;
+    font-weight: 600;
+    color: white;
+    background: #0a66c2;
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 /* =======================
    POST CONTENT
 ======================= */
