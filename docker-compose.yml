@@ -3,9 +3,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: laravel_app
+    image: linkedin-php
     container_name: laravel_app
-    restart: unless-stopped
     working_dir: /var/www/html
     volumes:
       - .:/var/www/html
@@ -13,6 +12,7 @@ services:
       - laravel_net
     depends_on:
       - postgres
+      - mongodb
 
   nginx:
     image: nginx:stable
@@ -29,8 +29,6 @@ services:
 
   postgres:
     image: postgres:16
-    container_name: postgres_db
-    restart: unless-stopped
     environment:
       POSTGRES_DB: linkedin
       POSTGRES_USER: admin
@@ -44,8 +42,6 @@ services:
 
   mongodb:
     image: mongo:7
-    container_name: mongodb_linkedin
-    restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: root
       MONGO_INITDB_ROOT_PASSWORD: secret
@@ -54,7 +50,7 @@ services:
     networks:
       - laravel_net
     ports:
-      - "27017:27017"
+      - "27018:27017"
 
 networks:
   laravel_net:
