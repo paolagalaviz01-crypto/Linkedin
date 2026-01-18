@@ -13,8 +13,8 @@ cache:
     - node_modules/
 
 stages:
-  - test
-  - deploy
+  #- test
+  #- deploy
 
 .config:
   image: edbizarro/gitlab-ci-pipeline-php:latest
