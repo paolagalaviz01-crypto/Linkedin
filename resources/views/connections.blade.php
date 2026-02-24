@@ -53,7 +53,7 @@
                             <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Avatar">
                         </div>
                         <div class="profile-text">
-                            <h4>Mario Meza Cuen</h4>
+                            <h4>null</h4>
                             <p>--</p>
                             <div class="profile-buttons">
                                 <a href="{{ route('perfil') }}" class="view-profile-btn">View profile</a>

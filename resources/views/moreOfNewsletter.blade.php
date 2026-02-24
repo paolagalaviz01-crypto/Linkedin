@@ -50,7 +50,7 @@
                                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Avatar">
                             </div>
                             <div class="profile-text">
-                                <h4>Mario Meza Cuen</h4>
+                                <h4>Miguel Cuevas</h4>
                                 <p>--</p>
                                 <div class="profile-buttons">
                                     <a href="{{ route('perfil') }}" class="view-profile-btn">View profile</a>
@@ -158,7 +158,7 @@
                     <span class="edition-published-date">Publicado: hace 2 meses</span>
                     <i class="fas fa-ellipsis-h icon-options"></i>
                     <h4 class="edition-title">dgdgdgd</h4>
-                    <span class="edition-author">MARIO MEZA CUEN</span>
+                    <span class="edition-author">Null</span>
                 </div>
             </div>
 

@@ -55,7 +55,7 @@
     <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Avatar">
   </div>
   <div class="profile-text">
-    <h4>Mario Meza Cuen</h4>
+    <h4>NULL</h4>
     <p>--</p>
 
     <!-- Contenedor de los botones -->

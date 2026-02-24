@@ -52,7 +52,7 @@
     <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Avatar">
   </div>
   <div class="profile-text">
-    <h4>Mario Meza Cuen</h4>
+    <h4>Miguel Cuevas</h4>
     <p>--</p>
 
     <!-- Contenedor de los botones -->
@@ -182,9 +182,9 @@
                         <!-- HEADER -->
                         <div class="post-modal-header">
                         <div class="user-info">
-                            <div class="avatar">M</div>
+                           <div class="avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</div>
                             <div>
-                            <strong>MARIO MEZA CUEN</strong>
+                           <strong>{{ auth()->user()->name }}</strong>
                             <div class="visibility">Publicar para · Cualquiera</div>
                             </div>
                         </div>

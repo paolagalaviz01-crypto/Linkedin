@@ -19,7 +19,7 @@ class PostController extends Controller
     // Validación
     $request->validate([
         'content' => 'nullable|string|max:1000',
-        'media.*' => 'nullable|file|mimes:jpg,jpeg,png,gif,mp4,mov|max:10240',
+        'media.*' => 'nullable|file|mimes:jpg,jpeg,png,gif,mp4,mov|max:102400',
     ]);
 
     DB::beginTransaction();
@@ -150,7 +150,7 @@ public function update(Request $request, $id)
 
     $request->validate([
         'content' => 'nullable|string|max:2654',
-        'media.*' => 'nullable|file|mimes:jpg,jpeg,png,gif,mp4,mov|max:10240',
+        'media.*' => 'nullable|file|mimes:jpg,jpeg,png,gif,mp4,mov|max:102400',
     ]);
 
     DB::beginTransaction();
